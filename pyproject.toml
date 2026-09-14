@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patent2zemax"
+version = "0.2.1"
+description = "Traceable bilingual optical patent extraction and OpticStudio import"
+requires-python = ">=3.11"
+dependencies = ["pdfplumber>=0.11,<0.12", "pydantic>=2.10,<3", "rapidocr_onnxruntime==1.4.4", "PySide6>=6.8,<7", "pythonnet>=3.0,<4; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+build = ["pyinstaller>=6,<7"]
+
+[project.gui-scripts]
+patent2zemax-desktop = "patent2zemax.desktop_entry:main"
+
+[project.scripts]
+patent2zemax = "patent2zemax.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["patent2zemax*"]
+
+[tool.setuptools.package-data]
+patent2zemax = ["web/*", "assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

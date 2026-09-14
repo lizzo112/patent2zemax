@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>光学专利 · Zemax 工作台</title>
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/overrides.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon">◎</span><div>光学专利<span>PATENT → ZEMAX</span></div></div>
+  <div class="library-title">专利库 <span id="doc-count">0</span></div>
+  <input id="search" placeholder="搜索专利编号…" aria-label="搜索专利">
+  <div class="upload-row"><button id="upload-btn">＋ 添加 PDF</button><button id="json-import-btn">导入 JSON</button></div>
+  <input id="upload" type="file" accept=".pdf" hidden><input id="json-import" type="file" accept=".json" hidden>
+  <div id="documents" class="documents"></div>
+  <button id="demo" class="demo-btn">加载接口演示处方 ↗</button>
+  <button id="reference" class="demo-btn">加载已核对专利示例 ↗</button>
+  <div class="environment"><span class="dot"></span><span id="env">检查本地环境…</span><small>文件在本机处理 · v0.1.0</small></div>
+</aside>
+<main>
+  <header><div><div class="eyebrow">OPTICAL PRESCRIPTION WORKBENCH</div><h1>从专利到可核对的光学系统</h1><p>识别每一面，保留每个参数的来源。</p></div><span class="badge">本地 MVP</span></header>
+  <div class="pipeline"><span class="active">01 <b>导入与识别</b></span><i>→</i><span>02 <b>处方核对</b></span><i>→</i><span>03 <b>Zemax 写入与复核</b></span></div>
+  <section class="card controls">
+    <div class="selected-doc"><small>当前文档</small><strong id="filename">请从左侧选择一份专利</strong></div>
+    <label class="pages-label">PDF 页码<input id="pages" placeholder="全部，或 8-14" aria-label="待识别页码"></label>
+    <label class="checkbox"><input id="ocr" type="checkbox">启用离线 OCR<small>扫描版 / 图片表格</small></label>
+    <button id="extract" class="primary" disabled>开始识别</button>
+  </section>
+  <div id="progress" class="progress hidden" role="status"><span class="spinner"></span><span id="progress-text"></span></div>
+  <div id="message" class="message hidden" role="alert"></div>
+  <div id="empty" class="empty card"><div class="lens-mark">◎</div><h2>先选一份专利，或加载演示处方</h2><p>支持中英文处方表、球面、A2–A16 偶次非球面和光阑。<br>识别结果会以草稿呈现，缺失参数和冲突会在导入前列出。</p><div class="empty-tags"><span>原文定位</span><span>Fixed / Model</span><span>保存后回读</span></div></div>
+  <div id="workspace" class="hidden">
+    <div class="work-toolbar"><div><label>当前实施例 <select id="embodiment"></select></label><span id="counts" class="subtle"></span></div><div class="actions"><button id="save">保存 JSON</button><button id="validate">校验处方</button><button id="export" class="primary" disabled>导入 Zemax ↗</button></div></div>
+    <div class="workspace-grid">
+      <section class="source card">
+        <div class="card-heading"><h2>原文对照</h2><div><button id="prev-page" aria-label="上一页">‹</button><input id="page-number" type="number" min="1" value="1" aria-label="预览页码"><span id="page-total"></span><button id="next-page" aria-label="下一页">›</button></div></div>
+        <div class="source-scroll"><img id="page-image" alt="专利原文页面"><div id="source-placeholder">演示处方没有关联的专利原文</div></div>
+        <div class="source-detail"><small>字段来源 · 点击数据单元格查看</small><pre id="source-text">尚未选择字段</pre></div>
+      </section>
+      <section class="editor card">
+        <nav class="tabs"><button data-tab="system" class="selected">系统参数</button><button data-tab="surfaces">面数据</button><button data-tab="aspheres">非球面</button><button data-tab="report">校验结果</button><button data-tab="json">JSON</button></nav>
+        <div id="tab-system" class="tab-content">
+          <p class="hint">空白表示待补充。长度使用所选单位，波长单位为 μm，角视场填写半视场角。</p>
+          <div class="form-grid">
+            <label>长度单位<select id="units"><option value="">待确认</option><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="inch">inch</option></select></label>
+            <label>物距<input id="object-distance" placeholder="Infinity 或正数"></label>
+            <label>系统孔径类型<select id="aperture-type"><option value="">待确认</option><option value="epd">入瞳直径</option><option value="image_fno">像方 F/#</option><option value="object_na">物方 NA</option><option value="float_stop">按光阑半口径</option></select></label>
+            <label>系统孔径值<input id="aperture-value" placeholder="待补充"></label>
+            <label>视场类型<select id="field-type"><option value="">待确认</option><option value="angle">角度（半视场）</option><option value="image_height">实际像高</option><option value="object_height">物高</option></select></label>
+            <label>主波长编号<input id="primary-wave" type="number" min="1"></label>
+            <label class="wide">波长列表：波长, 权重（每行一项）<textarea id="wavelengths" rows="3" placeholder="0.5875618, 1"></textarea></label>
+            <label class="wide">视场列表：X, Y, 权重（每行一项）<textarea id="fields" rows="3" placeholder="0, 0, 1"></textarea></label>
+            <label>目标有效焦距 EFL<input id="efl" placeholder="仅用于验证"></label>
+            <label>目标光学总长 TTL<input id="ttl" placeholder="仅用于验证"></label>
+          </div>
+          <button id="defaults" class="text-button">采用可见光起始设置（记录为假设）</button>
+          <details><summary>识别备注与建模假设</summary><ul id="notes"></ul><label>建模假设（每行一项）<textarea id="assumptions" rows="4"></textarea></label></details>
+        </div>
+        <div id="tab-surfaces" class="tab-content hidden"><p class="hint">材料属于该面之后的介质。平面半径写 Infinity；厚度为到下一面的距离，最后一行到像面。点击“详情”编辑材料。</p><div class="table-scroll"><table><thead><tr><th>面号</th><th>STOP</th><th>面型</th><th>半径</th><th>厚度</th><th>半口径</th><th>材料</th></tr></thead><tbody id="surface-rows"></tbody></table></div><button id="add-surface" class="text-button">＋ 添加光学面</button><div id="material-editor"></div></div>
+        <div id="tab-aspheres" class="tab-content hidden"><p class="hint">按原公式幂次输入。缺失系数不能当成 0；归一化、多项式含奇次项或高于 A16 的公式当前会阻止导入。</p><div id="asphere-editors"></div></div>
+        <div id="tab-report" class="tab-content hidden"><div id="report-content" class="hint">点击“校验处方”查看缺失参数、材料决策和导入条件。</div></div>
+        <div id="tab-json" class="tab-content hidden"><p class="hint">可编辑完整结构。修改后点击“应用 JSON”；此操作会清除已核对状态。</p><textarea id="json-editor" spellcheck="false"></textarea><button id="apply-json">应用 JSON</button></div>
+        <div class="review"><label><input id="review-complete" type="checkbox">我已核对原文、面号顺序、公式及所有识别数值</label><label><input id="assumptions-accepted" type="checkbox">我已检查并接受列出的建模假设</label><span id="ready-status">等待校验</span></div>
+      </section>
+    </div>
+  </div>
+  <footer>每次导入创建新的镜头文件。写入一致性与光学复现程度分别报告。</footer>
+</main>
+</body></html>

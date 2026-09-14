@@ -1,0 +1,5 @@
+.invalid{border:2px solid #aa3d35!important;background:#fff6f3!important}
+.workspace-grid:has(#page-image.hidden){grid-template-columns:1fr}
+.workspace-grid:has(#page-image.hidden)>.source{display:none}
+.doc-item{overflow-wrap:anywhere;word-break:normal}
+.demo-btn+.demo-btn{margin-top:7px}

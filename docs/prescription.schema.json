@@ -1,0 +1,497 @@
+{
+  "$defs": {
+    "FieldPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "default": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "default": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "weight": {
+          "default": 1,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "title": "FieldPoint",
+      "type": "object"
+    },
+    "Material": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "unresolved",
+          "enum": [
+            "auto",
+            "air",
+            "fixed",
+            "model",
+            "unresolved"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "catalog": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Catalog"
+        },
+        "nd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nd"
+        },
+        "vd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vd"
+        },
+        "basis": {
+          "default": "unknown",
+          "enum": [
+            "d",
+            "e",
+            "unknown"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "dpgf": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dpgf"
+        }
+      },
+      "title": "Material",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "bbox": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bbox"
+        },
+        "raw": {
+          "default": "",
+          "title": "Raw",
+          "type": "string"
+        },
+        "origin": {
+          "default": "manual",
+          "enum": [
+            "pdf_text",
+            "ocr",
+            "manual",
+            "assumption",
+            "derived"
+          ],
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "title": "Source",
+      "type": "object"
+    },
+    "Surface": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "standard",
+            "even_asphere",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "is_stop": {
+          "default": false,
+          "title": "Is Stop",
+          "type": "boolean"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "Infinity",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Radius"
+        },
+        "thickness": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thickness"
+        },
+        "semi_diameter": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Semi Diameter"
+        },
+        "conic": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conic"
+        },
+        "coefficients": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Coefficients",
+          "type": "object"
+        },
+        "expected_orders": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Expected Orders",
+          "type": "array"
+        },
+        "formula": {
+          "default": "unknown",
+          "enum": [
+            "even_sag",
+            "unknown"
+          ],
+          "title": "Formula",
+          "type": "string"
+        },
+        "material": {
+          "$ref": "#/$defs/Material"
+        },
+        "sources": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "object"
+        },
+        "comment": {
+          "default": "",
+          "title": "Comment",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id"
+      ],
+      "title": "Surface",
+      "type": "object"
+    },
+    "SystemSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "units": {
+          "anyOf": [
+            {
+              "enum": [
+                "mm",
+                "cm",
+                "m",
+                "inch"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units"
+        },
+        "object_distance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "Infinity",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object Distance"
+        },
+        "aperture_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "epd",
+                "image_fno",
+                "object_na",
+                "float_stop"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aperture Type"
+        },
+        "aperture_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aperture Value"
+        },
+        "field_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "angle",
+                "image_height",
+                "object_height"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field Type"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/FieldPoint"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "wavelengths": {
+          "items": {
+            "$ref": "#/$defs/Wavelength"
+          },
+          "title": "Wavelengths",
+          "type": "array"
+        },
+        "primary_wave": {
+          "default": 1,
+          "title": "Primary Wave",
+          "type": "integer"
+        },
+        "targets": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Targets",
+          "type": "object"
+        },
+        "sources": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "object"
+        }
+      },
+      "title": "SystemSpec",
+      "type": "object"
+    },
+    "Wavelength": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "weight": {
+          "default": 1,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "Wavelength",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "title": {
+      "default": "未命名处方",
+      "title": "Title",
+      "type": "string"
+    },
+    "document_id": {
+      "default": "",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "embodiment": {
+      "default": "",
+      "title": "Embodiment",
+      "type": "string"
+    },
+    "language": {
+      "default": "unknown",
+      "title": "Language",
+      "type": "string"
+    },
+    "system": {
+      "$ref": "#/$defs/SystemSpec"
+    },
+    "surfaces": {
+      "items": {
+        "$ref": "#/$defs/Surface"
+      },
+      "title": "Surfaces",
+      "type": "array"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    },
+    "source_conflicts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Conflicts",
+      "type": "array"
+    },
+    "review_complete": {
+      "default": false,
+      "title": "Review Complete",
+      "type": "boolean"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "assumptions_accepted": {
+      "default": false,
+      "title": "Assumptions Accepted",
+      "type": "boolean"
+    }
+  },
+  "title": "Prescription",
+  "type": "object"
+}

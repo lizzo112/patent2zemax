@@ -1,0 +1,167 @@
+"""Local PDF extraction. OCR uses Windows' installed recognizers, no uploads."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import statistics
+import subprocess
+import threading
+
+import pdfplumber
+
+from .models import normalize_text
+
+RENDER_LOCK = threading.Lock()
+
+
+def document_id(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:20]
+
+
+def render_page(path: Path, page_number: int, destination: Path, bbox=None, resolution=150):
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with RENDER_LOCK, pdfplumber.open(path) as pdf:
+        if not 1 <= page_number <= len(pdf.pages):
+            raise ValueError('页码超出 PDF 范围')
+        page = pdf.pages[page_number - 1]
+        if bbox:
+            page = page.crop(tuple(bbox))
+        page.to_image(resolution=resolution).save(destination)
+
+
+def windows_ocr(image: Path, language='en-US') -> dict:
+    if os.name != 'nt':
+        raise RuntimeError('离线 OCR 当前需要 Windows，或导入外部 OCR 文本')
+    script = Path(__file__).parent / 'assets' / 'windows_ocr.ps1'
+    proc = subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+                           str(script), '-ImagePath', str(image.resolve()), '-Language', language],
+                          capture_output=True, timeout=90, creationflags=0x08000000)
+    if proc.returncode:
+        raise RuntimeError(proc.stderr.decode('utf-8', errors='replace')[-1200:])
+    return json.loads(proc.stdout.decode('utf-8-sig'))
+
+
+def local_ocr(image: Path, language='en-US') -> dict:
+    try:
+        from .ocr import recognize
+        return recognize(image)
+    except ImportError:
+        return windows_ocr(image,language)
+
+
+def ocr_rows(result: dict) -> list[list[str]]:
+    """Reconstruct reading order from word boxes, not OCR's column-oriented text."""
+    words = [w for line in result.get('lines', []) for w in line.get('words', [])]
+    if not words:
+        return []
+    height = statistics.median(w['height'] for w in words if w['height'] > 3)
+    rows = []
+    for word in sorted(words, key=lambda w: w['y']+w['height']/2):
+        cy = word['y']+word['height']/2
+        if not rows or abs(cy-rows[-1][0]) > height*0.55:
+            rows.append([cy, [word]])
+        else:
+            rows[-1][1].append(word)
+    output = []
+    for _, row in rows:
+        row.sort(key=lambda w: w['x'])
+        cells = []
+        previous = None
+        for word in row:
+            if previous is None or word['x']-(previous['x']+previous['width']) > height*1.1:
+                cells.append(word['text'])
+            else:
+                cells[-1] += word['text']
+            previous = word
+        output.append(cells)
+    return output
+
+
+def extract_document(path: Path, cache: Path, ocr=False, pages=None, progress=lambda _: None) -> dict:
+    digest = document_id(path)
+    cache = cache / digest
+    cache.mkdir(parents=True, exist_ok=True)
+    result = {'document_id': digest, 'name': path.name, 'pages': [], 'notes': []}
+    with pdfplumber.open(path) as pdf:
+        result['page_count'] = len(pdf.pages)
+        if pages and any(i < 1 or i > len(pdf.pages) for i in pages):
+            raise ValueError('所选页码超出文档范围')
+        for index, page in enumerate(pdf.pages, 1):
+            if pages and index not in pages:
+                continue
+            progress(f'正在解析第 {index}/{len(pdf.pages)} 页')
+            text = page.extract_text(x_tolerance=2) or ''
+            entry = {'page': index, 'text': text, 'width': page.width, 'height': page.height,
+                     'blocks': [], 'scan': len(text.strip()) < 70}
+            native_tables = page.find_tables()
+            for table in native_tables:
+                entry['blocks'].append({'type': 'table', 'bbox': list(table.bbox),
+                                        'rows': table.extract(x_tolerance=2), 'origin': 'pdf_text'})
+            # Preserve columns in US patents. Exclude detected table areas to avoid duplicate rows.
+            english = path.name.upper().startswith('US')
+            boxes = [(0, 0, page.width/2, page.height), (page.width/2, 0, page.width, page.height)] if english else [(0, 0, page.width, page.height)]
+            for box in boxes:
+                crop = page.crop(box)
+                crop = crop.filter(lambda obj: not any(t.bbox[0] <= (obj.get('x0', 0)+obj.get('x1', 0))/2 <= t.bbox[2]
+                    and t.bbox[1] <= (obj.get('top', 0)+obj.get('bottom', 0))/2 <= t.bbox[3] for t in native_tables))
+                words = crop.extract_words(x_tolerance=2)
+                # Text lines retain y positions so image tables and native tables merge in order.
+                groups = []
+                for w in sorted(words, key=lambda w: (round(w['top']/3), w['x0'])):
+                    if not groups or abs(w['top']-groups[-1][0]) > 4:
+                        groups.append([w['top'], [w]])
+                    else:
+                        groups[-1][1].append(w)
+                for y, group in groups:
+                    group.sort(key=lambda w: w['x0'])
+                    entry['blocks'].append({'type': 'text', 'bbox': [box[0], y, box[2], y+15],
+                                            'text': ' '.join(w['text'] for w in group), 'origin': 'pdf_text'})
+            if ocr:
+                image_boxes = []
+                if entry['scan']:
+                    image_boxes = boxes
+                else:
+                    for im in page.images:
+                        if im['width'] > page.width*0.3 and im['height'] > 25:
+                            b = [max(0,im['x0']), max(0,im['top']), min(page.width,im['x1']), min(page.height,im['bottom'])]
+                            if image_boxes and abs(image_boxes[-1][0]-b[0]) < 3 and 0 <= b[1]-image_boxes[-1][3] < 15:
+                                image_boxes[-1][3] = b[3]
+                            else:
+                                image_boxes.append(b)
+                for j, box in enumerate(image_boxes):
+                    image_path = cache / f'page-{index}-crop-{j}.png'
+                    try:
+                        with RENDER_LOCK:
+                            page.crop(tuple(box)).to_image(resolution=200).save(image_path)
+                        # English recognition gives better numeric cells, Chinese recognizer preserves headings.
+                        rec = local_ocr(image_path, 'en-US')
+                        if rec.get('engine') is None and not rec.get('language','').startswith('en'):
+                            result['notes'].append(f'第 {index} 页使用 {rec.get("language")} OCR，英文/科学计数法需要重点复核')
+                        rows = rec.get('table_rows') or ocr_rows(rec)
+                        # A scan with a damaged hidden text layer must not be imported
+                        # twice. Replace native blocks covered by this OCR region.
+                        entry['blocks']=[b for b in entry['blocks'] if not (
+                            box[0] <= (b['bbox'][0]+b['bbox'][2])/2 <= box[2] and
+                            box[1] <= (b['bbox'][1]+b['bbox'][3])/2 <= box[3])]
+                        entry['blocks'].append({'type': 'ocr', 'bbox': list(box), 'rows': rows, 'origin': 'ocr'})
+                        if entry['scan'] and not english and rec.get('engine') is None:
+                            cn = windows_ocr(image_path, 'zh-Hans')
+                            entry['text'] += '\n' + cn['text'].replace(' ', '')
+                        else:
+                            entry['text'] += '\n' + '\n'.join(' '.join(r) for r in rows)
+                        (cache / f'page-{index}-crop-{j}.ocr.json').write_text(json.dumps(rec, ensure_ascii=False), encoding='utf-8')
+                    except (RuntimeError, subprocess.TimeoutExpired) as exc:
+                        result['notes'].append(f'第 {index} 页 OCR 未完成: {exc}')
+            if entry['scan'] and not ocr:
+                result['notes'].append(f'第 {index} 页文字很少；如含处方/系数表，请启用 OCR')
+            if not ocr and any(im['width'] > page.width*.3 and im['height'] > 30 for im in page.images) and not entry['scan']:
+                result['notes'].append(f'第 {index} 页含图片区域，可能有未提取的公式或表格')
+            def ordering(b):
+                column = int(english and b['bbox'][0] >= page.width/2-2)
+                return column, b['bbox'][1]
+            entry['blocks'].sort(key=ordering)
+            result['pages'].append(entry)
+    (cache/'document.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
+    return result

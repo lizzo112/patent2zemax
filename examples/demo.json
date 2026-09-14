@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "title": "演示处方：球面、非球面和模型材料",
+  "embodiment": "程序演示，非专利复现",
+  "language": "zh",
+  "review_complete": true,
+  "assumptions_accepted": true,
+  "assumptions": ["此文件是人工构造的接口测试处方，不对应真实专利。", "模型玻璃 dPgF 采用 0。"],
+  "system": {
+    "units": "mm", "object_distance": "Infinity",
+    "aperture_type": "epd", "aperture_value": 4,
+    "field_type": "angle", "fields": [{"x": 0, "y": 0}, {"x": 0, "y": 3}],
+    "wavelengths": [{"value": 0.4861327}, {"value": 0.5875618}, {"value": 0.6562725}],
+    "primary_wave": 2
+  },
+  "surfaces": [
+    {"source_id":"1", "kind":"standard", "is_stop":true,"radius":30,"thickness":3,"semi_diameter":3,
+     "material":{"mode":"fixed","name":"N-BK7","catalog":"SCHOTT"}},
+    {"source_id":"2", "kind":"standard", "radius":-30,"thickness":2,"semi_diameter":3,
+     "material":{"mode":"air"}},
+    {"source_id":"3", "kind":"even_asphere", "radius":45,"thickness":2,"semi_diameter":3,"conic":-0.5,
+     "formula":"even_sag","expected_orders":[4,6],"coefficients":{"4":0.000001,"6":-0.000000002},
+     "material":{"mode":"model","nd":1.6,"vd":50,"basis":"d","dpgf":0}},
+    {"source_id":"4", "kind":"standard", "radius":-45,"thickness":18,"semi_diameter":3,
+     "material":{"mode":"air"}}
+  ]
+}
