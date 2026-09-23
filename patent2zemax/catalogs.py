@@ -48,10 +48,11 @@ def decide(material, glasses: list[Glass]):
     if material.mode == 'unresolved':
         return dict(mode='unresolved', reason='材料信息待补充')
     if material.mode == 'model' or (material.mode == 'auto' and not material.name):
-        if material.nd is None or material.vd is None or material.basis != 'd':
-            return dict(mode='unresolved', reason='Model 需要明确的 nd、Vd（d 线定义）')
-        return dict(mode='model', nd=material.nd, vd=material.vd, dpgf=material.dpgf,
-                    reason='使用给定 nd/Vd；三个 Vary 均关闭')
+        if material.nd is None or material.vd is None:
+            return dict(mode='unresolved', reason='Model 需要折射率和阿贝数')
+        return dict(mode='model', nd=material.nd, vd=material.vd,
+                    dpgf=0 if material.dpgf is None else material.dpgf,
+                    reason='直接输入给定折射率和阿贝数；未给 dPgF 时采用 0；三个 Vary 均关闭')
     if not material.name:
         return dict(mode='unresolved', reason='Fixed 需要明确材料牌号')
     matches = [g for g in glasses if g.name.upper() == material.name.upper()

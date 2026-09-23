@@ -1,0 +1,340 @@
+[
+  {
+    "id": "3A",
+    "page": 4,
+    "rotation": 180,
+    "text": "Modulus of the OTF\n0\n0\n.0\n.0.0\n0\n.0\n0\n0\n.0\n0\n+\n9\n8\nTS 0.000 MM\nTS 6.000 MM\n Spatial Frequency in Cyles per Millimeter\nFIG.3A\n30.00\nTS 9.6910 MM\n60.00\n8002 '6 ·d9s",
+    "wavelengths": [],
+    "image_heights": [],
+    "errors": []
+  },
+  {
+    "id": "3B",
+    "page": 5,
+    "rotation": 270,
+    "text": "U.S. Patent\n- - 640 nm\nAIRY\nAIRY\n..620 nm\n-- 550 nm\n- 460 nm\n- 440 nm\nSep. 9, 2008\nSheet 4 of 10\n-10.00\n0.00\n10.00\nμm\nUS 7,423,819 B1\nLoteral Color\nFIG. 3B",
+    "wavelengths": [
+      {
+        "value": 0.64,
+        "source": {
+          "page": 5,
+          "origin": "ocr",
+          "raw": "- - 640 nm",
+          "bbox": [
+            112.83525,
+            134.528203125,
+            130.84087499999998,
+            210.77419921875
+          ]
+        }
+      },
+      {
+        "value": 0.62,
+        "source": {
+          "page": 5,
+          "origin": "ocr",
+          "raw": "..620 nm",
+          "bbox": [
+            132.841494140625,
+            134.1290390625,
+            152.047494140625,
+            200.794359375
+          ]
+        }
+      },
+      {
+        "value": 0.55,
+        "source": {
+          "page": 5,
+          "origin": "ocr",
+          "raw": "-- 550 nm",
+          "bbox": [
+            153.648,
+            133.7298046875,
+            172.05373828125,
+            196.0040390625
+          ]
+        }
+      },
+      {
+        "value": 0.46,
+        "source": {
+          "page": 5,
+          "origin": "ocr",
+          "raw": "- 460 nm",
+          "bbox": [
+            174.054375,
+            134.1290390625,
+            192.06,
+            192.0121171875
+          ]
+        }
+      },
+      {
+        "value": 0.44,
+        "source": {
+          "page": 5,
+          "origin": "ocr",
+          "raw": "- 440 nm",
+          "bbox": [
+            192.86024414062499,
+            133.7298046875,
+            212.066244140625,
+            192.0121171875
+          ]
+        }
+      }
+    ],
+    "image_heights": [],
+    "errors": []
+  },
+  {
+    "id": "3C",
+    "page": 6,
+    "rotation": 270,
+    "text": "U.S. Patent\n20μm EYT\nIMR:0.DDOOMM\n20 μm \nIMA: 6.0000 MM\nExT 20 μm\nExT 20 μm\nEYT\nSep. 9, 2008\n-20 μm\n-20 μm\n-20 μm\n-20μm\nSheet 5 of 10\n20 μm EYT\nIMA: 9.6910 MM\n20μm\nEXT\nUS 7,423,819 B1\n-20μm\n -20μm\nTransverse Ray Fan Plot\nFIG. 3C",
+    "wavelengths": [],
+    "image_heights": [
+      {
+        "value": 0.0,
+        "source": {
+          "page": 6,
+          "origin": "ocr",
+          "raw": "IMR:0.DDOOMM",
+          "bbox": [
+            102.832119140625,
+            540.1088613281249,
+            110.83462207031249,
+            615.955640625
+          ]
+        }
+      },
+      {
+        "value": 6.0,
+        "source": {
+          "page": 6,
+          "origin": "ocr",
+          "raw": "IMA: 6.0000 MM",
+          "bbox": [
+            101.2316220703125,
+            217.16128125,
+            110.4345,
+            293.80644140625
+          ]
+        }
+      },
+      {
+        "value": 9.691,
+        "source": {
+          "page": 6,
+          "origin": "ocr",
+          "raw": "IMA: 9.6910 MM",
+          "bbox": [
+            301.294125,
+            376.83871875,
+            310.4969765625,
+            453.0846796875
+          ]
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "5A",
+    "page": 8,
+    "rotation": 180,
+    "text": "Modulus of the OTF\n0.0\n.0\n0\n0\n.0\n0\n.0\n.0\n0\n.0\n9\nL\n8\n6\n0.00\n Spatial Frequency in Cyles per Millimeter\nFIG. 5A\n30.00\nTS 0.000 MM TS 4.500 MM\nTS 9.6910 MM\n60.00\n8007 '6 'd9s",
+    "wavelengths": [],
+    "image_heights": [],
+    "errors": []
+  },
+  {
+    "id": "5B",
+    "page": 9,
+    "rotation": 270,
+    "text": "U.S. Patent\n- - 640 nm\nAIRY\nAIRY\n... 620 nm\n-- 550 nm\n- 460 nm\n-- 440 nm\nSep. 9, 2008\nSheet 8 of 10\n-10.00\n0.00\n10.00\nμm\nUS 7,423,819 B1\nLateral Color\nFIG. 5B",
+    "wavelengths": [
+      {
+        "value": 0.64,
+        "source": {
+          "page": 9,
+          "origin": "ocr",
+          "raw": "- - 640 nm",
+          "bbox": [
+            94.02937207031249,
+            120.5564765625,
+            113.2353720703125,
+            201.5927578125
+          ]
+        }
+      },
+      {
+        "value": 0.62,
+        "source": {
+          "page": 9,
+          "origin": "ocr",
+          "raw": "... 620 nm",
+          "bbox": [
+            115.6361220703125,
+            120.5564765625,
+            133.6417470703125,
+            187.221796875
+          ]
+        }
+      },
+      {
+        "value": 0.55,
+        "source": {
+          "page": 9,
+          "origin": "ocr",
+          "raw": "-- 550 nm",
+          "bbox": [
+            136.0424970703125,
+            120.1572421875,
+            155.24848828125,
+            188.020125
+          ]
+        }
+      },
+      {
+        "value": 0.46,
+        "source": {
+          "page": 9,
+          "origin": "ocr",
+          "raw": "- 460 nm",
+          "bbox": [
+            157.64923828125,
+            120.1572421875,
+            176.05499414062498,
+            190.814484375
+          ]
+        }
+      },
+      {
+        "value": 0.44,
+        "source": {
+          "page": 9,
+          "origin": "ocr",
+          "raw": "-- 440 nm",
+          "bbox": [
+            176.85523828125,
+            119.758078125,
+            198.061875,
+            186.0241640625
+          ]
+        }
+      }
+    ],
+    "image_heights": [],
+    "errors": []
+  },
+  {
+    "id": "5C",
+    "page": 10,
+    "rotation": 270,
+    "text": "U.S. Patent\n20 μm\nIHA:0.DBO0 MH\n20μm\n20 μm EYT\nIMA:1.SO00MM\n20 μm\nEYT\nEXT\nEXT\n-20 μm\n-20 μm\n-20μm\n-20μm\nSep. 9, 2008\n20 μm εT\nINA:3.0000 MM\n20μm\n20 μm εT\nIHR:4.5000MM\n20μm\n20μm :\nIHA:6.O000HH\n20μm\nEx\nEX\nSheet 9 of 10\n-20μm\nf -20μm\n-20 μm\n-20 μm\n-20 μm\nf -20μm\n20 μm ErT\nIMA:B.0000 H\n20 μm\n20μm eYT\nIMA: 9.6910 MM\n20 μm\nEX\n-20 μm\nf -20μm\n-20 μm\n-20 μm\nUS 7,423,819 B1\nTransverse Ray Fan Piot\nFIG. 5C",
+    "wavelengths": [],
+    "image_heights": [
+      {
+        "value": 0.0,
+        "source": {
+          "page": 10,
+          "origin": "ocr",
+          "raw": "IHA:0.DBO0 MH",
+          "bbox": [
+            100.431369140625,
+            495.7983984375,
+            106.833375,
+            546.4959609375
+          ]
+        }
+      },
+      {
+        "value": 1.5,
+        "source": {
+          "page": 10,
+          "origin": "ocr",
+          "raw": "IMA:1.SO00MM",
+          "bbox": [
+            100.83149999999999,
+            281.43144140625,
+            106.0331220703125,
+            331.72983984374997
+          ]
+        }
+      },
+      {
+        "value": 3.0,
+        "source": {
+          "page": 10,
+          "origin": "ocr",
+          "raw": "INA:3.0000 MM",
+          "bbox": [
+            222.869619140625,
+            601.9838613281249,
+            230.07186914062498,
+            653.080640625
+          ]
+        }
+      },
+      {
+        "value": 4.5,
+        "source": {
+          "page": 10,
+          "origin": "ocr",
+          "raw": "IHR:4.5000MM",
+          "bbox": [
+            222.869619140625,
+            387.616921875,
+            229.271625,
+            437.9153203125
+          ]
+        }
+      },
+      {
+        "value": 6.0,
+        "source": {
+          "page": 10,
+          "origin": "ocr",
+          "raw": "IHA:6.O000HH",
+          "bbox": [
+            222.869619140625,
+            172.4516015625,
+            229.271625,
+            223.14919921875
+          ]
+        }
+      },
+      {
+        "value": 8.0,
+        "source": {
+          "page": 10,
+          "origin": "ocr",
+          "raw": "IMA:B.0000 H",
+          "bbox": [
+            346.5082265625,
+            493.40323828124997,
+            353.31036328125,
+            543.7016015625
+          ]
+        }
+      },
+      {
+        "value": 9.691,
+        "source": {
+          "page": 10,
+          "origin": "ocr",
+          "raw": "IMA: 9.6910 MM",
+          "bbox": [
+            346.10811328125,
+            279.03628125,
+            352.91024999999996,
+            330.13304296875
+          ]
+        }
+      }
+    ],
+    "errors": []
+  }
+]

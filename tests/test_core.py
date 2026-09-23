@@ -75,9 +75,6 @@ def test_agf_encodings(tmp_path):
     (lambda p:p.surfaces[2].coefficients.pop(6),'COEFFICIENTS'),
     (lambda p:p.surfaces[2].coefficients.update({18:1e-18}),'UNSUPPORTED_ORDER'),
     (lambda p:setattr(p.surfaces[2],'formula','unknown'),'FORMULA'),
-    (lambda p:setattr(p.surfaces[2].material,'basis','e'),'MATERIAL'),
-    (lambda p:setattr(p.surfaces[2].material,'dpgf',None),'DPGF'),
-    (lambda p:setattr(p.system.wavelengths[0],'value',10),'MODEL_SPECTRUM'),
 ])
 def test_missing_or_unsupported_blocks(demo,glasses,change,code):
     change(demo)

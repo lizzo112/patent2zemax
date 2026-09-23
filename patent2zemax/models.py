@@ -21,7 +21,7 @@ def number(value, *, infinity=False):
     if isinstance(value, bool):
         raise ValueError('布尔值不是光学参数')
     s = normalize_text(str(value)).replace(' ', '')
-    if s.lower() in ('inf', 'inf.', '+inf', 'infinity', '+infinity', '无限', '无穷大'):
+    if s.lower() in ('inf', 'inf.', '+inf', 'infinity', '+infinity', '无限', '无穷大', '无穷远'):
         if infinity:
             return 'Infinity'
         raise ValueError('此字段不允许无穷大')
@@ -64,7 +64,7 @@ class Material(Model):
 
 class Surface(Model):
     source_id: str
-    kind: Literal['standard', 'even_asphere', 'unknown'] = 'unknown'
+    kind: Literal['standard', 'even_asphere', 'odd_asphere', 'unknown'] = 'unknown'
     is_stop: bool = False
     radius: float | Literal['Infinity'] | None = None
     thickness: float | None = None
@@ -73,9 +73,10 @@ class Surface(Model):
     coefficients: dict[int, float] = Field(default_factory=dict)
     # Exact powers supported by the patent formula, not inferred from column position.
     expected_orders: list[int] = Field(default_factory=list)
-    formula: Literal['even_sag', 'unknown'] = 'unknown'
+    formula: Literal['even_sag', 'odd_sag', 'unknown'] = 'unknown'
     material: Material = Field(default_factory=Material)
     sources: dict[str, Source] = Field(default_factory=dict)
+
     comment: str = ''
 
     @field_validator('radius', mode='before')
@@ -109,8 +110,10 @@ class SystemSpec(Model):
     fields: list[FieldPoint] = Field(default_factory=list)
     wavelengths: list[Wavelength] = Field(default_factory=list)
     primary_wave: int = 1
+    image_semi_diameter: float | None = None
     targets: dict[str, float] = Field(default_factory=dict)
     sources: dict[str, Source] = Field(default_factory=dict)
+    parameter_status: dict[str, str] = Field(default_factory=dict)
 
     @field_validator('object_distance', mode='before')
     @classmethod

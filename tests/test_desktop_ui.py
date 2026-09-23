@@ -47,11 +47,71 @@ def test_native_table_roundtrip_preserves_all_optical_fields(window):
         assert window.export_btn.isEnabled()
 
 
+def test_cn218848437u_defaults_and_sources_survive_desktop_roundtrip(window):
+    import json
+    from pathlib import Path
+    from patent2zemax.parser import parse_document
+    fixture = Path(__file__).parent/'fixtures/cn218848437u-extracted.json'
+    for p in parse_document(json.loads(fixture.read_text(encoding='utf-8'))):
+        window.set_prescriptions([p])
+        assert window.collect() == p
+        assert '建模默认' in window.system_source_labels['object_distance'].text()
+        assert '原文识别' in window.system_source_labels['aperture_value'].text()
+        assert window.waves.rowCount() == 6
+        assert window.cell(window.materials,0,1) == 'model'
+        assert window.cell(window.aspheres,0,8)  # A12 from a continuation for examples 2/3
+        window.review_check.setChecked(True)
+        window.assumptions_check.setChecked(True)
+        assert window.validate_current() is not None
+        assert window.export_btn.isEnabled()
+        window.system_widgets['object_distance'].setText('300')
+        edited = window.collect()
+        assert edited.system.object_distance == 300
+        assert edited.system.sources['object_distance'].origin == 'manual'
+
+
+def test_export_shows_optical_failure_separately_from_write_success(window, tmp_path, monkeypatch):
+    load(window)
+    monkeypatch.setattr(QFileDialog, 'getExistingDirectory', lambda *args: str(tmp_path))
+    result = dict(output_directory=str(tmp_path), write_verified=True, optical_checks={'ray_trace_passed':False})
+    window.start_task = lambda operation, complete: complete(result)
+    window.export()
+    assert '回读一致' in window.report.toPlainText()
+    assert '光学检查未通过' in window.report.toPlainText()
+    assert '光学检查需复核' in window.status.text()
+
+
+def test_import_button_guides_draft_then_exports_without_separate_validation(window, tmp_path, monkeypatch):
+    import json
+    from pathlib import Path
+    from patent2zemax.parser import parse_document
+    fixture = Path(__file__).parent/'fixtures/cn218848437u-extracted.json'
+    p = parse_document(json.loads(fixture.read_text(encoding='utf-8')))[0]
+    window.set_prescriptions([p])
+    assert not window.ready and window.export_btn.isEnabled()
+    requests = []
+    window.start_task = lambda operation, complete: requests.append(operation)
+    monkeypatch.setattr(QFileDialog, 'getExistingDirectory', lambda *args: str(tmp_path))
+    window.confirm_import = lambda p: None
+    window.export_btn.click()
+    assert not requests
+    window.confirm_import = lambda p: {'confirmed':True, 'overrides':{}}
+    assert not window.ready and window.export_btn.isEnabled()
+    window.export_btn.click()
+    assert len(requests) == 1
+    assert not window.collect().review_complete
+    window.busy = True; window.update_actions()
+    assert not window.export_btn.isEnabled()
+    window.busy = False
+
+
 def test_invalid_cell_cannot_export_stale_value(window):
     load(window); window.validate_current()
     window.surfaces.item(0,3).setText('3O')
     assert not window.review_check.isChecked()
-    assert not window.export_btn.isEnabled()
+    assert window.export_btn.isEnabled()
+    window.start_task = lambda *args: pytest.fail('Invalid data must not start an export')
+    window.export_btn.click()
     assert window.validate_current() is None
     assert window.errors and '3O' in window.errors[-1]
     # Repairing an invalid field does not implicitly accept source review.
@@ -80,7 +140,8 @@ def test_native_keyboard_edit_is_committed_before_validation(window,app):
     editor.selectAll(); QTest.keyClicks(editor,'31.25'); QTest.keyClick(editor,Qt.Key.Key_Tab)
     app.processEvents()
     assert window.collect().surfaces[0].radius == 31.25
-    assert not window.export_btn.isEnabled()
+    assert window.export_btn.isEnabled()
+    assert window.validate_current() is None
 
 
 def test_json_pending_edits_block_export_and_apply_clears_review(window):
@@ -194,3 +255,68 @@ def test_light_controls_stay_readable_after_dark_system_palette(app):
         for group in (QPalette.ColorGroup.Active,QPalette.ColorGroup.Inactive,QPalette.ColorGroup.Disabled):
             assert control.palette().color(group,role).lightnessF() < .55
     w.dirty=False; w.close(); w.deleteLater()
+
+
+def test_odd_asphere_edit_round_trip(window):
+    from test_scanned_patents import recorded
+    from patent2zemax.parser import parse_document
+    p = parse_document(recorded())[1]
+    window.set_prescriptions([p])
+    assert window.collect() == p
+
+
+def test_figure_parameters_visible_with_diagnostics_and_sources(window):
+    from test_figures import document_with_figures
+    from patent2zemax.parser import parse_document
+    p=parse_document(document_with_figures())[1]
+    window.set_prescriptions([p])
+    assert window.waves.rowCount()==5 and window.fields.rowCount()==7
+    assert window.collect()==p
+    assert '未发现明示口径数值' in window.parameter_summary.text()
+    assert '实际/近轴' in window.parameter_summary.text()
+    window.show_system_source('wavelengths')
+    assert '第 9 页' in window.source_label.toPlainText()
+
+
+def test_import_dialog_changes_values_and_keeps_original(window):
+    from patent2zemax.import_dialog import ImportDialog
+    from test_figures import document_with_figures
+    from patent2zemax.parser import parse_document
+    p=parse_document(document_with_figures())[1]
+    window.set_prescriptions([p])
+    before=p.model_dump()
+    assert window.materials.isColumnHidden(6)
+    dialog=ImportDialog(p,window.glasses,window)
+    assert dialog.inputs=={}
+    dialog.accept()
+    assert dialog.result()==1
+    assert dialog.plan.prescription.system.aperture_type is None
+    assert 'aperture' in dialog.plan.skipped
+    assert p.model_dump()==before and window.collect()==p
+    dialog.deleteLater()
+
+
+def test_us_import_sends_approval_and_original_to_worker(window,tmp_path,monkeypatch):
+    from test_figures import document_with_figures
+    from patent2zemax.parser import parse_document
+    p=parse_document(document_with_figures())[0]
+    window.set_prescriptions([p])
+    window.confirm_import=lambda p: {'confirmed':True, 'overrides':{}}
+    monkeypatch.setattr(QFileDialog,'getExistingDirectory',lambda *args: str(tmp_path))
+    sent=[]
+    monkeypatch.setattr('patent2zemax.desktop.run_isolated',lambda op,payload,progress: sent.append((op,payload)))
+    window.start_task=lambda operation,complete: operation(lambda _:None)
+    window.export()
+    assert len(sent)==1
+    assert sent[0][1]['import_settings']=={'confirmed':True,'overrides':{}}
+    assert sent[0][1]['prescription']==p.model_dump()
+    assert not window.errors and not window.review_check.isChecked()
+
+
+def test_cancel_import_does_not_choose_directory_or_start_worker(window,monkeypatch):
+    p=load(window); p.system.aperture_type=None; window.set_prescriptions([p])
+    window.confirm_import=lambda p: None
+    monkeypatch.setattr(QFileDialog,'getExistingDirectory',lambda *args: pytest.fail('Cancelled import'))
+    window.start_task=lambda *args: pytest.fail('Cancelled import')
+    window.export()
+    assert window.collect()==p

@@ -8,6 +8,8 @@ from pathlib import Path
 from .catalogs import read_catalogs
 from .models import Prescription
 from .validation import normalized_mm, validate
+from .import_plan import prepare_import, skipped_parameters
+from .ray_aiming import ray_aiming_settings
 
 
 class ZemaxConnection:
@@ -59,32 +61,47 @@ def fixed(cell):
         raise RuntimeError(f'不能将 {cell.Header} 设置为 Fixed')
 
 
+def asphere_orders(kind):
+    return range(1,17) if kind == 'odd_asphere' else range(2,17,2)
+
+
+def coefficient_cell(row, api, kind, order):
+    parameter = order+14 if kind == 'odd_asphere' else order//2
+    return row.GetSurfaceCell(getattr(api.Editors.LDE.SurfaceColumn, f'Par{parameter}'))
+
+
 def build_system(connection: ZemaxConnection, p: Prescription, decisions):
     z, system = connection.api, connection.system
     system.New(False)
     if not system.MakeSequential():
         raise RuntimeError('无法切换为顺序模式')
     data = system.SystemData
+    initial = read_system_parameters(data)
+    skipped = skipped_parameters(p)
     data.Units.LensUnits = z.SystemData.ZemaxSystemUnits.Millimeters
-    data.Aperture.ApertureType = getattr(z.SystemData.ZemaxApertureType,APERTURES[p.system.aperture_type])
-    if p.system.aperture_type != 'float_stop':
-        data.Aperture.ApertureValue = p.system.aperture_value
-    waves = data.Wavelengths
-    while waves.NumberOfWavelengths > 1:
-        waves.RemoveWavelength(waves.NumberOfWavelengths)
-    for i,w in enumerate(p.system.wavelengths,1):
-        obj = waves.GetWavelength(1) if i==1 else waves.AddWavelength(w.value,w.weight)
-        obj.Wavelength,obj.Weight = w.value,w.weight
-    waves.GetWavelength(p.system.primary_wave).MakePrimary()
-    fields = data.Fields
-    fields.SetFieldType(getattr(z.SystemData.FieldType,FIELDS[p.system.field_type]))
-    fields.Normalization = z.SystemData.FieldNormalizationType.Radial
-    while fields.NumberOfFields > 1:
-        fields.RemoveField(fields.NumberOfFields)
-    for i,f in enumerate(p.system.fields,1):
-        obj = fields.GetField(1) if i==1 else fields.AddField(f.x,f.y,f.weight)
-        obj.X,obj.Y,obj.Weight = f.x,f.y,f.weight
-    fields.ClearVignetting()
+    data.RayAiming.RayAiming = getattr(z.SystemData.RayAimingMethod,ray_aiming_settings(p)['mode'])
+    if 'aperture' not in skipped:
+        data.Aperture.ApertureType = getattr(z.SystemData.ZemaxApertureType,APERTURES[p.system.aperture_type])
+        if p.system.aperture_type != 'float_stop':
+            data.Aperture.ApertureValue = p.system.aperture_value
+    if 'wavelengths' not in skipped:
+        waves = data.Wavelengths
+        while waves.NumberOfWavelengths > 1:
+            waves.RemoveWavelength(waves.NumberOfWavelengths)
+        for i,w in enumerate(p.system.wavelengths,1):
+            obj = waves.GetWavelength(1) if i==1 else waves.AddWavelength(w.value,w.weight)
+            obj.Wavelength,obj.Weight = w.value,w.weight
+        waves.GetWavelength(p.system.primary_wave).MakePrimary()
+    if 'fields' not in skipped:
+        fields = data.Fields
+        fields.SetFieldType(getattr(z.SystemData.FieldType,FIELDS[p.system.field_type]))
+        fields.Normalization = z.SystemData.FieldNormalizationType.Radial
+        while fields.NumberOfFields > 1:
+            fields.RemoveField(fields.NumberOfFields)
+        for i,f in enumerate(p.system.fields,1):
+            obj = fields.GetField(1) if i==1 else fields.AddField(f.x,f.y,f.weight)
+            obj.X,obj.Y,obj.Weight = f.x,f.y,f.weight
+        fields.ClearVignetting()
     catalogs = data.MaterialCatalogs
     # Load only the requested catalogs to avoid same-name glass resolving elsewhere.
     for catalog in list(catalogs.GetCatalogsInUse()):
@@ -103,7 +120,8 @@ def build_system(connection: ZemaxConnection, p: Prescription, decisions):
     obj.Material = ''
     for index,(spec,decision) in enumerate(zip(p.surfaces,decisions),1):
         row = lde.GetSurfaceAt(index)
-        kind = z.Editors.LDE.SurfaceType.EvenAspheric if spec.kind=='even_asphere' else z.Editors.LDE.SurfaceType.Standard
+        kind = getattr(z.Editors.LDE.SurfaceType, {'even_asphere':'EvenAspheric',
+                       'odd_asphere':'ExtendedOddAsphere','standard':'Standard'}[spec.kind])
         if not row.ChangeType(row.GetSurfaceTypeSettings(kind)):
             raise RuntimeError(f'面 {spec.source_id} 无法设置面型')
         row.Comment = f'S{spec.source_id} | {spec.comment}'[:150]
@@ -129,21 +147,38 @@ def build_system(connection: ZemaxConnection, p: Prescription, decisions):
         else:
             fixed(row.MaterialCell)
             row.Material = decision['name'] if decision['mode']=='fixed' else ''
-        if spec.kind=='even_asphere':
-            for order in range(2,17,2):
-                cell = row.GetSurfaceCell(getattr(z.Editors.LDE.SurfaceColumn,f'Par{order//2}'))
+        if spec.kind in ('even_asphere','odd_asphere'):
+            if spec.kind == 'odd_asphere':
+                terms = row.GetSurfaceCell(z.Editors.LDE.SurfaceColumn.Par13)
+                fixed(terms); terms.IntegerValue = 16
+                norm = row.GetSurfaceCell(z.Editors.LDE.SurfaceColumn.Par14)
+                fixed(norm); norm.DoubleValue = 1.0
+                # In the normalized-mm system rho=r/1 mm, so the patent's
+                # dimensional A[n] values are numerically unchanged.
+            for order in asphere_orders(spec.kind):
+                cell = coefficient_cell(row,z,spec.kind,order)
                 fixed(cell)
                 cell.DoubleValue = spec.coefficients.get(order,0.0)
+    if p.system.image_semi_diameter is not None:
+        image = lde.GetSurfaceAt(lde.NumberOfSurfaces-1)
+        fixed(image.SemiDiameterCell)
+        image.SemiDiameter = p.system.image_semi_diameter
     system.UpdateStatus()
+    return {key:initial[key] for keys in skipped.values() for key in keys}
 
 
 def canonical(p, decisions):
     result = {'system': {'units':'mm','object_distance':p.system.object_distance,
         'aperture_type':p.system.aperture_type, 'field_type':p.system.field_type,
-        'fields':[f.model_dump() for f in p.system.fields],
+        'fields':[f.model_dump() for f in p.system.fields], 'ray_aiming':ray_aiming_settings(p)['mode'],
         'wavelengths':[w.model_dump() for w in p.system.wavelengths], 'primary_wave':p.system.primary_wave}, 'surfaces':[]}
     if p.system.aperture_type!='float_stop':
         result['system']['aperture_value']=p.system.aperture_value
+    for keys in skipped_parameters(p).values():
+        for key in keys:
+            result['system'].pop(key, None)
+    if p.system.image_semi_diameter is not None:
+        result['system'].update(image_semi_diameter=p.system.image_semi_diameter, image_semi_diameter_solve='Fixed')
     for index,(s,d) in enumerate(zip(p.surfaces,decisions),1):
         material = {'mode':d['mode'], 'solve':'MaterialModel' if d['mode']=='model' else 'Fixed'}
         if d['mode']=='model':
@@ -158,9 +193,11 @@ def canonical(p, decisions):
         if s.semi_diameter is not None:
             surface['semi_diameter']=s.semi_diameter
             surface['semi_diameter_solve']='Fixed'
-        if s.kind=='even_asphere':
-            surface['coefficients']={str(n):s.coefficients.get(n,0.0) for n in range(2,17,2)}
-            surface['coefficient_solves']={str(n):'Fixed' for n in range(2,17,2)}
+        if s.kind in ('even_asphere','odd_asphere'):
+            surface['coefficients']={str(n):s.coefficients.get(n,0.0) for n in asphere_orders(s.kind)}
+            surface['coefficient_solves']={str(n):'Fixed' for n in asphere_orders(s.kind)}
+            if s.kind == 'odd_asphere':
+                surface.update(maximum_term=16,normalization_radius=1.0,maximum_term_solve='Fixed',normalization_radius_solve='Fixed')
         result['surfaces'].append(surface)
     return result
 
@@ -169,19 +206,29 @@ def _distance(v):
     return 'Infinity' if math.isinf(v) or v >= 1e19 else float(v)
 
 
-def snapshot(connection, p):
-    system,z = connection.system,connection.api
-    data,lde = system.SystemData,system.LDE
+def read_system_parameters(data):
     f,w = data.Fields,data.Wavelengths
-    result={'system':{'units':'mm' if str(data.Units.LensUnits)=='Millimeters' else str(data.Units.LensUnits),
-        'object_distance':_distance(lde.GetSurfaceAt(0).Thickness),
+    return {
         'aperture_type':next((k for k,v in APERTURES.items() if v==str(data.Aperture.ApertureType)),str(data.Aperture.ApertureType)),
+        'aperture_value':data.Aperture.ApertureValue,
         'field_type':next((k for k,v in FIELDS.items() if v==str(f.GetFieldType())),str(f.GetFieldType())),
         'fields':[{'x':f.GetField(i).X,'y':f.GetField(i).Y,'weight':f.GetField(i).Weight} for i in range(1,f.NumberOfFields+1)],
         'wavelengths':[{'value':w.GetWavelength(i).Wavelength,'weight':w.GetWavelength(i).Weight} for i in range(1,w.NumberOfWavelengths+1)],
-        'primary_wave':next((i for i in range(1,w.NumberOfWavelengths+1) if w.GetWavelength(i).IsPrimary),None)},'surfaces':[]}
-    if p.system.aperture_type!='float_stop':
-        result['system']['aperture_value']=data.Aperture.ApertureValue
+        'primary_wave':next((i for i in range(1,w.NumberOfWavelengths+1) if w.GetWavelength(i).IsPrimary),None)}
+
+
+def snapshot(connection, p):
+    system,z = connection.system,connection.api
+    data,lde = system.SystemData,system.LDE
+    result={'system':read_system_parameters(data),'surfaces':[]}
+    result['system'].update(units='mm' if str(data.Units.LensUnits)=='Millimeters' else str(data.Units.LensUnits),
+                            object_distance=_distance(lde.GetSurfaceAt(0).Thickness),ray_aiming=str(data.RayAiming.RayAiming))
+    if p.system.aperture_type=='float_stop' and 'aperture' not in skipped_parameters(p):
+        result['system'].pop('aperture_value',None)
+    if p.system.image_semi_diameter is not None:
+        image = lde.GetSurfaceAt(lde.NumberOfSurfaces-1)
+        result['system'].update(image_semi_diameter=image.SemiDiameter,
+                                image_semi_diameter_solve=str(image.SemiDiameterCell.GetSolveData().Type))
     for i in range(1,lde.NumberOfSurfaces-1):
         row=lde.GetSurfaceAt(i)
         solve=row.MaterialCell.GetSolveData()
@@ -193,16 +240,21 @@ def snapshot(connection, p):
             mat.update(name=row.Material.upper(),catalog=Path(row.MaterialCatalog).stem.upper())
         else:
             mat['name']=''
-        surface={'index':i,'kind':{'Standard':'standard','EvenAspheric':'even_asphere'}.get(str(row.Type),str(row.Type)),
+        surface={'index':i,'kind':{'Standard':'standard','EvenAspheric':'even_asphere','ExtendedOddAsphere':'odd_asphere'}.get(str(row.Type),str(row.Type)),
                  'is_stop':row.IsStop,'radius':_distance(row.Radius),'thickness':row.Thickness,'conic':row.Conic,'material':mat,
                  'radius_solve':str(row.RadiusCell.GetSolveData().Type),'thickness_solve':str(row.ThicknessCell.GetSolveData().Type),
                  'conic_solve':str(row.ConicCell.GetSolveData().Type)}
         if i<=len(p.surfaces) and p.surfaces[i-1].semi_diameter is not None:
             surface.update(semi_diameter=row.SemiDiameter,semi_diameter_solve=str(row.SemiDiameterCell.GetSolveData().Type))
-        if surface['kind']=='even_asphere':
-            cells={str(n):row.GetSurfaceCell(getattr(z.Editors.LDE.SurfaceColumn,f'Par{n//2}')) for n in range(2,17,2)}
+        if surface['kind'] in ('even_asphere','odd_asphere'):
+            cells={str(n):coefficient_cell(row,z,surface['kind'],n) for n in asphere_orders(surface['kind'])}
             surface['coefficients']={k:v.DoubleValue for k,v in cells.items()}
             surface['coefficient_solves']={k:str(v.GetSolveData().Type) for k,v in cells.items()}
+            if surface['kind'] == 'odd_asphere':
+                terms = row.GetSurfaceCell(z.Editors.LDE.SurfaceColumn.Par13)
+                norm = row.GetSurfaceCell(z.Editors.LDE.SurfaceColumn.Par14)
+                surface.update(maximum_term=terms.IntegerValue,normalization_radius=norm.DoubleValue,
+                    maximum_term_solve=str(terms.GetSolveData().Type),normalization_radius_solve=str(norm.GetSolveData().Type))
         result['surfaces'].append(surface)
     return result
 
@@ -230,6 +282,8 @@ def compare(expected, actual, path=''):
 
 
 def optical_checks(connection, p):
+    if skipped_parameters(p):
+        return {'skipped':True,'reason':'口径、视场或波长未完整提供，未按专利条件进行光学检查','ray_trace_passed':None}
     system,z=connection.system,connection.api
     checks={'status':system.UpdateStatus(),'rays':[],'targets':{}}
     first=system.LDE.GetFirstOrderData(0.0,0.0,0.0,0.0,0.0)
@@ -269,19 +323,36 @@ def optical_checks(connection, p):
     return checks
 
 
-def export_prescription(p: Prescription, config: dict, output: Path):
+def export_prescription(p: Prescription, config: dict, output: Path, import_settings=None):
     glasses=read_catalogs(config['catalog_dirs'])
-    report=validate(p,glasses)
+    original = p
+    settings = import_settings or {}
+    plan = prepare_import(p, glasses, settings.get('overrides'))
+    report = plan.report
     if not report.ready:
         raise ValueError('校验未通过：'+ '; '.join(i.message for i in report.issues if i.severity=='error')[:1200])
+    if plan.requires_confirmation and settings.get('confirmed') is not True:
+        raise ValueError('请先确认导入提示，再继续导入 Zemax')
+    p = plan.prescription
+    import_record = dict(confirmed=settings.get('confirmed') is True, changes=plan.changes,
+        skipped_parameters=plan.skipped,
+        assumptions=original.assumptions, source_review_complete=original.review_complete,
+        material_policy='直接输入给定折射率、阿贝数或精确材料牌号；不检查或转换材料谱线定义',
+        ray_aiming=ray_aiming_settings(p),
+        has_provisional_settings=bool(plan.skipped or plan.changes or original.assumptions or not original.review_complete))
     output.mkdir(parents=True,exist_ok=False)
+    (output/'original.json').write_text(original.model_dump_json(indent=2),encoding='utf-8')
+    (output/'import_settings.json').write_text(json.dumps(import_record,ensure_ascii=False,indent=2),encoding='utf-8')
     (output/'prescription.json').write_text(p.model_dump_json(indent=2),encoding='utf-8')
     (output/'validation.json').write_text(report.model_dump_json(indent=2),encoding='utf-8')
     q=normalized_mm(p)
     expected=canonical(q,report.material_decisions)
     with ZemaxConnection(config['zemax_install']) as connection:
-        build_system(connection,q,report.material_decisions)
-        target=(output/'lens.zos').resolve()
+        retained=build_system(connection,q,report.material_decisions)
+        expected['system'].update(retained)
+        import_record['zemax_initial_settings_retained']=retained
+        (output/'import_settings.json').write_text(json.dumps(import_record,ensure_ascii=False,indent=2),encoding='utf-8')
+        target=(output/'lens.zmx').resolve()
         connection.system.SaveAs(str(target))
         if not target.is_file():
             raise RuntimeError('Zemax 没有生成预期镜头文件')
@@ -290,7 +361,7 @@ def export_prescription(p: Prescription, config: dict, output: Path):
         actual=snapshot(connection,q)
         diffs=compare(expected,actual)
         result={'write_verified':not diffs,'diffs':diffs,'zemax_version':str(connection.app.OpticStudioVersion),
-                'lens_file':str(target),'expected':expected,'actual':actual,
+                'lens_file':str(target),'expected':expected,'actual':actual,'import_settings':import_record,
                 'surface_mapping':{s.source_id:i for i,s in enumerate(q.surfaces,1)}}
         if not diffs:
             try:

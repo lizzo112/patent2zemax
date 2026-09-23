@@ -1,0 +1,4429 @@
+{
+  "document_id": "52fc3acffb9cbef2e2fe",
+  "name": "US20130063829A1.pdf",
+  "pages": [
+    {
+      "page": 13,
+      "text": "US 2013/0063829 A1\n2\n[0031]FIGS. 1 and 6 respectively illustrate optical arrange-\nments of fixed focus lens systems according to exemplary\nembodiments.\n[0032]   Refcrring 1o FIGS. 1 and 6, cach of the fixcd focus\nlens systems includes a first lens group G1 having a ncgativc\nrefractive power and a secondlensgroup G2 having apositive\nrefractive power, which are sequentially arranged from an\nobject side Ol3.I to an image side IMGi.\n[0033] Lenises of the fixed focus lens system according to\nthc cmbodimcnts usc a lens matcrial having a large Abbe's\nnumbcr so as to reducc as much as possible a dliffcrcncc\nbclwccn Iocal lengths with respcct to light oI dillcrcnt wavc-\nlengths, for example, in order to reduce a difference between\na focal length with respect to visible rays and a focal length\nwith respect to infrared rays. For example, the second lens\ngroup G2 may include two lenses having an Abbe*s number\nof 80 or greater.\n[0034]  Thc first lens group G1 may include a first lens 110\nhaving a negative refractive power, a second lens 120 having\na negative refractive power, and a third lens 130 having a\npositive refractive power that are sequentially arranged from\nthe object side OBJto the image side IMG. The first lens 110\nmay have a meniscus shape that is convex toward the object\nside OBJ, thc sccond lens 120 may be bi-concavc, and thc\nthird lcns 130 may be bi-convcx. Howcvcr, the shapc of thc\nfirst lens group G1 is not limited as illustrated.\n[0035]'The second lens group G2 may include a fourth lens\n210 having a positive refractive power, a fifth lens 220 having\na positive refractive power, and a sixth lens 230 having a\nnegative refractive power that are sequentially arranged from\nthc objccl side OBJ to the imagc side IMG. The fifih lens 220\nand thc sixth lcns 230 may form a doublc1 lcns. By bonding\nthe fifth lens 220 formed of a material having a relatively large\nAbbe'snumber andthesixthlens230formedof amaterial\nhaving a relatively small Abbe's number, chromatic aberra-\ntion is to be corrected. The fourth lens 210 may be bi-convex,\nthe fifth lens 220 may be bi-convex, and the sixth lens 230\nmay have a mcniscus shape that is convex loward the imagc\nside I. Howcver, the shape ol the sccond lens group G2 is n01\nlimited to that illustrated in the figures.\n[0036]‘1he fixed focus lens system according to the above\nembodiments are formed of a lens material having a large\nAbbe's number so as to reduce as much as possible a differ-\ncncc bctwccn focal lengths with rcspcc1 1o ligh1 of dillercn1\nwavclcngths, lor cxample, a differcnce bctwccn a Iocal lcngth\nwith respcct to visible rays and a focal length with respcct to\ninfrared rays.Ior example,the fourth lens 210 and/orthe fifth\nlens 220 are formedofa material having an Abbe's numberof\n80 or greater.\n[0037] The image side IMG is an imaging plane of an\nimaging devicc (no1 shown) such as a charge couplcd devicc\n(CCD) or a complcmcntary mctal-oxide scmiconductor\n(CMOS).\n[0038]A member I) is a duummy glass, and for example, an\noptical low pass filter(OLPF)may be included at this location\nof the member D.Alternatively. to use a fixed focus lens\nsystem in a survcillance camcra, a day-and-night filtcr con-\nvcrling unit may be includcd a1 this localion. The day-and-\nnight filtcr convcrting uni1 controls a filtcr according to an\namount of light such that the (O1.Pl operates during day and\nthe (].Pl does not operate during night.\nMar. 14, 2013\n[0039]The fixed focus lens system may include the first\nlens group G1 and the sccond lens group G1 including lenscs\nsatislying the lollowing condilion:\n0.94≤/1./2|<1.06 (1),\n[0040] where f1 denotes a focal length ofthe first lens group\n(Gi1, and f2 denotes a focal length of the second lens group (i2.\n[0041]Condition (1) determines a range of a ratio of the\nfocal lengths of the first lens group G1 and the second lens\ngroup G2, and accordingly, relraclive powcrs of the firs1 lens\ngroup G1 and the sccond lens group G2 are appropriatcly\ndisiributed to improvc resolution. For valucs highcr than thc\nupper limit of condition (1), spherical aberration and longi-\ntudinal chromatic aberration increase to decrease optical per-\nformance.Also, for values smaller than the lower limit of\ncondition (1),astigmatism and coma increase to decrease\noptical performancc.\n[0042] In adlition, the fixcd focus lens systcm may Iurihcr\nsatisly the following condiion:\n2.5<v3/v4≤3 (2),\n[0043]where v3 and v4 are anAbbe's number ofthe third\nlens 130 and an Abbe's number of the fourth lens 210.\n[0044]When the fixed focus lens system is outside the\nabove range, an optinmum focus position varies as a wave-\nlcngth varics from a visible ray arca 1o a ncar-inlrarcd arca.\nThat is, a defocus amounl according to the variation in wave-\nlengths increases.\n[0045]In addition, the fixed focus lens system may further\nsatisfy the following condition:\nFno≤1.85 (3),\n[0046]where Fno denotes an F-number, and the above con-\ndition defines luminance of the fixed focus lens system, and\naccordingly, the fixcd focus lcns systcm has luminance that is\nappropriale for the fixαd focus lens systcm 1o be applicd 10 a\nsurveillance camera.\n[0047] In addition, the fixed focus lens system may further\nsatisfy the following condition:\nBFT/EFT.>2.S (4),\n[0048]where BFL denotes a back-focal length, and EFL\ndcnotcs an cntirc focal lcngih.BFL denotcs a distancc\nbclwccn a lens surface of the fixcd focus lens closcst to 1hc\nimage side IMG and 1he image side IMG, and condition (2) is\nto provide a sufficient 13ll, for, for example, a day-and-night\nfilter converting unit to be included at this location.\n[0049] Hereinafter, specific lens data according to various\nembodiments of the fixed focal lens system according to the\ncmbodimcntswillbcdescribcd.\n[0050] Hercinaficr, EFL dcnolcs a flocal lcngih of the fixcd\nlocus lens syslem, and Fno denotes an F-numbcr of the fixcd\nfocus lens system, and 2o denotes a viewing angle ofthe fixed\nfocus lens system.\nFirs1 Embodimcnt\n[0051]IIKi. 1 illustrates an optical arrangement of a fixed\nfocus lens system according to an embodiment. 1lGi. 2 illus-\ntrates longitudinal spherical aberration, astigmatic field\ncurves, and distortion of the fixed focus lens system ofFIG.1.\nFIG.3 illustratcs coma abcrration of the fixcd focus lens\nsystcm of FIG. 1. The longitudinal sphcrical abcrration and\ncoma abcrration arc shown with respcc1 to light having a\nwavelength of850.00 nm, 656.28 nm, 587.56 nm, 546.07 nm,\n486.13 nm, 435.84 nm, and the astigmatic field curves show",
+      "width": 614.4,
+      "height": 792,
+      "blocks": [
+        {
+          "rows": [
+            [
+              "US 2013/0063829 A1"
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            55.48790588378906,
+            183.52829223632813,
+            65.86693725585937
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "2"
+            ]
+          ],
+          "bbox": [
+            300.2826708984375,
+            70.65725646972656,
+            306.68016357421874,
+            79.43951843261719
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "[0031]FIGS. 1 and 6 respectively illustrate optical arrange-"
+            ]
+          ],
+          "bbox": [
+            79.16906799316406,
+            108.1814501953125,
+            294.2850146484375,
+            117.362900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "ments of fixed focus lens systems according to exemplary"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            117.762099609375,
+            294.2850146484375,
+            128.54032470703126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "embodiments."
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            128.14112548828126,
+            129.94922241210938,
+            138.52016235351562
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "[0032]   Refcrring 1o FIGS. 1 and 6, cach of the fixcd focus"
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            143.70967529296874,
+            294.6848510742187,
+            152.89113647460937
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "lens systems includes a first lens group G1 having a ncgativc"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            154.08871215820312,
+            294.6848510742187,
+            163.27016235351562
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "refractive power and a secondlensgroup G2 having apositive"
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            164.0685498046875,
+            294.6848510742187,
+            173.25
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "refractive power, which are sequentially arranged from an"
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            173.25,
+            295.88438232421873,
+            184.42742431640625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "object side Ol3.I to an image side IMGi."
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            184.02822509765625,
+            219.11438232421875,
+            193.20967529296874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "[0033] Lenises of the fixed focus lens system according to"
+            ]
+          ],
+          "bbox": [
+            79.16906799316406,
+            198.7983984375,
+            294.6848510742187,
+            207.9798486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "thc cmbodimcnts usc a lens matcrial having a large Abbe's"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            207.9798486328125,
+            295.4845458984375,
+            217.95967529296874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "numbcr so as to reducc as much as possible a dliffcrcncc"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            218.75807373046874,
+            295.4845458984375,
+            227.93952392578126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "bclwccn Iocal lengths with respcct to light oI dillcrcnt wavc-"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            228.737900390625,
+            294.6848510742187,
+            237.9193505859375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "lengths, for example, in order to reduce a difference between"
+            ]
+          ],
+          "bbox": [
+            79.16906799316406,
+            238.7177490234375,
+            295.0846875,
+            247.89919921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "a focal length with respect to visible rays and a focal length"
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            248.2983984375,
+            295.0846875,
+            258.67742431640625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "with respect to infrared rays. For example, the second lens"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            258.2782250976563,
+            295.0846875,
+            268.6572509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "group G2 may include two lenses having an Abbe*s number"
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            266.661298828125,
+            295.4845458984375,
+            279.83467529296877
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "of 80 or greater."
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            279.036298828125,
+            136.34672607421874,
+            288.2177490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "[0034]  Thc first lens group G1 may include a first lens 110"
+            ]
+          ],
+          "bbox": [
+            79.16906799316406,
+            293.8064501953125,
+            295.0846875,
+            302.987900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "having a negative refractive power, a second lens 120 having"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            303.387099609375,
+            295.0846875,
+            313.76612548828126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "a negative refractive power, and a third lens 130 having a"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            312.9677490234375,
+            295.88438232421873,
+            323.3467749023437
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "positive refractive power that are sequentially arranged from"
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            323.3467749023437,
+            295.0846875,
+            333.72580078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the object side OBJto the image side IMG. The first lens 110"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            332.92742431640625,
+            295.0846875,
+            342.50807373046877
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "may have a meniscus shape that is convex toward the object"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            343.3064501953125,
+            294.6848510742187,
+            352.887099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "side OBJ, thc sccond lens 120 may be bi-concavc, and thc"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            353.685498046875,
+            294.6848510742187,
+            362.8669482421875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "third lcns 130 may be bi-convcx. Howcvcr, the shapc of thc"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            362.8669482421875,
+            294.6848510742187,
+            372.44759765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "first lens group G1 is not limited as illustrated."
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            373.6451513671875,
+            246.3037646484375,
+            382.8266015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "[0035]'The second lens group G2 may include a fourth lens"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            388.0161474609375,
+            295.4845458984375,
+            398.3951513671875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "210 having a positive refractive power, a fifth lens 220 having"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            397.9959521484375,
+            295.0846875,
+            408.375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "a positive refractive power, and a sixth lens 230 having a"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            407.97580078125,
+            295.88438232421873,
+            418.3548486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "negative refractive power that are sequentially arranged from"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            418.7540478515625,
+            294.6848510742187,
+            427.935498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "thc objccl side OBJ to the imagc side IMG. The fifih lens 220"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            427.137099609375,
+            295.4845458984375,
+            437.9153466796875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "and thc sixth lcns 230 may form a doublc1 lcns. By bonding"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            437.9153466796875,
+            294.6848510742187,
+            447.8951513671875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the fifth lens 220 formed of a material having a relatively large"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            447.4959521484375,
+            294.6848510742187,
+            457.875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Abbe'snumber andthesixthlens230formedof amaterial"
+            ]
+          ],
+          "bbox": [
+            79.56890991210938,
+            458.6733984375,
+            294.2850146484375,
+            466.6572509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "having a relatively small Abbe's number, chromatic aberra-"
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            468.2540478515625,
+            295.4845458984375,
+            477.435498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "tion is to be corrected. The fourth lens 210 may be bi-convex,"
+            ]
+          ],
+          "bbox": [
+            77.16984741210938,
+            477.036298828125,
+            294.6848510742187,
+            488.213701171875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the fifth lens 220 may be bi-convex, and the sixth lens 230"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            488.213701171875,
+            294.6848510742187,
+            497.3951513671875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "may have a mcniscus shape that is convex loward the imagc"
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            497.3951513671875,
+            295.0846875,
+            508.1733984375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "side I. Howcver, the shape ol the sccond lens group G2 is n01"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            507.77419921875,
+            294.6848510742187,
+            517.7540478515625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "limited to that illustrated in the figures."
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            517.3548486328125,
+            219.11438232421875,
+            527.334697265625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "[0036]‘1he fixed focus lens system according to the above"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            532.125,
+            295.4845458984375,
+            542.9032470703125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "embodiments are formed of a lens material having a large"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            542.1048486328125,
+            295.0846875,
+            552.8830517578125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Abbe's number so as to reduce as much as possible a differ-"
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            552.084697265625,
+            295.0846875,
+            562.862900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "cncc bctwccn focal lengths with rcspcc1 1o ligh1 of dillercn1"
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            562.862900390625,
+            294.2850146484375,
+            572.0443505859375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "wavclcngths, lor cxample, a differcnce bctwccn a Iocal lcngth"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            572.8427490234375,
+            294.6848510742187,
+            582.02419921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "with respcct to visible rays and a focal length with respcct to"
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            583.221796875,
+            294.6848510742187,
+            592.4032470703125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "infrared rays.Ior example,the fourth lens 210 and/orthe fifth"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            592.8024462890625,
+            294.6848510742187,
+            601.983896484375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "lens 220 are formedofa material having an Abbe's numberof"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            601.983896484375,
+            295.88438232421873,
+            612.762099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "80 or greater."
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            612.762099609375,
+            126.35062866210937,
+            622.7419482421875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "[0037] The image side IMG is an imaging plane of an"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            627.1330517578125,
+            295.0846875,
+            637.911298828125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "imaging devicc (no1 shown) such as a charge couplcd devicc"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            638.310498046875,
+            294.2850146484375,
+            647.4919482421875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(CCD) or a complcmcntary mctal-oxide scmiconductor"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            647.8911474609375,
+            295.4845458984375,
+            658.2701513671875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(CMOS)."
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            657.87099609375,
+            112.35610107421876,
+            667.4516015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "[0038]A member I) is a duummy glass, and for example, an"
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            673.0403466796874,
+            294.6848510742187,
+            682.221796875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "optical low pass filter(OLPF)may be included at this location"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            682.221796875,
+            294.6848510742187,
+            692.2016015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "of the member D.Alternatively. to use a fixed focus lens"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            692.2016015625,
+            294.6848510742187,
+            701.7822509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "system in a survcillance camcra, a day-and-night filtcr con-"
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            701.7822509765625,
+            295.0846875,
+            712.560498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "vcrling unit may be includcd a1 this localion. The day-and-"
+            ]
+          ],
+          "bbox": [
+            79.16906799316406,
+            712.560498046875,
+            295.0846875,
+            721.7419482421875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "night filtcr convcrting uni1 controls a filtcr according to an"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            722.9395458984375,
+            295.4845458984375,
+            732.12099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "amount of light such that the (O1.Pl operates during day and"
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            731.721796875,
+            295.4845458984375,
+            742.5
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the (].Pl does not operate during night."
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            742.5,
+            223.91250732421875,
+            752.479892578125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Mar. 14, 2013"
+            ]
+          ],
+          "bbox": [
+            457.14140625,
+            54.29032470703125,
+            526.71421875,
+            67.06451843261719
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0039]The fixed focus lens system may include the first"
+            ]
+          ],
+          "bbox": [
+            313.19765624999997,
+            107.78226196289063,
+            528.3136083984375,
+            116.96371215820312
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "lens group G1 and the sccond lens group G1 including lenscs"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            117.762099609375,
+            528.7134448242188,
+            128.14112548828126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "satislying the lollowing condilion:"
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            128.54032470703126,
+            436.749375,
+            137.72177490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "0.94≤/1./2|<1.06",
+              "(1),"
+            ]
+          ],
+          "bbox": [
+            332.39015625,
+            141.71371215820312,
+            529.5131396484375,
+            152.0927490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0040] where f1 denotes a focal length ofthe first lens group"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            154.887099609375,
+            528.3136083984375,
+            166.06452392578126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "(Gi1, and f2 denotes a focal length of the second lens group (i2."
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            165.26613647460937,
+            527.9137499999999,
+            175.24597412109375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0041]Condition (1) determines a range of a ratio of the"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            174.84677490234375,
+            528.7134448242188,
+            185.625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "focal lengths of the first lens group G1 and the second lens"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            184.82662353515624,
+            528.7134448242188,
+            195.6048486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "group G2, and accordingly, relraclive powcrs of the firs1 lens"
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            194.8064501953125,
+            528.7134448242188,
+            205.98387451171874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "group G1 and the sccond lens group G2 are appropriatcly"
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            205.18547607421874,
+            528.3136083984375,
+            215.96372314453126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "disiributed to improvc resolution. For valucs highcr than thc"
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            215.96372314453126,
+            528.7134448242188,
+            225.14517333984375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "upper limit of condition (1), spherical aberration and longi-"
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            224.74597412109375,
+            529.11328125,
+            235.9233984375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "tudinal chromatic aberration increase to decrease optical per-"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            235.9233984375,
+            528.3136083984375,
+            245.1048486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "formance.Also, for values smaller than the lower limit of"
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            245.1048486328125,
+            529.5131396484375,
+            254.685498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "condition (1),astigmatism and coma increase to decrease"
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            255.88307373046874,
+            528.7134448242188,
+            265.06452392578126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "optical performancc."
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            265.06452392578126,
+            387.56859924316404,
+            275.4435498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0042] In adlition, the fixcd focus lens systcm may Iurihcr"
+            ]
+          ],
+          "bbox": [
+            312.7978126144409,
+            275.8427490234375,
+            528.3136083984375,
+            285.02419921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "satisly the following condiion:"
+            ]
+          ],
+          "bbox": [
+            311.1984377288818,
+            285.02419921875,
+            425.1539099121094,
+            295.80242431640625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "2.5<v3/v4≤3",
+              "(2),"
+            ]
+          ],
+          "bbox": [
+            332.39015625,
+            299.3951733398437,
+            529.5131396484375,
+            308.5766235351563
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0043]where v3 and v4 are anAbbe's number ofthe third"
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            312.9677490234375,
+            528.7134448242188,
+            322.5483984375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "lens 130 and an Abbe's number of the fourth lens 210."
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            323.3467749023437,
+            507.52171875,
+            332.5282250976563
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0044]When the fixed focus lens system is outside the"
+            ]
+          ],
+          "bbox": [
+            312.7978126144409,
+            333.3266235351563,
+            528.7134448242188,
+            342.50807373046877
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "above range, an optinmum focus position varies as a wave-"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            343.3064501953125,
+            529.5131396484375,
+            353.685498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "lcngth varics from a visible ray arca 1o a ncar-inlrarcd arca."
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            352.487900390625,
+            529.11328125,
+            363.26612548828126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "That is, a defocus amounl according to the variation in wave-"
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            362.4677490234375,
+            529.11328125,
+            373.6451513671875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "lengths increases."
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            372.44759765625,
+            376.3729705810547,
+            383.22580078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0045]In addition, the fixed focus lens system may further"
+            ]
+          ],
+          "bbox": [
+            312.7978126144409,
+            383.625,
+            528.3136083984375,
+            392.8064501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "satisfy the following condition:"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            393.2056494140625,
+            424.7540625,
+            403.185498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "Fno≤1.85",
+              "(3),"
+            ]
+          ],
+          "bbox": [
+            332.79000091552734,
+            407.97580078125,
+            529.5131396484375,
+            416.358896484375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0046]where Fno denotes an F-number, and the above con-"
+            ]
+          ],
+          "bbox": [
+            312.7978126144409,
+            421.14919921875,
+            529.11328125,
+            430.3306494140625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "dition defines luminance of the fixed focus lens system, and"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            430.3306494140625,
+            529.11328125,
+            441.108896484375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "accordingly, the fixcd focus lcns systcm has luminance that is"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            440.709697265625,
+            528.7134448242188,
+            450.689501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "appropriale for the fixαd focus lens systcm 1o be applicd 10 a"
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            450.2903466796875,
+            528.7134448242188,
+            461.8669482421875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "surveillance camera."
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            460.2701513671875,
+            387.1687518310547,
+            470.64919921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0047] In addition, the fixed focus lens system may further"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            470.64919921875,
+            528.3136083984375,
+            481.0282470703125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "satisfy the following condition:"
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            481.4274462890625,
+            425.1539099121094,
+            490.608896484375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "BFT/EFT.>2.S",
+              "(4),"
+            ]
+          ],
+          "bbox": [
+            333.18984558105467,
+            495.7983984375,
+            529.5131396484375,
+            504.5806494140625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0048]where BFL denotes a back-focal length, and EFL"
+            ]
+          ],
+          "bbox": [
+            312.7978126144409,
+            508.971796875,
+            529.11328125,
+            518.1532470703125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "dcnotcs an cntirc focal lcngih.BFL denotcs a distancc"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            518.9516015625,
+            529.11328125,
+            528.1330517578125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "bclwccn a lens surface of the fixcd focus lens closcst to 1hc"
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            529.3306494140625,
+            527.9137499999999,
+            537.314501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "image side IMG and 1he image side IMG, and condition (2) is"
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            539.310498046875,
+            528.3136083984375,
+            548.4919482421875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "to provide a sufficient 13ll, for, for example, a day-and-night"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            548.4919482421875,
+            528.7134448242188,
+            558.87099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "filter converting unit to be included at this location."
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            558.07259765625,
+            496.7259375,
+            568.85080078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0049] Hereinafter, specific lens data according to various"
+            ]
+          ],
+          "bbox": [
+            312.7978126144409,
+            568.85080078125,
+            528.3136083984375,
+            578.0322509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "embodiments of the fixed focal lens system according to the"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            578.0322509765625,
+            528.7134448242188,
+            588.810498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "cmbodimcntswillbcdescribcd."
+            ]
+          ],
+          "bbox": [
+            312.7978126144409,
+            589.209697265625,
+            426.75328857421874,
+            597.1935498046874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0050] Hercinaficr, EFL dcnolcs a flocal lcngih of the fixcd"
+            ]
+          ],
+          "bbox": [
+            312.7978126144409,
+            598.7903466796874,
+            528.3136083984375,
+            607.971796875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "locus lens syslem, and Fno denotes an F-numbcr of the fixcd"
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            609.1693505859375,
+            528.3136083984375,
+            618.35080078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "focus lens system, and 2o denotes a viewing angle ofthe fixed"
+            ]
+          ],
+          "bbox": [
+            311.1984377288818,
+            617.9516015625,
+            529.11328125,
+            628.7298486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "focus lens system."
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            628.3306494140625,
+            378.37219116210935,
+            638.709697265625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "Firs1 Embodimcnt"
+            ]
+          ],
+          "bbox": [
+            387.1687518310547,
+            647.8911474609375,
+            453.1429760742187,
+            657.07259765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0051]IIKi. 1 illustrates an optical arrangement of a fixed"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            662.262099609375,
+            528.7134448242188,
+            672.6411474609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "focus lens system according to an embodiment. 1lGi. 2 illus-"
+            ]
+          ],
+          "bbox": [
+            312.7978126144409,
+            673.0403466796874,
+            529.11328125,
+            682.221796875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "trates longitudinal spherical aberration, astigmatic field"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            682.221796875,
+            528.7134448242188,
+            692.2016015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "curves, and distortion of the fixed focus lens system ofFIG.1."
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            692.2016015625,
+            529.11328125,
+            702.1814501953126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "FIG.3 illustratcs coma abcrration of the fixcd focus lens"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            702.5806494140625,
+            528.7134448242188,
+            711.762099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "systcm of FIG. 1. The longitudinal sphcrical abcrration and"
+            ]
+          ],
+          "bbox": [
+            311.1984377288818,
+            711.762099609375,
+            529.11328125,
+            722.9395458984375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "coma abcrration arc shown with respcc1 to light having a"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            722.5403466796874,
+            528.7134448242188,
+            732.5201513671875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "wavelength of850.00 nm, 656.28 nm, 587.56 nm, 546.07 nm,"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            731.721796875,
+            528.7134448242188,
+            742.5
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "486.13 nm, 435.84 nm, and the astigmatic field curves show"
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            742.89919921875,
+            528.3136083984375,
+            752.080693359375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        }
+      ],
+      "scan": false
+    },
+    {
+      "page": 14,
+      "text": "US 2013/0063829A1\n3\ntangential field curvature (T) and sagittal field curvature (S)\nwith respect to light having a wavelength 546.07 nm, and\ndistortion is with respect to light having a wavelength of\n546.07 nm.\n[0052]FIG. 4 is a modulus transfer function (MTF) graph\nof visible rays ol thc fixcd focus lcns systcm of FIG. 1. FIG.\n5 is a MTF graph of near-infrared rays of the fixed focus lens\nsystem of FIG. 1. Rcferring to the MTF graphs, a horizontal\naxis denotes spatial frequency, a vertical axis denotes modu-\nlation of an optical iransfer function, doltcd lincs dcnote a\ntangential field, and a solid line denotes a sagittal field.\n[0053]  Tablcs I and 2 show lens data of the fixcd focus lcns\nsystem of IIGi. 1.\nTA131\nEFL 3.00\nFno 1.8.5\n11/12 0.995\n20> 127.88\nTABLE 2\nSecond limbodiment\n[0054]FIG. 6 illustralcs an optical arrangcmcnt ol a fixcd\nfocus lens system according to another exemplary embodi-\nment. FIG. 7 illustrates spherical aberration, astigmatic field\ncurves, and distortion ofthe fixed focus lens system of]IGi. 6.\nFIG.8 illustrates coma aberration of the fixed focus lens\nsystem oI FIG. 6.\n[0055]FIG. 9 is a MTF graph of visible rays of the fixed\nlocus lcns systcm of FIG. 6. FIG. 10 is a MTF graph ol\nnear-infrared rays of the fixed focus lens system of FIG. 6.\n[0056] Tablcs 3 and 4 show lens data of the fixcd focus lcns\nsystem of FIG. 6.\nTA3L3\nEFL 3.00\nFno 1.83\nIf1/f2 1.056\n200 127.64*\nMar. 14, 2013\nTABLE 4\n[0057]According to the exemplary embodiments, the fixed\nfocus lens system having the above-described lens structure\nhas a large viewing angle and high luminance.\n[0058] The fixed focus lens system according to the exem-\nplary embodiments may be used in an image capturing appa-\nratus together with an imaging device that converts an optical\nimage forned by using the fixed focus lens systern into an\nelectrical signal. The image capturing apparatus may sense a\nmotion of an objcct distributcd in a large arca, no1 only during\nthc day bu1 also at night, according to a small defocus with\nrespect to a variation in wavelengths and luminance of the\nabove-described zoom lens system. ‘T'hus, the image captur-\ning apparatus may be used as, for example, a surveillance\ncamera.\n[0059] While the inventive concept has been particularly\nshown and described with reference to exemplary embodi-\nments thereof, it will be understood by those of ordlinary skill\nin thc art that various changcs in form and dctails may bc\nmade thcrcin withou1 deparling Irom 1he spiri1 and scope ol\nthe inventive concep1 as defincd by the following claims.\n1. A fixed focus lens system comprising:\na first lens group having a negative refractive power and\ncomprising a first lens having a negative refractive\npower, a second lens having a negative refractive power,\nand a third lcns having a positivc refractivc powcr,\nwhcrcin the first through third lcnscs arc scqucntially\narrangcd from an objcc1 side to an image side; and\na second lens group having a positive refractive power and\ncomprising twolenses having an.Abbe's numberof80or\ngreater, wherein the second lens group comprises a\nfourth lens having a positive refractive power, a fifth lens\nhaving a positive refractive power, and a sixth lens hav-\ning a ncgalive refractivc powcr, whcrcin thc fourth\nthrough sixth lenses are scquenlially arranged from the\nobject side to the image side,\nwherein the first lens group and the second lens group are\nsequentially arranged from the object side to the image\nside.\n2. The fixed focus lens system of claim 1, wherein the fifth\nlens and the sixth lens form a doublet lens.\n3. The fixed focus lens system of claim 1, wherein the\nlourth lcns is formcd of a material having an Abbc's numbcr\nof80 or grcatcr.\n4. The fixcd focus lens systcm of claim 1, whercin the fifih\nlens is formed ofa materialhaving an Abbe's numberof 80 or\ngreater.\nSurface Radius Thickness Refractive Index Abbe Number\n1 16.58 1.00 1.744002 44.7200\n2 6.00 5.20  \n3 -63.99 0.90 1.620409 60.3438\n4 5.00 2.39  \n5 23.71 2.48 1.846663 23.7848\n6 -29.98 7.63  \n7 18.16 1.95 1.496997 81.6084\n8 -8.43 0.20  \n9 8.60 2.21 1.496997 81.6084\n10 -5.92 0.70 1.846663 23.7848\n11 -15.48 1.75  \n12 Infinity 3.75  \n13 Infinity 2.10 1.516800 64.1673\nIMG Infinity 3.00  \nSurface Radius Thickness Refractive Index Abbe Number\n1 17.09 1.00 1.744002 44.7200\n2 6.00 5.00  \n3 -42.73 0.90 1.620409 60.3438\n4 5.00 2.07  \n5 29.55 2.50 1.846663 23.7848\n6 -23.30 7.52  \n7 19.96 2.00 1.496997 81.6084\n8 -8.36 0.20  \n9 9.064 2.60 1.496997 81.6084\n10 -5.60 0.70 1.846663 23.7848\n11 -13.13 1.75  \n12 Infinity 3.75  \n13 Infinity 2.10 1.516800 64.1673\nIMG Infinity 3.00  ",
+      "width": 614.4,
+      "height": 792,
+      "blocks": [
+        {
+          "rows": [
+            [
+              "US 2013/0063829A1"
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            55.48790588378906,
+            183.12844482421875,
+            65.86693725585937
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "3"
+            ]
+          ],
+          "bbox": [
+            300.2826708984375,
+            70.65725646972656,
+            306.68016357421874,
+            79.04032470703125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "tangential field curvature (T) and sagittal field curvature (S)"
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            107.38306274414063,
+            295.4845458984375,
+            117.762099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "with respect to light having a wavelength 546.07 nm, and"
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            117.362900390625,
+            295.88438232421873,
+            128.93951293945312
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "distortion is with respect to light having a wavelength of"
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            127.74193725585937,
+            296.28421875,
+            138.91936157226561
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "546.07 nm."
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            138.52016235351562,
+            119.953125,
+            148.89919921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "[0052]FIG. 4 is a modulus transfer function (MTF) graph"
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            153.68951293945312,
+            295.4845458984375,
+            164.86693725585937
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "of visible rays ol thc fixcd focus lcns systcm of FIG. 1. FIG."
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            165.26613647460937,
+            294.2850146484375,
+            174.44758666992186
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "5 is a MTF graph of near-infrared rays of the fixed focus lens"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            175.24597412109375,
+            295.4845458984375,
+            185.625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "system of FIG. 1. Rcferring to the MTF graphs, a horizontal"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            185.625,
+            295.4845458984375,
+            196.00402587890625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "axis denotes spatial frequency, a vertical axis denotes modu-"
+            ]
+          ],
+          "bbox": [
+            77.16984741210938,
+            195.6048486328125,
+            295.4845458984375,
+            206.7822509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "lation of an optical iransfer function, doltcd lincs dcnote a"
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            207.1814501953125,
+            295.4845458984375,
+            216.362900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "tangential field, and a solid line denotes a sagittal field."
+            ]
+          ],
+          "bbox": [
+            79.16906799316406,
+            217.56047607421874,
+            275.8921875,
+            226.7419482421875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "[0053]  Tablcs I and 2 show lens data of the fixcd focus lcns"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            232.3306494140625,
+            295.4845458984375,
+            242.70967529296874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "system of IIGi. 1."
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            242.70967529296874,
+            142.74421875,
+            253.487900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "TA131"
+            ]
+          ],
+          "bbox": [
+            168.33422241210937,
+            264.26612548828126,
+            204.3201708984375,
+            272.64919921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "EFL",
+              "3.00"
+            ]
+          ],
+          "bbox": [
+            133.54781616210937,
+            282.2298486328125,
+            235.108125,
+            291.810498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Fno",
+              "1.8.5"
+            ]
+          ],
+          "bbox": [
+            133.54781616210937,
+            292.20967529296877,
+            234.70828857421876,
+            301.39112548828126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "11/12",
+              "0.995"
+            ]
+          ],
+          "bbox": [
+            133.54781616210937,
+            301.79032470703123,
+            237.9070458984375,
+            310.57257568359375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "20>",
+              "127.88"
+            ]
+          ],
+          "bbox": [
+            133.94766357421875,
+            312.1693505859375,
+            237.5071875,
+            320.55242431640625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "TABLE 2"
+            ]
+          ],
+          "bbox": [
+            168.33422241210937,
+            347.69757568359375,
+            205.11984375,
+            357.2782250976563
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "type": "table",
+          "bbox": [
+            76.48,
+            357.64,
+            296.48,
+            504.92
+          ],
+          "origin": "ocr",
+          "rows": [
+            [
+              "Surface",
+              "Radius",
+              "Thickness",
+              "Refractive Index",
+              "Abbe Number"
+            ],
+            [
+              "1",
+              "17.09",
+              "1.00",
+              "1.744002",
+              "44.7200"
+            ],
+            [
+              "2",
+              "6.00",
+              "5.00",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "-42.73",
+              "0.90",
+              "1.620409",
+              "60.3438"
+            ],
+            [
+              "4",
+              "5.00",
+              "2.07",
+              "",
+              ""
+            ],
+            [
+              "5",
+              "29.55",
+              "2.50",
+              "1.846663",
+              "23.7848"
+            ],
+            [
+              "6",
+              "-23.30",
+              "7.52",
+              "",
+              ""
+            ],
+            [
+              "7",
+              "19.96",
+              "2.00",
+              "1.496997",
+              "81.6084"
+            ],
+            [
+              "8",
+              "-8.36",
+              "0.20",
+              "",
+              ""
+            ],
+            [
+              "9",
+              "9.064",
+              "2.60",
+              "1.496997",
+              "81.6084"
+            ],
+            [
+              "10",
+              "-5.60",
+              "0.70",
+              "1.846663",
+              "23.7848"
+            ],
+            [
+              "11",
+              "-13.13",
+              "1.75",
+              "",
+              ""
+            ],
+            [
+              "12",
+              "Infinity",
+              "3.75",
+              "",
+              ""
+            ],
+            [
+              "13",
+              "Infinity",
+              "2.10",
+              "1.516800",
+              "64.1673"
+            ],
+            [
+              "IMG",
+              "Infinity",
+              "3.00",
+              "",
+              ""
+            ]
+          ],
+          "layout_column": 0,
+          "extraction": "scanned_three_rule_table"
+        },
+        {
+          "rows": [
+            [
+              "Second limbodiment"
+            ]
+          ],
+          "bbox": [
+            148.34203857421875,
+            528.9314501953126,
+            225.11203857421876,
+            538.112900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "[0054]FIG. 6 illustralcs an optical arrangcmcnt ol a fixcd"
+            ]
+          ],
+          "bbox": [
+            79.16906799316406,
+            549.689501953125,
+            295.4845458984375,
+            558.87099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "focus lens system according to another exemplary embodi-"
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            559.2701513671875,
+            295.0846875,
+            570.0483984375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "ment. FIG. 7 illustrates spherical aberration, astigmatic field"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            570.44759765625,
+            295.4845458984375,
+            580.8266015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "curves, and distortion ofthe fixed focus lens system of]IGi. 6."
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            580.4274462890625,
+            295.0846875,
+            590.8064501953126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "FIG.8 illustrates coma aberration of the fixed focus lens"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            591.2056494140625,
+            295.0846875,
+            600.387099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "system oI FIG. 6."
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            601.185498046875,
+            142.34438232421874,
+            611.963701171875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "[0055]FIG. 9 is a MTF graph of visible rays of the fixed"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            616.3548486328125,
+            295.88438232421873,
+            627.1330517578125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "locus lcns systcm of FIG. 6. FIG. 10 is a MTF graph ol"
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            628.3306494140625,
+            295.4845458984375,
+            637.512099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "near-infrared rays of the fixed focus lens system of FIG. 6."
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            638.709697265625,
+            289.08703125,
+            647.8911474609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "[0056] Tablcs 3 and 4 show lens data of the fixcd focus lcns"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            653.0806494140625,
+            295.4845458984375,
+            663.858896484375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "system of FIG. 6."
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            663.459697265625,
+            141.94453491210936,
+            674.237900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "TA3L3"
+            ]
+          ],
+          "bbox": [
+            168.33422241210937,
+            685.4153466796874,
+            204.72000732421876,
+            693.7983984375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "EFL",
+              "3.00"
+            ]
+          ],
+          "bbox": [
+            133.54781616210937,
+            700.185498046875,
+            234.70828857421876,
+            709.3669482421875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Fno",
+              "1.83"
+            ]
+          ],
+          "bbox": [
+            133.14796875,
+            708.5685498046874,
+            234.70828857421876,
+            717.75
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "If1/f2",
+              "1.056"
+            ]
+          ],
+          "bbox": [
+            133.54781616210937,
+            716.9516015625,
+            238.30688232421875,
+            725.733896484375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "200",
+              "127.64*"
+            ]
+          ],
+          "bbox": [
+            133.14796875,
+            724.935498046875,
+            237.5071875,
+            734.5161474609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Mar. 14, 2013"
+            ]
+          ],
+          "bbox": [
+            457.5412536621094,
+            55.08871215820312,
+            526.71421875,
+            67.06451843261719
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "TABLE 4"
+            ]
+          ],
+          "bbox": [
+            402.36281616210937,
+            109.77822509765625,
+            438.3487536621094,
+            118.16128784179688
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "type": "table",
+          "bbox": [
+            310.12,
+            118.96,
+            529.76,
+            266.6
+          ],
+          "origin": "ocr",
+          "rows": [
+            [
+              "Surface",
+              "Radius",
+              "Thickness",
+              "Refractive Index",
+              "Abbe Number"
+            ],
+            [
+              "1",
+              "16.58",
+              "1.00",
+              "1.744002",
+              "44.7200"
+            ],
+            [
+              "2",
+              "6.00",
+              "5.20",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "-63.99",
+              "0.90",
+              "1.620409",
+              "60.3438"
+            ],
+            [
+              "4",
+              "5.00",
+              "2.39",
+              "",
+              ""
+            ],
+            [
+              "5",
+              "23.71",
+              "2.48",
+              "1.846663",
+              "23.7848"
+            ],
+            [
+              "6",
+              "-29.98",
+              "7.63",
+              "",
+              ""
+            ],
+            [
+              "7",
+              "18.16",
+              "1.95",
+              "1.496997",
+              "81.6084"
+            ],
+            [
+              "8",
+              "-8.43",
+              "0.20",
+              "",
+              ""
+            ],
+            [
+              "9",
+              "8.60",
+              "2.21",
+              "1.496997",
+              "81.6084"
+            ],
+            [
+              "10",
+              "-5.92",
+              "0.70",
+              "1.846663",
+              "23.7848"
+            ],
+            [
+              "11",
+              "-15.48",
+              "1.75",
+              "",
+              ""
+            ],
+            [
+              "12",
+              "Infinity",
+              "3.75",
+              "",
+              ""
+            ],
+            [
+              "13",
+              "Infinity",
+              "2.10",
+              "1.516800",
+              "64.1673"
+            ],
+            [
+              "IMG",
+              "Infinity",
+              "3.00",
+              "",
+              ""
+            ]
+          ],
+          "layout_column": 1,
+          "extraction": "scanned_three_rule_table"
+        },
+        {
+          "rows": [
+            [
+              "[0057]According to the exemplary embodiments, the fixed"
+            ]
+          ],
+          "bbox": [
+            312.7978126144409,
+            277.43952392578126,
+            528.7134448242188,
+            286.62097412109375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "focus lens system having the above-described lens structure"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            287.0201733398437,
+            529.5131396484375,
+            297.39919921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "has a large viewing angle and high luminance."
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            297.39919921875,
+            478.7329797363281,
+            306.5806494140625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0058] The fixed focus lens system according to the exem-"
+            ]
+          ],
+          "bbox": [
+            312.7978126144409,
+            308.5766235351563,
+            529.11328125,
+            317.75807373046877
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "plary embodiments may be used in an image capturing appa-"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            317.75807373046877,
+            529.11328125,
+            328.935498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "ratus together with an imaging device that converts an optical"
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            328.536298828125,
+            528.7134448242188,
+            337.7177490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "image forned by using the fixed focus lens systern into an"
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            337.7177490234375,
+            529.5131396484375,
+            348.0967749023437
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "electrical signal. The image capturing apparatus may sense a"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            348.0967749023437,
+            529.9129760742187,
+            358.875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "motion of an objcct distributcd in a large arca, no1 only during"
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            357.2782250976563,
+            529.5131396484375,
+            368.4556494140625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "thc day bu1 also at night, according to a small defocus with"
+            ]
+          ],
+          "bbox": [
+            312.7978126144409,
+            368.4556494140625,
+            528.3136083984375,
+            377.637099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "respect to a variation in wavelengths and luminance of the"
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            377.637099609375,
+            528.7134448242188,
+            388.0161474609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "above-described zoom lens system. ‘T'hus, the image captur-"
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            387.6169482421875,
+            528.3136083984375,
+            398.3951513671875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "ing apparatus may be used as, for example, a surveillance"
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            397.596796875,
+            528.7134448242188,
+            408.77419921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "camera."
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            409.57259765625,
+            340.38703308105465,
+            417.5564501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "[0059] While the inventive concept has been particularly"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            418.7540478515625,
+            528.3136083984375,
+            429.1330517578125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "shown and described with reference to exemplary embodi-"
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            429.1330517578125,
+            529.11328125,
+            438.314501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "ments thereof, it will be understood by those of ordlinary skill"
+            ]
+          ],
+          "bbox": [
+            310.79859375,
+            438.314501953125,
+            529.11328125,
+            449.0927490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "in thc art that various changcs in form and dctails may bc"
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            448.6935498046875,
+            528.7134448242188,
+            458.27419921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "made thcrcin withou1 deparling Irom 1he spiri1 and scope ol"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            459.87099609375,
+            529.11328125,
+            467.8548486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "the inventive concep1 as defincd by the following claims."
+            ]
+          ],
+          "bbox": [
+            312.3979689788818,
+            469.4516015625,
+            516.7181323242187,
+            478.6330517578125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "1. A fixed focus lens system comprising:"
+            ]
+          ],
+          "bbox": [
+            320.39484375,
+            483.02419921875,
+            467.53735107421875,
+            494.60080078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "a first lens group having a negative refractive power and"
+            ]
+          ],
+          "bbox": [
+            320.39484375,
+            495.39919921875,
+            529.11328125,
+            505.7782470703125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "comprising a first lens having a negative refractive"
+            ]
+          ],
+          "bbox": [
+            329.991095123291,
+            505.3790478515625,
+            529.5131396484375,
+            515.7580517578125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "power, a second lens having a negative refractive power,"
+            ]
+          ],
+          "bbox": [
+            329.59125045776364,
+            515.358896484375,
+            529.11328125,
+            525.737900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "and a third lcns having a positivc refractivc powcr,"
+            ]
+          ],
+          "bbox": [
+            329.1914071655273,
+            524.5403466796874,
+            529.11328125,
+            536.1169482421875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "whcrcin the first through third lcnscs arc scqucntially"
+            ]
+          ],
+          "bbox": [
+            329.991095123291,
+            535.3185498046874,
+            527.5139135742188,
+            544.89919921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "arrangcd from an objcc1 side to an image side; and"
+            ]
+          ],
+          "bbox": [
+            329.1914071655273,
+            544.89919921875,
+            513.519375,
+            555.6774462890625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "a second lens group having a positive refractive power and"
+            ]
+          ],
+          "bbox": [
+            319.99500045776364,
+            556.0766015625,
+            528.7134448242188,
+            566.8548486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "comprising twolenses having an.Abbe's numberof80or"
+            ]
+          ],
+          "bbox": [
+            330.39093841552733,
+            567.2540478515625,
+            528.7134448242188,
+            576.435498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "greater, wherein the second lens group comprises a"
+            ]
+          ],
+          "bbox": [
+            329.1914071655273,
+            576.435498046875,
+            529.5131396484375,
+            587.612900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "fourth lens having a positive refractive power, a fifth lens"
+            ]
+          ],
+          "bbox": [
+            329.59125045776364,
+            586.4153466796874,
+            529.11328125,
+            596.7943505859375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "having a positive refractive power, and a sixth lens hav-"
+            ]
+          ],
+          "bbox": [
+            329.991095123291,
+            596.3951513671875,
+            529.5131396484375,
+            606.77419921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "ing a ncgalive refractivc powcr, whcrcin thc fourth"
+            ]
+          ],
+          "bbox": [
+            329.991095123291,
+            606.375,
+            528.7134448242188,
+            616.7540478515625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "through sixth lenses are scquenlially arranged from the"
+            ]
+          ],
+          "bbox": [
+            329.1914071655273,
+            615.9556494140625,
+            529.5131396484375,
+            627.5322509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "object side to the image side,"
+            ]
+          ],
+          "bbox": [
+            330.39093841552733,
+            626.334697265625,
+            434.3503125,
+            636.3145458984375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "wherein the first lens group and the second lens group are"
+            ]
+          ],
+          "bbox": [
+            320.79468841552733,
+            637.911298828125,
+            529.11328125,
+            648.2903466796874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "sequentially arranged from the object side to the image"
+            ]
+          ],
+          "bbox": [
+            329.991095123291,
+            648.6895458984375,
+            529.11328125,
+            657.87099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "side."
+            ]
+          ],
+          "bbox": [
+            329.991095123291,
+            658.2701513671875,
+            346.784533996582,
+            666.6532470703125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "2. The fixed focus lens system of claim 1, wherein the fifth"
+            ]
+          ],
+          "bbox": [
+            320.79468841552733,
+            669.44759765625,
+            528.3136083984375,
+            678.6290478515625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "lens and the sixth lens form a doublet lens."
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            679.0282470703125,
+            466.33781982421874,
+            689.008095703125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "3. The fixed focus lens system of claim 1, wherein the"
+            ]
+          ],
+          "bbox": [
+            320.39484375,
+            691.4032470703125,
+            528.7134448242188,
+            700.584697265625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "lourth lcns is formcd of a material having an Abbc's numbcr"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            700.584697265625,
+            528.3136083984375,
+            710.1653466796874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "of80 or grcatcr."
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            710.963701171875,
+            370.37531433105465,
+            721.3427490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "4. The fixcd focus lens systcm of claim 1, whercin the fifih"
+            ]
+          ],
+          "bbox": [
+            320.79468841552733,
+            722.5403466796874,
+            528.3136083984375,
+            731.721796875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "lens is formed ofa materialhaving an Abbe's numberof 80 or"
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            732.5201513671875,
+            528.7134448242188,
+            741.7016015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "greater."
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            742.5,
+            339.58734375,
+            752.479892578125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        }
+      ],
+      "scan": false
+    },
+    {
+      "page": 15,
+      "text": "US 2013/0063829 A1\n5. The fixed focus lens system of claim 1, wherein the first\nthrough sixih lenses arc sphcrical lenscs.\n6. Thc fixcd focus lens systcm of claim 1, whercin an\nAbbe's number v3ofthe third lens and an Abbe²s number v4\nof the fourth lens satisfy the following condition:\n0.25<v3/v4<0.33.\n7. The fixed focus lens system of claim 1, wherein a focal\nlength f1 of the first lens group and a focal length f2 of the\nsccond lens group salisfy the following condition:\n0.94<|1/21<1.06.\n8. Thc fixcd focus lcns systcm of claim 1, whcrcin an\nI'-numher is equal to or less than 1.85.\n9. The fixed focus lens system of claim 1, wherein a back\nfocal length 13l·I. and an entire focal length Il-l, satisfy the\nfollowing condition:\nBFL/EFL>2.5.\n10. A fixed focus lens system comprising:\na first lens group having a negativc relractive power, and\na secondl lens group having a posiive refraclive powcr,\nwherein the first lens group and the second lens group are\nsequentially arranged from an object side to an image\nside, and\nthe second lens group includes two lenses having an\nAbbe's number of 80 or greater,\nMar. 14, 2013\nwherein the second lens group comprises a first lens having\na positivc refractive powcr, a second lens having a posi-\ntivc relractive powcr, and a third lcns having a ncgativc\nrefractive power,\nwhcrcin thc first through ihird lcnscs arc scqucntially\narranged from an objcc1 side to an image side.\n11. The fixcd focus lcns system of claim 10, whercin thc\nsccond lcns and thc third lens form a doublet lens.\n12. The fixed focus lens system of claim 10, wherein the\nfirst lcns is formcd of a malcrial having an Abbe's numbcr ol\n80 or grcalcr.\n13. The fixed focus lens system of claim 10, wherein the\nsccond lcns is formcd of a malcrial having an Abbe's numbcr\nof &0 or grcatcr.\n14. The fixcd focus lcns systcm of claim 10, whercin thc\nfirst through third lcnscs are spherical lenscs.\n15. A surveillance camera comprising:\na fixed focus lens system of claim 1;\nan imaging device converting an optical inage formed by\nusing the fixed focal lens system, into an electrical sig-\nnal; and\na day-and-nigh1 filter convcrting unit disposcd betwcen thc\nfixcd focus lens syslcm and the imaging devicc.",
+      "width": 614.4,
+      "height": 792,
+      "blocks": [
+        {
+          "rows": [
+            [
+              "US 2013/0063829 A1"
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            55.48790588378906,
+            183.12844482421875,
+            65.86693725585937
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "5. The fixed focus lens system of claim 1, wherein the first"
+            ]
+          ],
+          "bbox": [
+            87.16593933105469,
+            107.38306274414063,
+            295.0846875,
+            116.56451293945312
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "through sixih lenses arc sphcrical lenscs."
+            ]
+          ],
+          "bbox": [
+            78.76922058105468,
+            117.362900390625,
+            225.511875,
+            127.3427490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "6. Thc fixcd focus lens systcm of claim 1, whercin an"
+            ]
+          ],
+          "bbox": [
+            86.76609741210937,
+            126.54436157226563,
+            295.88438232421873,
+            137.72177490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Abbe's number v3ofthe third lens and an Abbe²s number v4"
+            ]
+          ],
+          "bbox": [
+            78.36937866210937,
+            136.92338745117186,
+            295.4845458984375,
+            146.90322509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "of the fourth lens satisfy the following condition:"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            147.30242431640625,
+            255.50015625,
+            157.28226196289063
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "0.25<v3/v4<0.33."
+            ]
+          ],
+          "bbox": [
+            98.76140991210937,
+            162.47177490234375,
+            149.14172241210937,
+            170.4556494140625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "7. The fixed focus lens system of claim 1, wherein a focal"
+            ]
+          ],
+          "bbox": [
+            86.76609741210937,
+            174.44758666992186,
+            295.4845458984375,
+            185.22580078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "length f1 of the first lens group and a focal length f2 of the"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            185.22580078125,
+            295.4845458984375,
+            195.6048486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "sccond lens group salisfy the following condition:"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            195.2056494140625,
+            259.4986083984375,
+            205.58467529296874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "0.94<|1/21<1.06."
+            ]
+          ],
+          "bbox": [
+            98.76140991210937,
+            209.97580078125,
+            150.74110107421876,
+            219.1572509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "8. Thc fixcd focus lcns systcm of claim 1, whcrcin an"
+            ]
+          ],
+          "bbox": [
+            86.76609741210937,
+            222.75,
+            295.4845458984375,
+            232.7298486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "I'-numher is equal to or less than 1.85."
+            ]
+          ],
+          "bbox": [
+            77.56968933105469,
+            232.3306494140625,
+            217.5150146484375,
+            243.10887451171874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "9. The fixed focus lens system of claim 1, wherein a back"
+            ]
+          ],
+          "bbox": [
+            87.16593933105469,
+            243.10887451171874,
+            295.0846875,
+            252.29032470703126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "focal length 13l·I. and an entire focal length Il-l, satisfy the"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            252.29032470703126,
+            295.0846875,
+            263.4677490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "following condition:"
+            ]
+          ],
+          "bbox": [
+            77.96953674316406,
+            263.0685498046875,
+            152.74031616210937,
+            273.44757568359375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "BFL/EFL>2.5."
+            ]
+          ],
+          "bbox": [
+            98.3615625,
+            277.43952392578126,
+            142.74421875,
+            286.62097412109375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "10. A fixed focus lens system comprising:"
+            ]
+          ],
+          "bbox": [
+            86.76609741210937,
+            290.21372314453123,
+            238.70671875,
+            301.79032470703123
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "a first lens group having a negativc relractive power, and"
+            ]
+          ],
+          "bbox": [
+            86.36625549316406,
+            300.5927490234375,
+            292.28578857421877,
+            312.1693505859375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "a secondl lens group having a posiive refraclive powcr,"
+            ]
+          ],
+          "bbox": [
+            85.96640808105468,
+            310.57257568359375,
+            285.08860107421873,
+            321.75
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "wherein the first lens group and the second lens group are"
+            ]
+          ],
+          "bbox": [
+            87.16593933105469,
+            321.35080078125,
+            294.6848510742187,
+            331.7298486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "sequentially arranged from an object side to an image"
+            ]
+          ],
+          "bbox": [
+            95.9625,
+            330.9314501953125,
+            295.0846875,
+            341.70967529296877
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "side, and"
+            ]
+          ],
+          "bbox": [
+            96.76219482421875,
+            341.70967529296877,
+            129.14953857421875,
+            350.0927490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the second lens group includes two lenses having an"
+            ]
+          ],
+          "bbox": [
+            87.16593933105469,
+            350.89112548828126,
+            295.4845458984375,
+            361.2701733398437
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Abbe's number of 80 or greater,"
+            ]
+          ],
+          "bbox": [
+            95.56266357421875,
+            360.87097412109375,
+            212.7168896484375,
+            371.25
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Mar. 14, 2013"
+            ]
+          ],
+          "bbox": [
+            457.14140625,
+            54.29032470703125,
+            526.71421875,
+            67.06451843261719
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "wherein the second lens group comprises a first lens having"
+            ]
+          ],
+          "bbox": [
+            320.79468841552733,
+            106.98387451171875,
+            528.7134448242188,
+            118.16128784179688
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "a positivc refractive powcr, a second lens having a posi-"
+            ]
+          ],
+          "bbox": [
+            328.791563873291,
+            116.96371215820312,
+            529.5131396484375,
+            128.54032470703126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "tivc relractive powcr, and a third lcns having a ncgativc"
+            ]
+          ],
+          "bbox": [
+            329.59125045776364,
+            127.74193725585937,
+            528.3136083984375,
+            137.72177490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "refractive power,"
+            ]
+          ],
+          "bbox": [
+            329.59125045776364,
+            137.32258666992186,
+            391.96687683105466,
+            147.70161254882814
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "whcrcin thc first through ihird lcnscs arc scqucntially"
+            ]
+          ],
+          "bbox": [
+            321.19453170776364,
+            148.89919921875,
+            527.1140771484374,
+            158.0806494140625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "arranged from an objcc1 side to an image side."
+            ]
+          ],
+          "bbox": [
+            329.1914071655273,
+            158.47983764648438,
+            496.7259375,
+            168.85887451171874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "11. The fixcd focus lcns system of claim 10, whercin thc"
+            ]
+          ],
+          "bbox": [
+            320.79468841552733,
+            169.65726196289063,
+            528.3136083984375,
+            178.83871215820312
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "sccond lcns and thc third lens form a doublet lens."
+            ]
+          ],
+          "bbox": [
+            311.998125,
+            179.637099609375,
+            493.12734375,
+            188.8185498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "12. The fixed focus lens system of claim 10, wherein the"
+            ]
+          ],
+          "bbox": [
+            319.99500045776364,
+            189.6169482421875,
+            529.11328125,
+            200.39517333984375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "first lcns is formcd of a malcrial having an Abbe's numbcr ol"
+            ]
+          ],
+          "bbox": [
+            311.1984377288818,
+            199.59677490234375,
+            529.9129760742187,
+            210.375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "80 or grcalcr."
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            209.97580078125,
+            360.77906433105466,
+            220.75402587890625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "13. The fixed focus lens system of claim 10, wherein the"
+            ]
+          ],
+          "bbox": [
+            320.39484375,
+            220.75402587890625,
+            528.7134448242188,
+            231.13307373046874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "sccond lcns is formcd of a malcrial having an Abbe's numbcr"
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            231.13307373046874,
+            528.7134448242188,
+            241.112900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "of &0 or grcatcr."
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            241.112900390625,
+            370.37531433105465,
+            251.89112548828126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "14. The fixcd focus lcns systcm of claim 10, whercin thc"
+            ]
+          ],
+          "bbox": [
+            319.99500045776364,
+            251.89112548828126,
+            529.11328125,
+            262.2701733398437
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "first through third lcnscs are spherical lenscs."
+            ]
+          ],
+          "bbox": [
+            311.5982813644409,
+            261.4717749023437,
+            475.53422241210933,
+            272.64919921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "15. A surveillance camera comprising:"
+            ]
+          ],
+          "bbox": [
+            319.99500045776364,
+            272.25,
+            459.54046875,
+            284.22580078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "a fixed focus lens system of claim 1;"
+            ]
+          ],
+          "bbox": [
+            320.39484375,
+            283.8266235351563,
+            453.54281249999997,
+            294.2056494140625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "an imaging device converting an optical inage formed by"
+            ]
+          ],
+          "bbox": [
+            321.19453170776364,
+            296.2016235351563,
+            527.5139135742188,
+            305.38307373046877
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "using the fixed focal lens system, into an electrical sig-"
+            ]
+          ],
+          "bbox": [
+            329.59125045776364,
+            305.38307373046877,
+            527.5139135742188,
+            316.161298828125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "nal; and"
+            ]
+          ],
+          "bbox": [
+            330.39093841552733,
+            316.161298828125,
+            359.979375,
+            324.5443505859375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "a day-and-nigh1 filter convcrting unit disposcd betwcen thc"
+            ]
+          ],
+          "bbox": [
+            320.79468841552733,
+            326.93952392578126,
+            528.3136083984375,
+            337.3185498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "fixcd focus lens syslcm and the imaging devicc."
+            ]
+          ],
+          "bbox": [
+            329.991095123291,
+            336.9193505859375,
+            500.7243896484375,
+            346.89919921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        }
+      ],
+      "scan": false
+    }
+  ],
+  "notes": [],
+  "page_count": 15
+}

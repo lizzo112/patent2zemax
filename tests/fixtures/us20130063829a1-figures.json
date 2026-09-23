@@ -1,0 +1,371 @@
+[
+  {
+    "id": "3",
+    "page": 4,
+    "rotation": 0,
+    "text": "Patent Application Publication\nMar. 14, 2013 Sheet 3 of 10\nUS 2013/0063829 A1\nFIG. 3\n850.00 NM\n656.28 NM\n587.56 NM\n546.07 NM\n486.13 NM\n435.84 NM\n1.00 RELATIVE\nTANGEVTIAL\nFIELD HEIGHT\nSAGITTAL\n0.025\n(63.94)*\n0.025\n-0.025\n-0.025\n0.80 RELATIVE\nFIELD HEIGHT\n0.025\n(49.91)*\n0.025\n-0.025\n-0.025\n0.60 RELATIVE\nFIELD HEIGHT\n0.025\n(36.82),\n0.025\n-0.025\n-0.025\n0.40 RELATIVE\nFIELD HEIGHT\n0.025\n(24.29),\n0.025\n-0.025\n-0.025\n0.00 RELATIVE\nFIELD HEIGHT\n0.025\n(0.000)*\n0.025\n-0.025\n-0.025",
+    "wavelengths": [
+      {
+        "value": 0.85,
+        "source": {
+          "page": 4,
+          "origin": "ocr",
+          "raw": "850.00 NM",
+          "bbox": [
+            203.26348828125,
+            158.080640625,
+            260.481375,
+            168.85887890625
+          ]
+        }
+      },
+      {
+        "value": 0.65628,
+        "source": {
+          "page": 4,
+          "origin": "ocr",
+          "raw": "656.28 NM",
+          "bbox": [
+            202.463244140625,
+            168.06048046875,
+            260.88148828125,
+            179.63709960937499
+          ]
+        }
+      },
+      {
+        "value": 0.58756,
+        "source": {
+          "page": 4,
+          "origin": "ocr",
+          "raw": "587.56 NM",
+          "bbox": [
+            203.663619140625,
+            178.43951953125,
+            260.88148828125,
+            189.217740234375
+          ]
+        }
+      },
+      {
+        "value": 0.54607,
+        "source": {
+          "page": 4,
+          "origin": "ocr",
+          "raw": "546.07 NM",
+          "bbox": [
+            204.06375,
+            188.02016015625,
+            260.88148828125,
+            198.7983984375
+          ]
+        }
+      },
+      {
+        "value": 0.48613,
+        "source": {
+          "page": 4,
+          "origin": "ocr",
+          "raw": "486.13 NM",
+          "bbox": [
+            203.663619140625,
+            198.0,
+            261.28161914062497,
+            208.778220703125
+          ]
+        }
+      },
+      {
+        "value": 0.43584,
+        "source": {
+          "page": 4,
+          "origin": "ocr",
+          "raw": "435.84 NM",
+          "bbox": [
+            202.863375,
+            207.97983984375,
+            260.88148828125,
+            218.758060546875
+          ]
+        }
+      }
+    ],
+    "image_heights": [],
+    "field_angles": [],
+    "errors": [
+      "视场标注单位或数字未能完整解析：(63.94)*",
+      "视场标注单位或数字未能完整解析：(49.91)*",
+      "视场标注单位或数字未能完整解析：(36.82),",
+      "视场标注单位或数字未能完整解析：(24.29),",
+      "视场标注单位或数字未能完整解析：(0.000)*"
+    ]
+  },
+  {
+    "id": "4",
+    "page": 5,
+    "rotation": 0,
+    "text": "Patent Application Publication\nMar. 14, 2013 Sheet 4 of 10\nUS 2013/0063829 A1\nFIG. 4\nDIFFRACTION LIMIT\nAXIS\n0@③④56o@\n0.4 FIELD (24.29°)\nR\n0.6 FIELD (36.82\")\n0.8 FIELD (49.91°)\nR\n1.0 FIELD (63.94°)\nR\nDEFOCUSING 0.00000\n1.0\n0.9\n0.8\n0.7\nNOI.\n0.6\n0.5\nna\n0.4\n0.3\n0.2\n0.1\n20\n40\n60\n80\n100\n120\n140\n160\n180\n200\nSPATIAL FREQUENCY (CYCLES/MM)",
+    "wavelengths": [],
+    "image_heights": [],
+    "field_angles": [
+      {
+        "value": 24.29,
+        "source": {
+          "page": 5,
+          "origin": "ocr",
+          "raw": "0.4 FIELD (24.29°)",
+          "bbox": [
+            246.47698828125,
+            267.06048046875,
+            342.106875,
+            279.036298828125
+          ]
+        }
+      },
+      {
+        "value": 49.91,
+        "source": {
+          "page": 5,
+          "origin": "ocr",
+          "raw": "0.8 FIELD (49.91°)",
+          "bbox": [
+            246.87711914062498,
+            306.580640625,
+            342.106875,
+            317.35887890624997
+          ]
+        }
+      },
+      {
+        "value": 63.94,
+        "source": {
+          "page": 5,
+          "origin": "ocr",
+          "raw": "1.0 FIELD (63.94°)",
+          "bbox": [
+            247.67736328125,
+            323.7459609375,
+            342.9071015625,
+            338.11695703124997
+          ]
+        }
+      }
+    ],
+    "errors": [
+      "视场标注单位或数字未能完整解析：0.6 FIELD (36.82\")"
+    ]
+  },
+  {
+    "id": "5",
+    "page": 6,
+    "rotation": 0,
+    "text": "Patent Application Publication\nMar. 14, 2013 Sheet 5 of 10\nUS 2013/0063829 A1\nFIG. 5\nDIFFRACTION LIMIT\nAXIS\n0.4 FIELD (24.29°)\n0.6 FIELD (36.82°)\nY\n0.8 FIELD (49.91°)\n1.0 FIELD (63.94°)\nDEFOCUSING0.00000\n1.0\n0.9\n0.8\n0.7\n0.6\n0.5\n0.4\n0.3\n0.2\n0.1\n20\n40\n60\n80\n100\n120\n140\n160\n180\n200\nSPATIAL FREQUENCY (CYCLES/MM)",
+    "wavelengths": [],
+    "image_heights": [],
+    "errors": []
+  },
+  {
+    "id": "8",
+    "page": 9,
+    "rotation": 0,
+    "text": "Patent Application Publication\nMar. 14, 2013 Sheet 8 of 10\nUS 2013/0063829 A1\nFIG. 8\n850.00 NM\n656.28 NM\n587.56 NM\n546.07 NM\n486.13 NM\n435.84 NM\n1.00 RELATIVE\nTANGENTIAL\nSAGITTAL\nFIELD HEIGHT\n0.025\n(63.82)*\n0.025\n-0.025\n-0.025\n0.80 RELATIVE\nFIELD HEIGHT\n0.025\n(49.89)*\n0.025\n-0.025\n-0.025\n0.60 RELATIVE\nFIELD HEIGHT\n0.025\n(36.83)*\n0.025\n-0.025\n-0.025\n0.40 RELATIVE\nFIELD HEIGHT\n0.025\n(24.29)°\n0.025\n-0.025\n-0.025\n0.00 RELATIVE\nFIELD HEIGHT\n0.025\n(0.000)°\n0.025\n-0.025\n-0.025",
+    "wavelengths": [
+      {
+        "value": 0.85,
+        "source": {
+          "page": 9,
+          "origin": "ocr",
+          "raw": "850.00 NM",
+          "bbox": [
+            199.66236328124998,
+            170.455640625,
+            257.28036328125,
+            181.23387890625
+          ]
+        }
+      },
+      {
+        "value": 0.65628,
+        "source": {
+          "page": 9,
+          "origin": "ocr",
+          "raw": "656.28 NM",
+          "bbox": [
+            200.86273828125,
+            180.8346796875,
+            257.28036328125,
+            191.612900390625
+          ]
+        }
+      },
+      {
+        "value": 0.58756,
+        "source": {
+          "page": 9,
+          "origin": "ocr",
+          "raw": "587.56 NM",
+          "bbox": [
+            200.86273828125,
+            190.81451953125,
+            257.28036328125,
+            201.592740234375
+          ]
+        }
+      },
+      {
+        "value": 0.54607,
+        "source": {
+          "page": 9,
+          "origin": "ocr",
+          "raw": "546.07 NM",
+          "bbox": [
+            200.462625,
+            199.99597851562498,
+            257.28036328125,
+            211.572580078125
+          ]
+        }
+      },
+      {
+        "value": 0.48613,
+        "source": {
+          "page": 9,
+          "origin": "ocr",
+          "raw": "486.13 NM",
+          "bbox": [
+            201.26286914062499,
+            210.375,
+            256.88025,
+            219.955640625
+          ]
+        }
+      },
+      {
+        "value": 0.43584,
+        "source": {
+          "page": 9,
+          "origin": "ocr",
+          "raw": "435.84 NM",
+          "bbox": [
+            200.86273828125,
+            219.955640625,
+            257.28036328125,
+            230.73387890625
+          ]
+        }
+      }
+    ],
+    "image_heights": [],
+    "field_angles": [
+      {
+        "value": 24.29,
+        "source": {
+          "page": 9,
+          "origin": "ocr",
+          "raw": "(24.29)°",
+          "bbox": [
+            281.687994140625,
+            533.32259765625,
+            326.1018515625,
+            545.69759765625
+          ]
+        }
+      },
+      {
+        "value": 0.0,
+        "source": {
+          "page": 9,
+          "origin": "ocr",
+          "raw": "(0.000)°",
+          "bbox": [
+            281.28786328125,
+            622.741921875,
+            324.50136328125,
+            635.116921875
+          ]
+        }
+      }
+    ],
+    "errors": [
+      "视场标注单位或数字未能完整解析：(63.82)*",
+      "视场标注单位或数字未能完整解析：(49.89)*",
+      "视场标注单位或数字未能完整解析：(36.83)*"
+    ]
+  },
+  {
+    "id": "9",
+    "page": 10,
+    "rotation": 0,
+    "text": "Patent Application Publication\nMar. 14, 2013 Sheet 9 of 10\nUS 2013/0063829 A1\nFIG. 9\nDIFFRACTION LIMIT\nAXIS\n(1\n0.4 FIELD (24.29°)\nR\n0.6 FIELD (36.82°)\nR\n0.8 FIELD (49.91°)\nR\n?\n1.0 FIELD (63.94°)\nR\nDEFOCUSING 0.00000\n1.0\n0.9\n0.8\n0.7\n0.6\n0.5\n0.4\n0.3\n0.2\n0.1\n20\n40\n60\n80\n100\n120\n140\n160\n180\n200\nSPATIAL FREQUENCY (CYCLES/MM)",
+    "wavelengths": [],
+    "image_heights": [],
+    "field_angles": [
+      {
+        "value": 24.29,
+        "source": {
+          "page": 10,
+          "origin": "ocr",
+          "raw": "0.4 FIELD (24.29°)",
+          "bbox": [
+            246.87711914062498,
+            273.0483984375,
+            344.50762499999996,
+            285.02419921874997
+          ]
+        }
+      },
+      {
+        "value": 36.82,
+        "source": {
+          "page": 10,
+          "origin": "ocr",
+          "raw": "0.6 FIELD (36.82°)",
+          "bbox": [
+            246.47698828125,
+            291.81048046875,
+            344.1074765625,
+            303.78628125
+          ]
+        }
+      },
+      {
+        "value": 49.91,
+        "source": {
+          "page": 10,
+          "origin": "ocr",
+          "raw": "0.8 FIELD (49.91°)",
+          "bbox": [
+            246.47698828125,
+            311.3709609375,
+            344.50762499999996,
+            324.544359375
+          ]
+        }
+      },
+      {
+        "value": 63.94,
+        "source": {
+          "page": 10,
+          "origin": "ocr",
+          "raw": "1.0 FIELD (63.94°)",
+          "bbox": [
+            246.87711914062498,
+            329.73387890624997,
+            344.90773828125,
+            344.5040390625
+          ]
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": "10",
+    "page": 11,
+    "rotation": 0,
+    "text": "Patent Application Publication\nMar. 14, 2013 Sheet 10 of 10\nUS 2013/0063829 A1\nFIG. 10\nDIFFRACTION LIMIT\nAXIS\nC@③④6@6@\n0.4 FIELD (24.29°)\nR\n0.6 FIELD (36.82°)\n0.8 FIELD (49.91°)\n1.0 FIELD (63.94°)\nDEFOCUSING0.00000\n1.0\n0.9\n0.8\n0.7\nNOI\n0.6\n0.5\nna\n2\n0.4\nM\n0.3\n0.2\n0.1\n20\n40\n60\n80\n100\n120\n140\n160\n180\n200\nSPATIAL FREQUENCY (CYCLES/MM)",
+    "wavelengths": [],
+    "image_heights": [],
+    "errors": []
+  }
+]

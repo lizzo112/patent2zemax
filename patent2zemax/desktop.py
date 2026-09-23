@@ -23,7 +23,13 @@ from .config import ROOT, resource_path, settings
 from .catalogs import read_catalogs
 from .models import Prescription, Surface, number
 from .validation import validate
+from .import_plan import prepare_import
+from .import_dialog import ImportDialog
+from .ray_aiming import ray_aiming_settings
 from .desktop_service import parse_pages, save_prescription, extract_pdf, run_isolated, unique_output
+
+
+ASPHERE_COLUMNS = list(range(2,17,2)) + list(range(1,17,2))
 
 
 STYLE = '''
@@ -75,6 +81,21 @@ def apply_theme(app):
     app.setStyleSheet(STYLE)
 
 
+class PageSpinBox(QSpinBox):
+    """Match the page controls to the vertical reading direction."""
+
+    def stepBy(self, steps):
+        super().stepBy(-steps)
+
+    def stepEnabled(self):
+        flags = QSpinBox.StepEnabledFlag.StepNone
+        if self.value() > self.minimum():
+            flags |= QSpinBox.StepEnabledFlag.StepUpEnabled
+        if self.value() < self.maximum():
+            flags |= QSpinBox.StepEnabledFlag.StepDownEnabled
+        return flags
+
+
 class Task(QThread):
     progress = Signal(str)
     succeeded = Signal(object)
@@ -113,7 +134,7 @@ def text(value):
 class Window(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle('光学专利 → Zemax · 桌面版 0.2.1')
+        self.setWindowTitle('光学专利 → Zemax · 桌面版 0.2.12')
         self.resize(1480, 940)
         self.setMinimumSize(1080, 730)
         self.config = settings()
@@ -156,6 +177,7 @@ class Window(QMainWindow):
         self.save_btn = button('保存处方', self.save)
         self.validate_btn = button('校验处方', self.validate_current)
         self.export_btn = button('导入 Zemax', self.export, True)
+        self.export_btn.setToolTip('缺少外部参数时先确认默认设置，随后生成 lens.zmx 并回读核对。')
         for b in (self.save_btn, self.validate_btn, self.export_btn): toolbar.addWidget(b)
         layout.addLayout(toolbar)
 
@@ -178,7 +200,8 @@ class Window(QMainWindow):
         self.extract_btn = button('识别镜头处方', self.extract, True); ll.addWidget(self.extract_btn)
         navigation = QHBoxLayout()
         navigation.addWidget(QLabel('PDF 页'))
-        self.page = QSpinBox(); self.page.setRange(1, 1)
+        self.page = PageSpinBox(); self.page.setRange(1, 1)
+        self.page.setToolTip('上箭头：上一页；下箭头：下一页；可直接输入页码')
         self.page.valueChanged.connect(self.show_page)
         navigation.addWidget(self.page)
         self.page_count = QLabel('/ —'); navigation.addWidget(self.page_count)
@@ -201,7 +224,8 @@ class Window(QMainWindow):
         self.pdf_document.statusChanged.connect(self.pdf_status_changed)
         self.pdf_view = QPdfView()
         self.pdf_view.setDocument(self.pdf_document)
-        self.pdf_view.setPageMode(QPdfView.PageMode.SinglePage)
+        self.pdf_view.setPageMode(QPdfView.PageMode.MultiPage)
+        self.pdf_view.pageNavigator().currentPageChanged.connect(self.sync_pdf_page)
         self.pdf_view.setZoomMode(QPdfView.ZoomMode.FitInView)
         self.pdf_view.zoomModeChanged.connect(self.update_zoom_controls)
         self.pdf_view.zoomFactorChanged.connect(self.update_zoom_controls)
@@ -231,18 +255,19 @@ class Window(QMainWindow):
         self.surfaces.cellClicked.connect(lambda row, col: self.show_source(row, ['source_id','kind','is_stop','radius','thickness','semi_diameter','conic','comment'][col]))
 
         material_tab = QWidget(); ml = QVBoxLayout(material_tab)
-        hint = QLabel('材料表示该面之后的介质。Fixed 使用目录牌号；Model 使用 nd / Vd / dPgF，三个 Vary 均关闭。'); hint.setWordWrap(True)
+        hint = QLabel('材料表示该面之后的介质。牌号精确匹配使用 Fixed；折射率和阿贝数直接输入 Model，无须确认谱线。dPgF 留空采用 0，三个 Vary 均关闭。'); hint.setWordWrap(True)
         ml.addWidget(hint)
-        self.materials = self.make_table(['面号','材料求解','牌号','目录','nd','Vd','基准谱线','dPgF'])
+        self.materials = self.make_table(['面号','材料求解','牌号','目录','折射率 n','阿贝数 V','基准谱线','dPgF'])
+        self.materials.setColumnHidden(6, True)  # Preserve legacy JSON metadata without requiring spectral review.
         ml.addWidget(self.materials); self.tabs.addTab(material_tab, '材料')
         self.materials.cellClicked.connect(lambda row, col: self.show_source(row, 'material'))
 
         asphere_tab = QWidget(); al = QVBoxLayout(asphere_tab)
-        hint = QLabel('支持非归一化偶次 sag 公式。幂次用逗号分隔；未给出的系数保持空白，不自动置零。'); hint.setWordWrap(True)
+        hint = QLabel('支持非归一化偶次和含奇次项 sag；奇次系数列位于表格右侧。幂次用逗号分隔；未给出的系数保持空白，不自动置零。'); hint.setWordWrap(True)
         al.addWidget(hint)
-        self.aspheres = self.make_table(['面号','公式','明确幂次']+[f'A{n}' for n in range(2,17,2)])
+        self.aspheres = self.make_table(['面号','公式','明确幂次']+[f'A{n}' for n in ASPHERE_COLUMNS])
         al.addWidget(self.aspheres); self.tabs.addTab(asphere_tab, '非球面')
-        self.aspheres.cellClicked.connect(lambda row, col: self.show_source(row, f'coefficients.{2*(col-2)}' if col >= 3 else 'formula'))
+        self.aspheres.cellClicked.connect(lambda row, col: self.show_source(row, f'a{ASPHERE_COLUMNS[col-3]}' if col >= 3 else 'formula'))
 
         review_tab = QWidget(); vl = QVBoxLayout(review_tab)
         vl.addWidget(QLabel('建模假设（每行一项）'))
@@ -283,8 +308,12 @@ class Window(QMainWindow):
     def _system_tab(self):
         scroll = QScrollArea(); scroll.setWidgetResizable(True)
         content = QWidget(); layout = QVBoxLayout(content)
+        self.parameter_summary = QLabel(); self.parameter_summary.setWordWrap(True)
+        self.parameter_summary.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        layout.addWidget(self.parameter_summary)
         form = QFormLayout()
         self.system_widgets = {}
+        self.system_source_labels = {}
         fields = [
             ('title','处方名称',None), ('embodiment','实施例',None),
             ('units','长度单位',[(None,'待确认'),('mm','mm'),('cm','cm'),('m','m'),('inch','inch')]),
@@ -294,18 +323,28 @@ class Window(QMainWindow):
             ('field_type','视场类型',[(None,'待确认'),('angle','角度（°）'),('image_height','像高'),('object_height','物高')]),
             ('primary_wave','主波长序号（从 1 开始）',None),
             ('efl','目标焦距 EFL',None), ('ttl','目标总长 TTL',None),
+            ('image_diameter','目标像圈直径',None), ('full_fov','原文全视场角（°）',None),
+            ('image_semi_diameter','像面半口径',None),
         ]
         for key, label, options in fields:
             w = combo(options) if options else QLineEdit()
             (w.currentIndexChanged if options else w.textChanged).connect(self.mark_dirty)
-            self.system_widgets[key] = w; form.addRow(label, w)
+            self.system_widgets[key] = w
+            row = QHBoxLayout(); row.addWidget(w, 1)
+            badge = QLabel(); badge.setMinimumWidth(110)
+            self.system_source_labels[key] = badge; row.addWidget(badge)
+            form.addRow(label, row)
         layout.addLayout(form)
         wave_box = QGroupBox('工作波长 · μm'); wl = QVBoxLayout(wave_box)
         self.waves = self.make_table(['波长 (μm)', '权重']); self.waves.setMinimumHeight(130); wl.addWidget(self.waves)
+        self.waves.cellClicked.connect(lambda *_: self.show_system_source('wavelengths'))
+        self.wave_source = QLabel(); self.wave_source.setWordWrap(True); wl.addWidget(self.wave_source)
         wr = QHBoxLayout(); wr.addWidget(button('添加波长', lambda: self.add_row(self.waves, ['', '1']))); wr.addWidget(button('删除选中', lambda: self.delete_row(self.waves))); wl.addLayout(wr)
         layout.addWidget(wave_box)
         field_box = QGroupBox('视场 · X / Y / 权重'); fl = QVBoxLayout(field_box)
         self.fields = self.make_table(['X', 'Y', '权重']); self.fields.setMinimumHeight(130); fl.addWidget(self.fields)
+        self.fields.cellClicked.connect(lambda *_: self.show_system_source('fields'))
+        self.field_source = QLabel(); self.field_source.setWordWrap(True); fl.addWidget(self.field_source)
         fr = QHBoxLayout(); fr.addWidget(button('添加视场', lambda: self.add_row(self.fields, ['0','','1']))); fr.addWidget(button('删除选中', lambda: self.delete_row(self.fields))); fl.addLayout(fr)
         layout.addWidget(field_box)
         scroll.setWidget(content); self.tabs.addTab(scroll, '系统参数')
@@ -434,6 +473,12 @@ class Window(QMainWindow):
     def show_page(self, value):
         self.pdf_view.pageNavigator().jump(value-1, QPointF(0,0))
 
+    def sync_pdf_page(self, index):
+        # Scrolling updates the number without jumping back to the page top.
+        blocked = self.page.blockSignals(True)
+        self.page.setValue(index + 1)
+        self.page.blockSignals(blocked)
+
     def show_source(self, row, field):
         if not self.current or row >= len(self.current.surfaces): return
         surface = self.current.surfaces[row]
@@ -444,6 +489,17 @@ class Window(QMainWindow):
             self.source_label.setPlainText(f'面 {surface.source_id} · {field}\n此字段没有独立来源记录，请对照 PDF 核对。')
             return
         self.source_label.setPlainText(f'面 {surface.source_id} · {field} · PDF 第 {source.page or "?"} 页 · {source.origin}\n{source.raw}')
+        if source.page and self.pdf_path:
+            from .document import document_id
+            if self.current.document_id == document_id(self.pdf_path): self.page.setValue(source.page)
+
+    def show_system_source(self, field):
+        if not self.current: return
+        source = self.current.system.sources.get(field)
+        if source is None:
+            self.source_label.setPlainText(self.current.system.parameter_status.get(field,'此字段未记录来源，请核对原文。'))
+            return
+        self.source_label.setPlainText(f'{field} · PDF 第 {source.page or "?"} 页 · {source.origin}\n{source.raw}')
         if source.page and self.pdf_path:
             from .document import document_id
             if self.current.document_id == document_id(self.pdf_path): self.page.setValue(source.page)
@@ -514,10 +570,25 @@ class Window(QMainWindow):
         self.loading = True
         self.current = p
         data = p.model_dump(); spec = data['system']
+        statuses = p.system.parameter_status
+        messages = [statuses[k] for k in ('aperture','fields','wavelengths') if k in statuses]
+        messages.append(ray_aiming_settings(p)['reason'])
+        if 'reported_fov' in p.system.targets:
+            messages.append(f'原文最大 FOV 约 {p.system.targets["reported_fov"]:g}°，全角/半角未明示；未直接填入角度视场。')
+        self.parameter_summary.setText('\n'.join(messages))
         for key, w in self.system_widgets.items():
-            value = data.get(key) if key in ('title','embodiment') else spec['targets'].get(key) if key in ('efl','ttl') else spec.get(key)
+            value = data.get(key) if key in ('title','embodiment') else spec['targets'].get(key) if key in ('efl','ttl','image_diameter','full_fov') else spec.get(key)
             if isinstance(w, QComboBox): w.setCurrentIndex(max(0, w.findData(value)))
             else: w.setText(text(value))
+            source = p.system.sources.get(key)
+            badge = self.system_source_labels[key]
+            badge.setText(self.source_status(source) if source else ('未识别' if value is None else '已填写'))
+            badge.setToolTip(source.raw if source else '')
+            w.setToolTip(source.raw if source else '')
+        self.wave_source.setText(self.source_status(p.system.sources.get('wavelengths')) + '；' +
+                                 (p.system.sources['primary_wave'].raw if 'primary_wave' in p.system.sources else '主波长及权重见上表'))
+        self.field_source.setText(self.source_status(p.system.sources.get('fields')) + '；' +
+                                  (p.system.sources['fields'].raw if 'fields' in p.system.sources else '视场采样见上表'))
         for table, values, keys in ((self.waves,spec['wavelengths'],['value','weight']), (self.fields,spec['fields'],['x','y','weight'])):
             table.setRowCount(len(values))
             for row,value in enumerate(values):
@@ -526,25 +597,25 @@ class Window(QMainWindow):
         for row,s in enumerate(p.surfaces):
             for col,key in enumerate(['source_id','kind','is_stop','radius','thickness','semi_diameter','conic','comment']):
                 if col == 1:
-                    self.set_combo(self.surfaces,row,col,[('unknown','待确认'),('standard','球面 / 平面'),('even_asphere','偶次非球面')],s.kind)
+                    self.set_combo(self.surfaces,row,col,[('unknown','待确认'),('standard','球面 / 平面'),('even_asphere','偶次非球面'),('odd_asphere','含奇次项非球面')],s.kind)
                 elif col == 2:
                     self.set_combo(self.surfaces,row,col,[(False,'—'),(True,'STOP')],s.is_stop)
                 else: self.set_cell(self.surfaces,row,col,getattr(s,key))
             self.set_cell(self.materials,row,0,s.source_id,True)
             self.set_combo(self.materials,row,1,[('unresolved','待确认'),('auto','自动判断'),('air','空气'),('fixed','Fixed 固定'),('model','Model 模型')],s.material.mode)
             for col,key in [(2,'name'),(3,'catalog'),(4,'nd'),(5,'vd'),(7,'dpgf')]: self.set_cell(self.materials,row,col,getattr(s.material,key))
-            self.set_combo(self.materials,row,6,[('unknown','待确认'),('d','d 线'),('e','e 线')],s.material.basis)
+            self.set_combo(self.materials,row,6,[('unknown','不适用' if s.material.mode == 'air' else '待确认'),('d','d 线'),('e','e 线')],s.material.basis)
             self.set_cell(self.aspheres,row,0,s.source_id,True)
-            self.set_combo(self.aspheres,row,1,[('unknown','待确认'),('even_sag','偶次 sag')],s.formula)
+            self.set_combo(self.aspheres,row,1,[('unknown','不适用' if s.kind == 'standard' else '待确认'),('even_sag','偶次 sag'),('odd_sag','含奇次项 sag')],s.formula)
             self.set_cell(self.aspheres,row,2,','.join(map(str,s.expected_orders)))
-            for col,order in enumerate(range(2,17,2),3): self.set_cell(self.aspheres,row,col,s.coefficients.get(order))
+            for col,order in enumerate(ASPHERE_COLUMNS,3): self.set_cell(self.aspheres,row,col,s.coefficients.get(order))
         self.assumptions.setPlainText('\n'.join(p.assumptions))
         self.conflicts.setPlainText('\n'.join(p.source_conflicts))
         self.notes.setPlainText('\n'.join(p.notes))
         self.review_check.setChecked(p.review_complete)
         self.assumptions_check.setChecked(p.assumptions_accepted)
         self.json_editor.setPlainText(p.model_dump_json(indent=2)); self.json_pending = False
-        self.count_label.setText(f'{len(p.surfaces)} 面 · {sum(s.kind=="even_asphere" for s in p.surfaces)} 非球面')
+        self.count_label.setText(f'{len(p.surfaces)} 面 · {sum(s.kind in ("even_asphere","odd_asphere") for s in p.surfaces)} 非球面')
         self.report.clear(); self.ready = False; self.dirty = False
         self.loading = False; self.update_actions()
 
@@ -558,17 +629,26 @@ class Window(QMainWindow):
             for key,w in self.system_widgets.items():
                 value = w.currentData() if isinstance(w,QComboBox) else w.text().strip()
                 if key in ('title','embodiment'): data[key] = value
-                elif key in ('efl','ttl'):
+                elif key in ('efl','ttl','image_diameter','full_fov'):
                     if value: spec['targets'][key] = number(value)
                     else: spec['targets'].pop(key,None)
                 elif key == 'primary_wave':
                     n = number(value)
                     if n is None or not n.is_integer(): raise ValueError('主波长序号必须是整数')
                     spec[key] = int(n)
-                elif key in ('aperture_value','object_distance'): spec[key] = number(value, infinity=key=='object_distance')
+                elif key in ('aperture_value','object_distance','image_semi_diameter'): spec[key] = number(value, infinity=key=='object_distance')
                 else: spec[key] = value
             spec['wavelengths'] = [{key:self.numeric_cell(self.waves,r,c) for c,key in enumerate(['value','weight'])} for r in range(self.waves.rowCount())]
             spec['fields'] = [{key:self.numeric_cell(self.fields,r,c) for c,key in enumerate(['x','y','weight'])} for r in range(self.fields.rowCount())]
+            original = self.current.system.model_dump()
+            for key in [*self.system_widgets, 'fields', 'wavelengths']:
+                target = key in ('efl','ttl','image_diameter','full_fov')
+                before = original['targets'].get(key) if target else original.get(key)
+                after = spec['targets'].get(key) if target else spec.get(key)
+                if before != after:
+                    old = spec['sources'].get(key, {})
+                    spec['sources'][key] = {**old, 'origin': 'manual',
+                        'raw': f'人工修改为 {after}；原记录：{old.get("raw", "无")}' }
             for row,s in enumerate(data['surfaces']):
                 s.update(source_id=self.cell(self.surfaces,row,0), kind=self.cell(self.surfaces,row,1),is_stop=self.cell(self.surfaces,row,2),comment=self.cell(self.surfaces,row,7))
                 for col,key in [(3,'radius'),(4,'thickness'),(5,'semi_diameter'),(6,'conic')]: s[key] = self.numeric_cell(self.surfaces,row,col,infinity=key=='radius')
@@ -580,7 +660,7 @@ class Window(QMainWindow):
                 try: s['expected_orders'] = [int(x.strip()) for x in orders.split(',') if x.strip()]
                 except ValueError: raise ValueError(f'面 {s["source_id"]} 的幂次应为逗号分隔的整数')
                 s['coefficients'] = {}
-                for col,order in enumerate(range(2,17,2),3):
+                for col,order in enumerate(ASPHERE_COLUMNS,3):
                     value = self.numeric_cell(self.aspheres,row,col)
                     if value is not None: s['coefficients'][order] = value
             for key,w in [('assumptions',self.assumptions),('source_conflicts',self.conflicts),('notes',self.notes)]: data[key] = [x.strip() for x in w.toPlainText().splitlines() if x.strip()]
@@ -591,10 +671,21 @@ class Window(QMainWindow):
 
     def mark_dirty(self, *_):
         if self.loading or self.current is None: return
+        for key, widget in self.system_widgets.items():
+            if self.sender() is widget:
+                self.system_source_labels[key].setText('人工修改')
         self.dirty = True; self.ready = False
         self.review_check.setChecked(False); self.assumptions_check.setChecked(False)
         self.status.setText('处方已修改 · 请重新核对并校验')
         self.update_actions()
+
+    @staticmethod
+    def source_status(source):
+        if source is None:
+            return '未记录来源'
+        label = {'pdf_text': '原文识别', 'ocr': 'OCR 识别', 'assumption': '建模默认',
+                 'derived': '换算 / 推定', 'manual': '人工填写'}[source.origin]
+        return label + (f' · 第 {source.page} 页' if source.page else '')
 
     def review_changed(self, *_):
         if self.loading: return
@@ -608,7 +699,8 @@ class Window(QMainWindow):
         if not hasattr(self,'export_btn'): return
         for b in (self.open_btn,self.json_open_btn,self.demo_btn,self.reference_btn,self.settings_btn,self.doctor_btn): b.setEnabled(not self.busy)
         for b in (self.save_btn,self.validate_btn): b.setEnabled(self.current is not None and not self.busy)
-        self.export_btn.setEnabled(self.current is not None and self.ready and not self.busy)
+        # The action itself validates; a disabled button cannot explain missing inputs.
+        self.export_btn.setEnabled(self.current is not None and not self.busy)
         self.extract_btn.setEnabled(self.pdf_path is not None and not self.busy)
         self.candidates.setEnabled(not self.busy)
         self.library.setEnabled(not self.busy)
@@ -621,6 +713,8 @@ class Window(QMainWindow):
             p = self.collect(); result = validate(p,self.glasses)
             lines = ['校验通过：可导入 Zemax。' if result.ready else '校验未通过：请处理以下问题。', '']
             for issue in result.issues: lines.append(f'[{issue.severity.upper()}] {issue.path}\n{issue.message}\n')
+            if any(i.code in ('SOURCE_REVIEW', 'ASSUMPTIONS') for i in result.issues):
+                lines.insert(1, '这是完整核对校验；可直接点击“导入 Zemax”，在提示框确认默认设置和未完成核对的状态后继续。\n')
             lines.append('\n材料决策')
             for d in result.material_decisions: lines.append(f'面 {d["surface"]} · {d["mode"]} · {d["reason"]}')
             self.report.setPlainText('\n'.join(lines)); self.tabs.setCurrentWidget(self.report_tab)
@@ -702,18 +796,49 @@ class Window(QMainWindow):
         self.start_task(lambda progress: extract_pdf(path,pages,ocr,progress),complete)
 
     def export(self):
-        p = self.validate_current()
-        if p is None: return
-        directory = QFileDialog.getExistingDirectory(self,'选择导出目录（将在其中创建独立子文件夹）',str(ROOT))
+        try:
+            p = self.collect()
+            plan = prepare_import(p, self.glasses)
+            if not plan.report.ready:
+                self.report.setPlainText('以下数据问题需修正后才能建立镜头：\n\n'+'\n\n'.join(
+                    i.message for i in plan.report.issues if i.severity=='error'))
+                self.tabs.setCurrentWidget(self.report_tab)
+                self.status.setText('请修正镜头数据；未识别的口径、视场和波长会跳过写入。')
+                return
+            import_settings = {'confirmed':False, 'overrides':{}}
+            if plan.requires_confirmation:
+                import_settings = self.confirm_import(p)
+                if import_settings is None: return
+        except Exception as exc:
+            self.error(str(exc)); return
+        directory = QFileDialog.getExistingDirectory(self,'选择 .zmx 导出目录（将在其中创建独立子文件夹）',str(ROOT))
         if not directory: return
         output = Path(directory)/unique_output('zemax').name
         def complete(result):
             self.last_output = Path(result['output_directory']); self.output_btn.setEnabled(True)
             ok = result.get('write_verified',False)
-            self.report.setPlainText(('Zemax 写入完成，保存后回读一致。' if ok else '已生成结果，但回读有差异，请检查报告。')+'\n\n'+json.dumps(result,ensure_ascii=False,indent=2))
+            trace = result.get('optical_checks', {})
+            optical_warning = ok and not trace.get('skipped') and not trace.get('ray_trace_passed', False)
+            message = 'Zemax .zmx 写入完成，保存后回读一致。' if ok else '已生成结果，但回读有差异，请检查报告。'
+            provisional = result.get('import_settings',{}).get('has_provisional_settings',False)
+            if provisional:
+                message += '\n已导入。缺失外部参数跳过写入；采用值与跳过项见 import_settings.json，原始数据见 original.json。'
+            if result.get('lens_file'):
+                message += '\n镜头文件：' + result['lens_file']
+            if trace.get('skipped'):
+                message += '\n外部参数不完整，光学检查已跳过。'
+            if optical_warning:
+                message += '\n光学检查未通过：存在追迹错误、遮拦或检查未完成。写入一致不代表已复现全视场像质，请查看下方 optical_checks。'
+            self.report.setPlainText(message+'\n\n'+json.dumps(result,ensure_ascii=False,indent=2))
             self.tabs.setCurrentWidget(self.report_tab)
-            self.status.setText(('导入完成' if ok else '导入需要检查')+' · '+str(self.last_output))
-        self.start_task(lambda progress: run_isolated('export',{'prescription':p.model_dump(),'output':str(output)},progress),complete)
+            self.status.setText(('写入一致 · 光学检查需复核' if optical_warning else '导入完成' if ok else '导入需要检查')+(' · 详见导入记录' if provisional else '')+' · '+str(self.last_output))
+        self.start_task(lambda progress: run_isolated('export',{'prescription':p.model_dump(),
+            'import_settings':import_settings,'output':str(output)},progress),complete)
+
+    def confirm_import(self, p):
+        dialog = ImportDialog(p, self.glasses, self)
+        if dialog.exec() != QDialog.DialogCode.Accepted: return None
+        return {'confirmed':True, 'overrides':dialog.overrides}
 
     def doctor(self):
         def complete(result):

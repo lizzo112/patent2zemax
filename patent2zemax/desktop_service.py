@@ -89,7 +89,7 @@ def worker_main(operation, request: Path, response: Path):
             from .zemax import export_prescription
             p = Prescription.model_validate(body['prescription'])
             output = Path(body['output'])
-            result = export_prescription(p, settings(), output)
+            result = export_prescription(p, settings(), output, body.get('import_settings'))
             result['output_directory'] = str(output)
         else:
             raise ValueError('未知独立进程任务')

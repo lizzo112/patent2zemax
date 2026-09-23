@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import statistics
 import subprocess
@@ -51,7 +52,7 @@ def local_ocr(image: Path, language='en-US') -> dict:
         return windows_ocr(image,language)
 
 
-def ocr_rows(result: dict) -> list[list[str]]:
+def ocr_rows(result: dict, with_boxes=False) -> list:
     """Reconstruct reading order from word boxes, not OCR's column-oriented text."""
     words = [w for line in result.get('lines', []) for w in line.get('words', [])]
     if not words:
@@ -75,7 +76,11 @@ def ocr_rows(result: dict) -> list[list[str]]:
             else:
                 cells[-1] += word['text']
             previous = word
-        output.append(cells)
+        if with_boxes:
+            output.append({'rows':[cells], 'bbox':[min(w['x'] for w in row),min(w['y'] for w in row),
+                max(w['x']+w['width'] for w in row),max(w['y']+w['height'] for w in row)]})
+        else:
+            output.append(cells)
     return output
 
 
@@ -100,7 +105,9 @@ def extract_document(path: Path, cache: Path, ocr=False, pages=None, progress=la
                 entry['blocks'].append({'type': 'table', 'bbox': list(table.bbox),
                                         'rows': table.extract(x_tolerance=2), 'origin': 'pdf_text'})
             # Preserve columns in US patents. Exclude detected table areas to avoid duplicate rows.
-            english = path.name.upper().startswith('US')
+            latin = len(re.findall(r'[A-Za-z]', text))
+            chinese = len(re.findall(r'[\u4e00-\u9fff]', text))
+            english = path.name.upper().startswith('US') or (latin > 100 and latin > chinese*4)
             boxes = [(0, 0, page.width/2, page.height), (page.width/2, 0, page.width, page.height)] if english else [(0, 0, page.width, page.height)]
             for box in boxes:
                 crop = page.crop(box)
@@ -119,8 +126,21 @@ def extract_document(path: Path, cache: Path, ocr=False, pages=None, progress=la
                     entry['blocks'].append({'type': 'text', 'bbox': [box[0], y, box[2], y+15],
                                             'text': ' '.join(w['text'] for w in group), 'origin': 'pdf_text'})
             if ocr:
+                # Scanned US patents can contain an unreliable hidden text layer,
+                # two text columns, and tables spanning both columns on one page.
+                # Locate ruled table regions geometrically before shrinking OCR.
+                structured = []
+                full_scan = any(im['width'] > page.width*.9 and im['height'] > page.height*.9 for im in page.images)
+                if english and full_scan:
+                    from .scan_tables import regions, extract_table
+                    with RENDER_LOCK:
+                        table_regions = regions(page)
+                        for ti, region in enumerate(table_regions):
+                            block = extract_table(page, region, cache/f'page-{index}-table-{ti}.png')
+                            if block:
+                                structured.append(block)
                 image_boxes = []
-                if entry['scan']:
+                if entry['scan'] or (english and full_scan):
                     image_boxes = boxes
                 else:
                     for im in page.images:
@@ -134,18 +154,43 @@ def extract_document(path: Path, cache: Path, ocr=False, pages=None, progress=la
                     image_path = cache / f'page-{index}-crop-{j}.png'
                     try:
                         with RENDER_LOCK:
-                            page.crop(tuple(box)).to_image(resolution=200).save(image_path)
+                            rendered = page.crop(tuple(box)).to_image(resolution=200).original.convert('RGB')
+                            if structured:
+                                from PIL import ImageDraw
+                                draw = ImageDraw.Draw(rendered)
+                                for table in structured:
+                                    left,top,right,bottom = table['bbox']
+                                    if left < box[2] and right > box[0] and top < box[3] and bottom > box[1]:
+                                        draw.rectangle(((max(left,box[0])-box[0])*200/72,
+                                                        (max(top,box[1])-box[1])*200/72,
+                                                        (min(right,box[2])-box[0])*200/72,
+                                                        (min(bottom,box[3])-box[1])*200/72), fill='white')
+                            rendered.save(image_path)
                         # English recognition gives better numeric cells, Chinese recognizer preserves headings.
                         rec = local_ocr(image_path, 'en-US')
                         if rec.get('engine') is None and not rec.get('language','').startswith('en'):
                             result['notes'].append(f'第 {index} 页使用 {rec.get("language")} OCR，英文/科学计数法需要重点复核')
                         rows = rec.get('table_rows') or ocr_rows(rec)
+                        from .coefficient_ocr import refine_headers
+                        with RENDER_LOCK:
+                            repairs = refine_headers(page, box, rendered, rows, cache, f'page-{index}-crop-{j}') if rec.get('table_rows') else []
+                        if repairs:
+                            rec['header_repairs'] = repairs
                         # A scan with a damaged hidden text layer must not be imported
                         # twice. Replace native blocks covered by this OCR region.
                         entry['blocks']=[b for b in entry['blocks'] if not (
                             box[0] <= (b['bbox'][0]+b['bbox'][2])/2 <= box[2] and
                             box[1] <= (b['bbox'][1]+b['bbox'][3])/2 <= box[3])]
-                        entry['blocks'].append({'type': 'ocr', 'bbox': list(box), 'rows': rows, 'origin': 'ocr'})
+                        if english and full_scan:
+                            for line in ocr_rows(rec,with_boxes=True):
+                                coords = line['bbox']
+                                line.update(type='ocr',origin='ocr',layout_column=int(box[0]>=page.width/2-2),
+                                    bbox=[box[0]+coords[0]*72/200,box[1]+coords[1]*72/200,
+                                          box[0]+coords[2]*72/200,box[1]+coords[3]*72/200])
+                                entry['blocks'].append(line)
+                        else:
+                            entry['blocks'].append({'type': 'ocr', 'bbox': list(box), 'rows': rows, 'origin': 'ocr', 'header_repairs': repairs,
+                                                    'extraction': 'ruled_grid' if rec.get('table_rows') else 'ocr_lines'})
                         if entry['scan'] and not english and rec.get('engine') is None:
                             cn = windows_ocr(image_path, 'zh-Hans')
                             entry['text'] += '\n' + cn['text'].replace(' ', '')
@@ -154,14 +199,55 @@ def extract_document(path: Path, cache: Path, ocr=False, pages=None, progress=la
                         (cache / f'page-{index}-crop-{j}.ocr.json').write_text(json.dumps(rec, ensure_ascii=False), encoding='utf-8')
                     except (RuntimeError, subprocess.TimeoutExpired) as exc:
                         result['notes'].append(f'第 {index} 页 OCR 未完成: {exc}')
+                entry['blocks'].extend(structured)
+                from .parameter_ocr import refine_parameter_rows
+                with RENDER_LOCK:
+                    refine_parameter_rows(page, entry['blocks'], cache, index)
+                    from .curvature_tables import extract_curvature_tables
+                    curvature_tables=extract_curvature_tables(page,entry['blocks'],cache,index)
+                if curvature_tables:
+                    entry['blocks']=[b for b in entry['blocks'] if not any(
+                        t['bbox'][0] <= (b['bbox'][0]+b['bbox'][2])/2 <= t['bbox'][2] and
+                        t['bbox'][1] <= (b['bbox'][1]+b['bbox'][3])/2 <= t['bbox'][3] for t in curvature_tables)]
+                    entry['blocks'].extend(curvature_tables)
+                if english and full_scan:
+                    # Do not allow stale hidden OCR text to contradict corrected OCR.
+                    entry['text'] = '\n'.join(b.get('text') or '\n'.join(' '.join(str(c or '') for c in row) for row in b.get('rows', [])) for b in entry['blocks'])
             if entry['scan'] and not ocr:
                 result['notes'].append(f'第 {index} 页文字很少；如含处方/系数表，请启用 OCR')
             if not ocr and any(im['width'] > page.width*.3 and im['height'] > 30 for im in page.images) and not entry['scan']:
                 result['notes'].append(f'第 {index} 页含图片区域，可能有未提取的公式或表格')
             def ordering(b):
-                column = int(english and b['bbox'][0] >= page.width/2-2)
+                column = b.get('layout_column', int(english and b['bbox'][0] >= page.width/2-2))
                 return column, b['bbox'][1]
             entry['blocks'].sort(key=ordering)
             result['pages'].append(entry)
+        if ocr:
+            from .figures import extract_figure, figure_references
+            from .parameters import block_text
+            referenced = figure_references('\n'.join(block_text(b) for p in result['pages'] for b in p['blocks']))
+            result['figures'] = []
+            result['figure_pages_checked'] = []
+            if referenced:
+                # Independent drawing sheets often precede the user-selected
+                # prescription pages. Inspect them as evidence, without feeding
+                # plot axes into the surface-table parser.
+                for index,page in enumerate(pdf.pages,1):
+                    native = page.extract_text(x_tolerance=2) or ''
+                    drawing = re.search(r'\bSheet\s+\d',native,re.I) or len(native.strip())<250
+                    if not drawing or not any(im['width']>page.width*.3 and im['height']>page.height*.3 for im in page.images):
+                        continue
+                    progress(f'正在复核附图第 {index}/{len(pdf.pages)} 页（方向、波长、像高）')
+                    try:
+                        with RENDER_LOCK:
+                            figure = extract_figure(page,index,cache)
+                        result['figure_pages_checked'].append(index)
+                        if figure.get('id') in referenced:
+                            result['figures'].append(figure)
+                    except (RuntimeError,subprocess.TimeoutExpired) as exc:
+                        result['notes'].append(f'第 {index} 页附图识别失败：{exc}')
+                outside = [f['page'] for f in result['figures'] if pages and f['page'] not in pages]
+                if outside:
+                    result['notes'].append(f'根据正文图号补查所选页以外的附图：PDF 第 {sorted(set(outside))} 页。')
     (cache/'document.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
     return result

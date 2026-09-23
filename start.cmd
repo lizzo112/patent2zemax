@@ -1,9 +1,9 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-if exist "dist\0.2.1\Patent2Zemax\Patent2Zemax.exe" (
+if exist "dist\0.2.12\Patent2Zemax\Patent2Zemax.exe" (
   set "PATENT2ZEMAX_HOME=%~dp0"
-  start "" "dist\0.2.1\Patent2Zemax\Patent2Zemax.exe"
+  start "" "dist\0.2.12\Patent2Zemax\Patent2Zemax.exe"
   exit /b 0
 )
 if exist "dist\Patent2Zemax\Patent2Zemax.exe" (
