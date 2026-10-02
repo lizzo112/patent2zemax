@@ -30,6 +30,12 @@ def formula_notation(text):
         if len(letters) == len(orders) and len(set(orders)) == len(orders):
             mappings.append(dict(zip((x.lower() for x in letters), orders)))
     mapping = mappings[0] if mappings and all(m == mappings[0] for m in mappings) else {}
+    for match in re.finditer(r'parameters?\s+([A-P])\s*[-–]\s*([A-P])\s+are\s+((?:\d+(?:th|st|nd|rd)[,\s]*(?:and\s*)?)+)\s*order\s+aspheric', text, re.I):
+        letters = list(range(ord(match[1].lower()), ord(match[2].lower())+1))
+        orders = [int(v) for v in re.findall(r'(\d+)(?:th|st|nd|rd)',match[3])]
+        if len(letters)==len(orders) and len(set(orders))==len(orders):
+            mappings.append(dict(zip(map(chr,letters),orders)))
+    mapping = mappings[0] if mappings and all(m == mappings[0] for m in mappings) else {}
     if mapping:
         powers = sorted(set(mapping.values()))
     known = bool(re.search(r'1\s*-\s*\(\s*1\s*\+\s*k\s*\)', text, re.I))
@@ -78,10 +84,12 @@ def enrich_system(p, entries):
         sys.sources['units'] = evidence(unit)
     for key, names in [('efl', r'\bEFL|焦距'), ('ttl', r'\bTTL|光学总长|总长'),
                        ('image_diameter', r'像面直径|像圈直径|image circle diameter')]:
-        value = scalar(key, rf'(?:{names})\s*[:：=]?\s*[Φφ⌀]?\s*({NUM})(?![\d.])')
+        # In scanned prose EFL-3.99 can be a damaged '='. A signed
+        # scalar needs an explicit separator/space, not a guessed minus.
+        value = scalar(key, rf'(?:{names})(?:\s*[:：=]\s*|\s+|(?=\d|[Φφ⌀]))[Φφ⌀]?\s*({NUM})(?![\d.])')
         if value is not None:
             sys.targets[key] = value
-    fno = scalar('fno', rf'(?<![A-Za-z]){FNO_LABEL}\s*(?:[:：=]|is|为)?\s*({NUM})(?![\w.]|,\d|\s*(?:[-~～–—<>≤≥]|to\b))')
+    fno = scalar('fno', rf'(?:(?<![A-Za-z])|(?<=and)){FNO_LABEL}(?:\s+of\s+[^.;]{{1,100}}?\s+is)?\s*(?:[:：=]|is|为)?\s*({NUM})(?!\w|\.\d|,\d|\s*(?:[-~～–—<>≤≥]|to\b))')
     if fno is not None:
         sys.aperture_type, sys.aperture_value = 'image_fno', fno
         sys.sources['aperture_type'] = sys.sources['aperture_value'] = sys.sources['fno']
@@ -188,6 +196,18 @@ def enrich_figures(p, entries, figures, checked_pages=None):
     def compatible(key):
         candidates=[f for f in matched if f.get(key)]
         if not candidates: return None
+        if key == 'field_angles':
+            # A/B/... sheets of the same figure can show different samples.
+            # Compare complete figure groups, not individual continuation sheets.
+            groups={}
+            for figure in candidates:
+                base=re.sub(r'[A-Z]$', '', figure['id'])
+                if base not in groups:
+                    groups[base]={**figure,key:list(figure[key])}
+                else:
+                    groups[base][key].extend(figure[key])
+                    groups[base]['id'] += ','+figure['id']
+            candidates=list(groups.values())
         best=max(candidates,key=lambda f:len({i['value'] for i in f[key]}))
         values={i['value'] for i in best[key]}
         if any(not {i['value'] for i in f[key]}.issubset(values) for f in candidates):

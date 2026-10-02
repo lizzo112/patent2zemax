@@ -81,6 +81,11 @@ def extract_table(page, region, path: Path):
     scale = 400/72
     sep = (region['header_bottom']-bbox[1])*scale
     headers = ' '.join(w['text'] for w in words if w['y']+w['height']/2 < sep)
+    from .scan_matrix import extract_matrix
+    matrix = extract_matrix(image, words, sep, bbox, page.width)
+    if matrix:
+        matrix['image_path']=str(path)
+        return matrix
     optical = bool(re.search(r'curvature|radius|\bR\b', headers, re.I) and re.search(r'index|refractive|\bn_?d\b', headers, re.I))
     asphere = bool(re.search(r'aspheric|coefficient', headers, re.I))
     if not optical and not asphere:

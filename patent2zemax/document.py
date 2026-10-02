@@ -88,7 +88,7 @@ def extract_document(path: Path, cache: Path, ocr=False, pages=None, progress=la
     digest = document_id(path)
     cache = cache / digest
     cache.mkdir(parents=True, exist_ok=True)
-    result = {'document_id': digest, 'name': path.name, 'pages': [], 'notes': []}
+    result = {'document_id': digest, 'name': path.name, 'pages': [], 'notes': [], 'extraction_version': 13}
     with pdfplumber.open(path) as pdf:
         result['page_count'] = len(pdf.pages)
         if pages and any(i < 1 or i > len(pdf.pages) for i in pages):
@@ -200,6 +200,14 @@ def extract_document(path: Path, cache: Path, ocr=False, pages=None, progress=la
                     except (RuntimeError, subprocess.TimeoutExpired) as exc:
                         result['notes'].append(f'第 {index} 页 OCR 未完成: {exc}')
                 entry['blocks'].extend(structured)
+                if english and full_scan:
+                    from .assignment_tables import extract_assignment_tables
+                    with RENDER_LOCK:
+                        assignments=extract_assignment_tables(page,entry['blocks'],cache,index)
+                    for table in assignments:
+                        left,top,right,bottom=table['bbox']
+                        entry['blocks']=[b for b in entry['blocks'] if not (left <= b['bbox'][0] <= right and top <= b['bbox'][1] <= bottom)]
+                    entry['blocks'].extend(assignments)
                 from .parameter_ocr import refine_parameter_rows
                 with RENDER_LOCK:
                     refine_parameter_rows(page, entry['blocks'], cache, index)
@@ -211,6 +219,9 @@ def extract_document(path: Path, cache: Path, ocr=False, pages=None, progress=la
                         t['bbox'][1] <= (b['bbox'][1]+b['bbox'][3])/2 <= t['bbox'][3] for t in curvature_tables)]
                     entry['blocks'].extend(curvature_tables)
                 if english and full_scan:
+                    from .parameter_ocr import refine_narrative_lines
+                    with RENDER_LOCK:
+                        refine_narrative_lines(page, entry['blocks'])
                     # Do not allow stale hidden OCR text to contradict corrected OCR.
                     entry['text'] = '\n'.join(b.get('text') or '\n'.join(' '.join(str(c or '') for c in row) for row in b.get('rows', [])) for b in entry['blocks'])
             if entry['scan'] and not ocr:

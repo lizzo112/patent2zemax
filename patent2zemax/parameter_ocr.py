@@ -9,6 +9,28 @@ FNO_LABEL = r'(?:F\s*\.?\s*No\.?|F\s*/?\s*#|F[ -]?number|光圈(?:数|值)?|F数
 PARAMETER_LABEL = re.compile(rf'(?:{FNO_LABEL}|EFL|EPD|ENPD|入瞳直径)\s*[:：=]?', re.I)
 
 
+def refine_narrative_lines(page, blocks):
+    """Re-read small parameter/formula glyphs without shrinking an entire column."""
+    import numpy as np
+    for block in blocks:
+        if block.get('type') != 'ocr':
+            continue
+        text = ' '.join(' '.join(r) for r in block.get('rows', []))
+        if re.search(r'\bS\d+[*#]', text):
+            continue
+        if not re.search(r'F[ -]?num|[F1I]\s*[#＃]|EFL|1.*[+\-].*k|(?:first|firs1|second|third|fourth|fifth)\s+[ec]mbodim', text, re.I):
+            continue
+        x0,y0,x1,y1 = block['bbox']
+        if y1-y0 > 25:
+            continue
+        box=(max(0,x0-2),max(0,y0-2),min(page.width,x1+2),min(page.height,y1+2))
+        rgb=np.array(page.crop(box).to_image(resolution=600).original.convert('RGB'))
+        value=normalize_text(recognize_cell(rgb))
+        if value:
+            block['original_text']=text
+            block['rows']=[[value]]
+
+
 def refine_parameter_rows(page, blocks, cache, page_number):
     """Only short two-cell rows are candidates; prose constraints stay untouched."""
     import numpy as np

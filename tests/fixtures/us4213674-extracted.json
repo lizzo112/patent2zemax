@@ -1,0 +1,4053 @@
+{
+  "document_id": "6ad02ce03b27afe07894",
+  "name": "US4213674.pdf",
+  "pages": [
+    {
+      "page": 6,
+      "text": "4,213\n3\nsated sufficiently anditbecomes difficult tobring the\nsecond and the third components into edge contact.\nBeyond thelower limit the coma can notbe compen-\nsated sufficiently. This is undesirable.\nWhen the lens is basically formed as mentioned, it is\nnecessary to satisfy the relations (6) and (7) with refer-\nence to the radius of curvature of R1 and R4 principally\nfor the compensation of the spherical aberration. Values\nR1 and R4 are respectively a severe radius of curvature.\nHowever, in accordance with the present invention the10\nspherical aberration is well compensated with less se-\nvere radius of curvatures than those of the conventional\nlens of this kind. Beyond the lower limit of 036f<R-\n1<0.4f and that of 0.33f<R4<0.38f the spherical aber-\nration can well be compensated, while beyond the15\nupperlimit thePetzval sum becomes large whereby the\ndistortion becomes large, which is not desirable. The\nlenses cemented on each other in the third component\nare effective for the improvemient of the Petzval sum,\nwhereby when the radius of curvature of the cemented20\nlens surfaces is large the spherical aberration has a ten-\ndencytobecomelarge.\nIn accordance with the present invention, the differ-\nencebetweentherefractiveindexofthethirdlensand\nthat of the fourth lens is made as large as possible as in25\nthe relations (8) and (9). The radius of curvature of R6\nis made loose so as to improve the Petzval sum without\ndeteriorating the spherical aberration. Beyond the\nlower limit of 0.34f< R6<0.40f the spherical aberration30\nisworse,while the upperlimit thePetzval sum becomes\nlarge. Further, in case the relation 0.22 <N4-N3 is not\nsatisfied, the Petzval sum becomes large. This is not\ndesirable.\nRelation (10) attempts to improve the Petzval sum.35\nNamely,therefractiveindexoftheglassfor thepositive\nlens is chosen substantially higher than that of the glass\nfor the negative lens.\nThe relations (11) and (12) are intended for the effi-\ncient improvement of the chromatic aberration. The40\ndistance between the first component and the second\ncomponent has been made large in accordance with the\nabovementionedrelations(3) and(4)in such a manner\nthatthechromatic aberrationhasa tendency tobeover-\ncompensated so that it is necessary to choose a large V45\nvalue of the first component large and a small V value\nof the second component.In case the relation 45<V1is\nnot satisfied,it is difficult to compensate the'chromatic\naberrationwhilethechromaticcomaaberrationbe-\ncomes large, which is not desirable. Further, beyond50\nthe upper limit of the relation 26.<V2<30. the com-\npensation ofthechromaticaberrationisdifficult,while\nbeyond the lower limit the chromatic spherical aberra-\ntion becomes large, which is not desirable.\nsection,while FIG. 2 shows the spherical aberration,\nthe astigmatism, the distortion and the crosswise aberra-\ntion at the half picture angle of the above lens.FIG.3\nshows the lens of the second embodiment in section,\nwhile FIG. 4 shows the various aberration of the above 60\nlens. FIG. 5 shows the lens of the third embodiment, in\nsection, while FIG. 6 shows the various aberration of\nthe above lens.\nEmbodiment 1 65\nf=1F No.=2.82@=52°\nR D N Y\n674\n-continued\nEmbodiment 1\n∑D=0.37617 b.f.=0.78886\nTL=1.165\nAberrations\n1 II III P V\n1 4.5171 0.2423 0.0130 1.[499 -- 0.0624\n2 0.1304 -0.3705 1.0530 0.4427  1.7343\n3 -3.6722 3.1728-2.7414 0.4117 2.7245\n4 7.0247 1.55970.3463 -1.212[ 0.3460\n5 0.6299 0.5490 0.4785 0.1885 0.5815\n6 2.8776 0.5557 0.1073 0.2829 0.0753\n7 3.8597 -2.3714 1.4570 0.6833 [.3150\n1.3179 0.2664 0.0213 0.2381 -0.0764\nI:Spherical aberration\nII :Coma\nIII:Astigmatism\nP : Pelzval sum\nV:Distorsion\nEmbodiment2\nf=l, F No.=2.8 2=52\nR D N V\nTL = 1.2013\nAberrations\n1 II III P V\n1 4.0935 0.1423 0.0049 1.1244 0.0392\n2 0.0473 0.2017 0.8588 0.4887 1.5757\n3 -3.3531 2.93372.5667 0.4248 2.6174\n4 -7.1685 1.50800.3172 -1.1455 0.3077\n5 0.9913 0.7027 0.4982 0.2553 0.5342\n6 2.4625 0.4484 0.0816 0.2319 0.0571\n7 4.1752 --2.4478 1.4351 0.6919 1.2471\n1.2483 0.2150--0.0051 0.2446 0.0389\nEmbodiment 3\nf=1, F No. =2.8 2=52°\nR D N V\nTL = 1.1333\nAberrations\n1 III P v\n1 4.9351 -0.3085 0.0192 1.1491 0.0730\n2 0.1387 0.3800 1.0414 -0.4213 1.6989\n3 4.1247 3.3791-2.7683 0.4909 2.6700\n4 7.7550 1.87330.4525 1.2364 0.4079\n5 0.8306 0.6798 0.5565 0.2000 0.6192\n6 3.4705 0.6675 0.1283 0.3056 0.0834\n7 3.9508 2.4438 1.5116 0.7217 1.3815\nSurface Radius Thickness Index Abbe\n1 0.37900 0.10760 1.77250 49.6\n2 0.98440 0.07974  \n3 -1.02330 0.02239 1.72825 28.5\n4 0.34765 0.03144  \n5 1.77096 0.02239 1.50137 56.4\n6 0.37510 0.11261 1.78590 44.2\n7 -0.64400 0.78886  \nSurface Radius Thickness Index Abbe\n1 0.39195 0.12026 1.788 47.4\n2 0.90180 0.06681  \n3 -0.98315 0.02227 1.71736 29.5\n4 0.36465 0.03563  \n5 1.37379 0.02227 1.54041 51\n6 0.38749 0.12471 1.788 47.4\n7 -0.63691 0.80937  \nSurface Radius Thickness Index Abbe\n1 0.36697 0.11188 1.72916 54.7\n2 1.00072 0.08950  \n3 0.86680 0.01790 1.74077 27.8\n4 0.34416 0.02685  \n5 1.69121 0.01790 1.51118 51.\n6 0.35354 0.09398 1.8061 40.9\n7 -0.61841 0.77532  ",
+      "width": 556.8,
+      "height": 817.92,
+      "blocks": [
+        {
+          "rows": [
+            [
+              "4,213"
+            ]
+          ],
+          "bbox": [
+            249.70660400390625,
+            43.69935333251953,
+            277.45178466796875,
+            55.654837646484374
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "3"
+            ]
+          ],
+          "bbox": [
+            155.2901770019531,
+            54.41806274414063,
+            162.33000732421874,
+            61.83870666503906
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "sated sufficiently anditbecomes difficult tobring the"
+            ]
+          ],
+          "bbox": [
+            53.8339306640625,
+            65.13677490234375,
+            264.61447998046873,
+            75.44322509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "second and the third components into edge contact."
+            ]
+          ],
+          "bbox": [
+            53.8339306640625,
+            75.03096862792968,
+            264.61447998046873,
+            86.9864501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Beyond thelower limit the coma can notbe compen-"
+            ]
+          ],
+          "bbox": [
+            54.248038330078124,
+            85.33741882324219,
+            265.02857666015626,
+            96.46838745117188
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "sated sufficiently. This is undesirable."
+            ]
+          ],
+          "bbox": [
+            53.8339306640625,
+            95.64387451171875,
+            197.52910400390624,
+            105.95032470703126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "When the lens is basically formed as mentioned, it is"
+            ]
+          ],
+          "bbox": [
+            62.94428833007812,
+            105.95032470703126,
+            267.09910400390623,
+            116.25677490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "necessary to satisfy the relations (6) and (7) with refer-"
+            ]
+          ],
+          "bbox": [
+            53.419822998046875,
+            117.08128784179688,
+            264.61447998046873,
+            126.97548706054687
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "ence to the radius of curvature of R1 and R4 principally"
+            ]
+          ],
+          "bbox": [
+            53.419822998046875,
+            126.56322509765624,
+            263.37214599609376,
+            137.69418823242188
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "for the compensation of the spherical aberration. Values"
+            ]
+          ],
+          "bbox": [
+            53.419822998046875,
+            136.86967529296874,
+            265.02857666015626,
+            147.17612548828126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "R1 and R4 are respectively a severe radius of curvature."
+            ]
+          ],
+          "bbox": [
+            53.8339306640625,
+            146.76386352539063,
+            263.7862646484375,
+            157.89483764648438
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "However, in accordance with the present invention the10"
+            ]
+          ],
+          "bbox": [
+            53.8339306640625,
+            157.48257568359375,
+            277.0376879882813,
+            168.20128784179687
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "spherical aberration is well compensated with less se-"
+            ]
+          ],
+          "bbox": [
+            53.8339306640625,
+            168.20128784179687,
+            264.200361328125,
+            178.50773803710936
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "vere radius of curvatures than those of the conventional"
+            ]
+          ],
+          "bbox": [
+            53.419822998046875,
+            178.09547607421874,
+            264.61447998046873,
+            188.81419921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "lens of this kind. Beyond the lower limit of 036f<R-"
+            ]
+          ],
+          "bbox": [
+            53.00571533203125,
+            187.98967529296874,
+            264.200361328125,
+            198.70837646484375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "1<0.4f and that of 0.33f<R4<0.38f the spherical aber-"
+            ]
+          ],
+          "bbox": [
+            53.419822998046875,
+            198.29612548828126,
+            264.61447998046873,
+            209.427099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "ration can well be compensated, while beyond the15"
+            ]
+          ],
+          "bbox": [
+            53.419822998046875,
+            208.19032470703124,
+            275.79535400390625,
+            219.7335498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "upperlimit thePetzval sum becomes large whereby the"
+            ]
+          ],
+          "bbox": [
+            53.8339306640625,
+            219.32127685546874,
+            263.37214599609376,
+            229.6277490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "distortion becomes large, which is not desirable. The"
+            ]
+          ],
+          "bbox": [
+            53.419822998046875,
+            229.21547607421874,
+            264.200361328125,
+            239.52192626953126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "lenses cemented on each other in the third component"
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            239.10967529296875,
+            264.200361328125,
+            249.82837646484376
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "are effective for the improvemient of the Petzval sum,"
+            ]
+          ],
+          "bbox": [
+            53.419822998046875,
+            249.41612548828124,
+            263.7862646484375,
+            260.13482666015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "whereby when the radius of curvature of the cemented20"
+            ]
+          ],
+          "bbox": [
+            53.8339306640625,
+            258.8980517578125,
+            275.3812573242187,
+            270.0290258789062
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "lens surfaces is large the spherical aberration has a ten-"
+            ]
+          ],
+          "bbox": [
+            53.00571533203125,
+            269.61677490234376,
+            263.37214599609376,
+            280.3354760742188
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "dencytobecomelarge."
+            ]
+          ],
+          "bbox": [
+            53.419822998046875,
+            279.5109521484375,
+            142.452861328125,
+            289.81742431640623
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "In accordance with the present invention, the differ-"
+            ]
+          ],
+          "bbox": [
+            61.70196533203125,
+            289.4051513671875,
+            263.37214599609376,
+            300.53612548828124
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "encebetweentherefractiveindexofthethirdlensand"
+            ]
+          ],
+          "bbox": [
+            53.00571533203125,
+            300.1238745117187,
+            263.37214599609376,
+            309.60580078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "that of the fourth lens is made as large as possible as in25"
+            ]
+          ],
+          "bbox": [
+            53.00571533203125,
+            308.7812768554688,
+            274.967138671875,
+            320.73677490234377
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the relations (8) and (9). The radius of curvature of R6"
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            319.5,
+            263.37214599609376,
+            330.218701171875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "is made loose so as to improve the Petzval sum without"
+            ]
+          ],
+          "bbox": [
+            52.1775,
+            329.8064501953125,
+            263.7862646484375,
+            340.112900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "deteriorating the spherical aberration. Beyond the"
+            ]
+          ],
+          "bbox": [
+            53.00571533203125,
+            339.28837646484374,
+            263.37214599609376,
+            350.007099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "lower limit of 0.34f< R6<0.40f the spherical aberration30"
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            349.18257568359377,
+            274.967138671875,
+            363.6116015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "isworse,while the upperlimit thePetzval sum becomes"
+            ]
+          ],
+          "bbox": [
+            52.1775,
+            359.48902587890626,
+            263.7862646484375,
+            370.62
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "large. Further, in case the relation 0.22 <N4-N3 is not"
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            368.9709521484375,
+            263.7862646484375,
+            379.6896533203125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "satisfied, the Petzval sum becomes large. This is not"
+            ]
+          ],
+          "bbox": [
+            52.1775,
+            378.452900390625,
+            263.7862646484375,
+            389.996103515625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "desirable."
+            ]
+          ],
+          "bbox": [
+            53.419822998046875,
+            389.1716015625,
+            89.03303833007813,
+            398.241298828125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Relation (10) attempts to improve the Petzval sum.35"
+            ]
+          ],
+          "bbox": [
+            61.287857666015626,
+            397.82900390625,
+            274.967138671875,
+            413.0825537109375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Namely,therefractiveindexoftheglassfor thepositive"
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            408.135498046875,
+            263.37214599609376,
+            419.2664501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "lens is chosen substantially higher than that of the glass"
+            ]
+          ],
+          "bbox": [
+            52.1775,
+            418.0296533203125,
+            262.95804931640623,
+            429.1606494140625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "for the negative lens."
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            427.5116015625,
+            134.17071899414063,
+            439.0548486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "The relations (11) and (12) are intended for the effi-"
+            ]
+          ],
+          "bbox": [
+            61.287857666015626,
+            437.40580078125,
+            262.5439306640625,
+            448.94900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "cient improvement of the chromatic aberration. The40"
+            ]
+          ],
+          "bbox": [
+            53.00571533203125,
+            447.7122509765625,
+            274.5530419921875,
+            461.72900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "distance between the first component and the second"
+            ]
+          ],
+          "bbox": [
+            53.00571533203125,
+            457.6064501953125,
+            262.95804931640623,
+            468.73740234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "component has been made large in accordance with the"
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            467.912900390625,
+            262.95804931640623,
+            478.2193505859375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "abovementionedrelations(3) and(4)in such a manner"
+            ]
+          ],
+          "bbox": [
+            53.00571533203125,
+            477.807099609375,
+            262.95804931640623,
+            488.52580078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "thatthechromatic aberrationhasa tendency tobeover-"
+            ]
+          ],
+          "bbox": [
+            53.00571533203125,
+            487.701298828125,
+            262.5439306640625,
+            498.42
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "compensated so that it is necessary to choose a large V45"
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            498.0077490234375,
+            274.13892333984376,
+            510.3754541015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "value of the first component large and a small V value"
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            507.07740234375,
+            263.37214599609376,
+            519.032900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "of the second component.In case the relation 45<V1is"
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            517.3838525390624,
+            262.95804931640623,
+            528.5148486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "not satisfied,it is difficult to compensate the'chromatic"
+            ]
+          ],
+          "bbox": [
+            52.1775,
+            527.2780517578125,
+            262.5439306640625,
+            538.821298828125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "aberrationwhilethechromaticcomaaberrationbe-"
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            537.9967529296875,
+            262.129833984375,
+            547.478701171875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "comes large, which is not desirable. Further, beyond50"
+            ]
+          ],
+          "bbox": [
+            52.1775,
+            547.0664501953125,
+            275.79535400390625,
+            561.083203125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the upper limit of the relation 26.<V2<30. the com-"
+            ]
+          ],
+          "bbox": [
+            52.1775,
+            556.5483984375,
+            263.37214599609376,
+            568.5038525390624
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "pensation ofthechromaticaberrationisdifficult,while"
+            ]
+          ],
+          "bbox": [
+            53.00571533203125,
+            568.0916015625,
+            262.5439306640625,
+            577.161298828125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "beyond the lower limit the chromatic spherical aberra-"
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            576.74900390625,
+            262.95804931640623,
+            588.2922509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "tion becomes large, which is not desirable."
+            ]
+          ],
+          "bbox": [
+            52.1775,
+            587.0554541015625,
+            215.33572265625,
+            598.1864501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "section,while FIG. 2 shows the spherical aberration,"
+            ]
+          ],
+          "bbox": [
+            52.1775,
+            606.8438525390625,
+            262.5439306640625,
+            618.7993505859375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the astigmatism, the distortion and the crosswise aberra-"
+            ]
+          ],
+          "bbox": [
+            52.1775,
+            617.150302734375,
+            262.95804931640623,
+            628.281298828125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "tion at the half picture angle of the above lens.FIG.3"
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            627.4567529296875,
+            262.95804931640623,
+            637.763203125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "shows the lens of the second embodiment in section,"
+            ]
+          ],
+          "bbox": [
+            51.76339233398438,
+            636.938701171875,
+            262.95804931640623,
+            648.0696533203125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0,
+          "original_text": "shows the lens of the second embodiment in section,"
+        },
+        {
+          "rows": [
+            [
+              "while FIG. 4 shows the various aberration of the above 60"
+            ]
+          ],
+          "bbox": [
+            50.93517700195312,
+            643.947099609375,
+            277.0376879882813,
+            661.261904296875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "lens. FIG. 5 shows the lens of the third embodiment, in"
+            ]
+          ],
+          "bbox": [
+            51.76339233398438,
+            657.1393505859374,
+            262.95804931640623,
+            667.8580517578125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0,
+          "original_text": "lens.FIG.5 shows the lens of the third embodiment,in"
+        },
+        {
+          "rows": [
+            [
+              "section, while FIG. 6 shows the various aberration of"
+            ]
+          ],
+          "bbox": [
+            51.76339233398438,
+            667.0335498046875,
+            263.37214599609376,
+            678.164501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the above lens."
+            ]
+          ],
+          "bbox": [
+            52.591607666015626,
+            678.164501953125,
+            109.73839965820312,
+            687.23419921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Embodiment 1",
+              "65"
+            ]
+          ],
+          "bbox": [
+            134.58482666015624,
+            702.4877490234375,
+            274.967138671875,
+            714.0309521484374
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "f=1F No.=2.82@=52°"
+            ]
+          ],
+          "bbox": [
+            99.79982666015626,
+            716.504501953125,
+            213.6792919921875,
+            725.9864501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "R",
+              "D",
+              "N",
+              "Y"
+            ]
+          ],
+          "bbox": [
+            74.53928649902343,
+            726.8109521484375,
+            240.59625732421875,
+            734.6438525390626
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "674"
+            ]
+          ],
+          "bbox": [
+            278.81410715103146,
+            43.69935333251953,
+            298.69125091552735,
+            54.830319213867185
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "-continued"
+            ]
+          ],
+          "bbox": [
+            366.60482299804687,
+            70.49612548828125,
+            408.84375,
+            79.56580627441406
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "Embodiment 1"
+            ]
+          ],
+          "bbox": [
+            364.12018249511715,
+            82.86386901855468,
+            410.9142883300781,
+            92.75806274414063
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "type": "table",
+          "origin": "ocr",
+          "bbox": [
+            278.71285720825193,
+            91.8193505859375,
+            490.6959033203125,
+            155.9477380371094
+          ],
+          "rows": [
+            [
+              "Surface",
+              "Radius",
+              "Thickness",
+              "Index",
+              "Abbe"
+            ],
+            [
+              "1",
+              "0.37900",
+              "0.10760",
+              "1.77250",
+              "49.6"
+            ],
+            [
+              "2",
+              "0.98440",
+              "0.07974",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "-1.02330",
+              "0.02239",
+              "1.72825",
+              "28.5"
+            ],
+            [
+              "4",
+              "0.34765",
+              "0.03144",
+              "",
+              ""
+            ],
+            [
+              "5",
+              "1.77096",
+              "0.02239",
+              "1.50137",
+              "56.4"
+            ],
+            [
+              "6",
+              "0.37510",
+              "0.11261",
+              "1.78590",
+              "44.2"
+            ],
+            [
+              "7",
+              "-0.64400",
+              "0.78886",
+              "",
+              ""
+            ]
+          ],
+          "extraction": "radius_assignments",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "∑D=0.37617",
+              "b.f.=0.78886"
+            ]
+          ],
+          "bbox": [
+            307.3875009155273,
+            156.24580078125,
+            461.02125,
+            165.72773803710936
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "TL=1.165"
+            ]
+          ],
+          "bbox": [
+            307.3875009155273,
+            163.6664501953125,
+            347.14178466796875,
+            173.56063842773438
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "Aberrations"
+            ]
+          ],
+          "bbox": [
+            361.63553649902343,
+            172.32386352539064,
+            406.35911499023433,
+            182.63032470703126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "1",
+              "II",
+              "III",
+              "P",
+              "V"
+            ]
+          ],
+          "bbox": [
+            315.6696432495117,
+            183.04257568359375,
+            477.5855346679687,
+            192.524501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "1",
+              "4.5171",
+              "0.2423",
+              "0.0130",
+              "1.[499",
+              "-- 0.0624"
+            ]
+          ],
+          "bbox": [
+            286.26803604125973,
+            194.9980517578125,
+            488.76643066406245,
+            204.48
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "2",
+              "0.1304",
+              "-0.3705",
+              "1.0530",
+              "0.4427",
+              " 1.7343"
+            ]
+          ],
+          "bbox": [
+            286.26803604125973,
+            203.24322509765625,
+            489.1805493164062,
+            213.13742431640625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "3",
+              "-3.6722",
+              "3.1728-2.7414",
+              "0.4117",
+              "2.7245"
+            ]
+          ],
+          "bbox": [
+            286.68214302062984,
+            210.66387451171875,
+            489.1805493164062,
+            221.38257568359376
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "4",
+              "7.0247",
+              "1.55970.3463",
+              "-1.212[",
+              "0.3460"
+            ]
+          ],
+          "bbox": [
+            286.68214302062984,
+            218.90902587890625,
+            488.76643066406245,
+            229.21547607421874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "5",
+              "0.6299",
+              "0.5490",
+              "0.4785",
+              "0.1885",
+              "0.5815"
+            ]
+          ],
+          "bbox": [
+            286.26803604125973,
+            227.5664501953125,
+            488.76643066406245,
+            237.04837646484376
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "6",
+              "2.8776",
+              "0.5557",
+              "0.1073",
+              "0.2829",
+              "0.0753"
+            ]
+          ],
+          "bbox": [
+            286.26803604125973,
+            235.3993505859375,
+            489.1805493164062,
+            245.70580078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "7",
+              "3.8597",
+              "-2.3714",
+              "1.4570",
+              "0.6833",
+              "[.3150"
+            ]
+          ],
+          "bbox": [
+            286.26803604125973,
+            243.644501953125,
+            489.1805493164062,
+            254.36322509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "1.3179",
+              "0.2664",
+              "0.0213",
+              "0.2381",
+              "-0.0764"
+            ]
+          ],
+          "bbox": [
+            309.4580364990234,
+            252.30192626953124,
+            488.76643066406245,
+            261.78387451171875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "I:Spherical aberration"
+            ]
+          ],
+          "bbox": [
+            279.22821430206295,
+            263.0206494140625,
+            341.7583959960937,
+            272.50257568359376
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "II :Coma"
+            ]
+          ],
+          "bbox": [
+            279.64232145309444,
+            270.44127685546874,
+            307.80160858154295,
+            279.5109521484375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "III:Astigmatism"
+            ]
+          ],
+          "bbox": [
+            279.22821430206295,
+            277.4496752929688,
+            326.43642883300777,
+            286.9316015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "P : Pelzval sum"
+            ]
+          ],
+          "bbox": [
+            279.64232145309444,
+            284.8703247070313,
+            322.2953576660156,
+            293.52772705078127
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "V:Distorsion"
+            ]
+          ],
+          "bbox": [
+            279.64232145309444,
+            291.4664501953125,
+            318.568394165039,
+            300.94837646484376
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "Embodiment2"
+            ]
+          ],
+          "bbox": [
+            362.049644165039,
+            326.9206494140625,
+            408.84375,
+            336.40257568359374
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "f=l,",
+              "F No.=2.8",
+              "2=52"
+            ]
+          ],
+          "bbox": [
+            326.43642883300777,
+            337.6393505859375,
+            443.21464233398433,
+            349.18257568359377
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R",
+              "D",
+              "N",
+              "V"
+            ]
+          ],
+          "bbox": [
+            302.4182144165039,
+            348.77032470703125,
+            470.959833984375,
+            358.2522509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "type": "table",
+          "origin": "ocr",
+          "bbox": [
+            277.47053575515747,
+            356.9012768554687,
+            488.21125732421876,
+            420.2051513671875
+          ],
+          "rows": [
+            [
+              "Surface",
+              "Radius",
+              "Thickness",
+              "Index",
+              "Abbe"
+            ],
+            [
+              "1",
+              "0.39195",
+              "0.12026",
+              "1.788",
+              "47.4"
+            ],
+            [
+              "2",
+              "0.90180",
+              "0.06681",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "-0.98315",
+              "0.02227",
+              "1.71736",
+              "29.5"
+            ],
+            [
+              "4",
+              "0.36465",
+              "0.03563",
+              "",
+              ""
+            ],
+            [
+              "5",
+              "1.37379",
+              "0.02227",
+              "1.54041",
+              "51"
+            ],
+            [
+              "6",
+              "0.38749",
+              "0.12471",
+              "1.788",
+              "47.4"
+            ],
+            [
+              "7",
+              "-0.63691",
+              "0.80937",
+              "",
+              ""
+            ]
+          ],
+          "extraction": "radius_assignments",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "TL = 1.2013"
+            ]
+          ],
+          "bbox": [
+            306.14517791748045,
+            427.5116015625,
+            348.79821533203125,
+            436.16900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "Aberrations"
+            ]
+          ],
+          "bbox": [
+            365.7766076660156,
+            435.7567529296875,
+            404.2885766601562,
+            445.6509521484375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "1",
+              "II",
+              "III",
+              "P",
+              "V"
+            ]
+          ],
+          "bbox": [
+            315.6696432495117,
+            445.6509521484375,
+            477.5855346679687,
+            454.7206494140625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "1",
+              "4.0935",
+              "0.1423",
+              "0.0049",
+              "1.1244",
+              "0.0392"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            456.7819482421875,
+            487.52411865234376,
+            466.676103515625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "2",
+              "0.0473",
+              "0.2017",
+              "0.8588",
+              "0.4887",
+              "1.5757"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            465.4393505859375,
+            487.11,
+            474.921298828125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "3",
+              "-3.3531",
+              "2.93372.5667",
+              "0.4248",
+              "2.6174"
+            ]
+          ],
+          "bbox": [
+            285.439821395874,
+            473.2722509765625,
+            487.52411865234376,
+            483.1664501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "4",
+              "-7.1685",
+              "1.50800.3172",
+              "-1.1455",
+              "0.3077"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            481.1051513671875,
+            487.11,
+            490.9993505859375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "5",
+              "0.9913",
+              "0.7027",
+              "0.4982",
+              "0.2553",
+              "0.5342"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            489.7625537109375,
+            487.52411865234376,
+            499.244501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "6",
+              "2.4625",
+              "0.4484",
+              "0.0816",
+              "0.2319",
+              "0.0571"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            497.5954541015625,
+            487.11,
+            506.252900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "7",
+              "4.1752",
+              "--2.4478",
+              "1.4351",
+              "0.6919",
+              "1.2471"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            505.4283984375,
+            486.6959033203125,
+            514.910302734375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "1.2483",
+              "0.2150--0.0051",
+              "0.2446",
+              "0.0389"
+            ]
+          ],
+          "bbox": [
+            308.62982116699214,
+            513.6735498046875,
+            487.52411865234376,
+            523.1554541015626
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "Embodiment 3"
+            ]
+          ],
+          "bbox": [
+            361.2214288330078,
+            552.42580078125,
+            408.42964233398436,
+            561.4954541015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "f=1,",
+              "F No. =2.8",
+              "2=52°"
+            ]
+          ],
+          "bbox": [
+            326.43642883300777,
+            563.5567529296875,
+            443.21464233398433,
+            574.6877490234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R",
+              "D",
+              "N",
+              "V"
+            ]
+          ],
+          "bbox": [
+            301.175892791748,
+            574.2754541015624,
+            470.959833984375,
+            583.75740234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "type": "table",
+          "origin": "ocr",
+          "bbox": [
+            276.22821430206295,
+            583.2309521484375,
+            488.21125732421876,
+            646.1225537109375
+          ],
+          "rows": [
+            [
+              "Surface",
+              "Radius",
+              "Thickness",
+              "Index",
+              "Abbe"
+            ],
+            [
+              "1",
+              "0.36697",
+              "0.11188",
+              "1.72916",
+              "54.7"
+            ],
+            [
+              "2",
+              "1.00072",
+              "0.08950",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "0.86680",
+              "0.01790",
+              "1.74077",
+              "27.8"
+            ],
+            [
+              "4",
+              "0.34416",
+              "0.02685",
+              "",
+              ""
+            ],
+            [
+              "5",
+              "1.69121",
+              "0.01790",
+              "1.51118",
+              "51."
+            ],
+            [
+              "6",
+              "0.35354",
+              "0.09398",
+              "1.8061",
+              "40.9"
+            ],
+            [
+              "7",
+              "-0.61841",
+              "0.77532",
+              "",
+              ""
+            ]
+          ],
+          "extraction": "radius_assignments",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "TL = 1.1333"
+            ]
+          ],
+          "bbox": [
+            306.14517791748045,
+            653.841298828125,
+            348.3841076660156,
+            662.498701171875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "Aberrations"
+            ]
+          ],
+          "bbox": [
+            365.7766076660156,
+            661.261904296875,
+            407.18731933593745,
+            672.392900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "1",
+              "III",
+              "P",
+              "v"
+            ]
+          ],
+          "bbox": [
+            315.6696432495117,
+            671.9806494140626,
+            477.17143798828124,
+            680.6380517578125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "1",
+              "4.9351",
+              "-0.3085",
+              "0.0192",
+              "1.1491",
+              "0.0730"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            683.5238525390625,
+            488.352333984375,
+            693.00580078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "2",
+              "0.1387",
+              "0.3800",
+              "1.0414",
+              "-0.4213",
+              "1.6989"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            692.181298828125,
+            487.52411865234376,
+            700.838701171875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "3",
+              "4.1247",
+              "3.3791-2.7683",
+              "0.4909",
+              "2.6700"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            700.4264501953126,
+            487.93821533203123,
+            708.6716015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "4",
+              "7.7550",
+              "1.87330.4525",
+              "1.2364",
+              "0.4079"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            707.847099609375,
+            487.93821533203123,
+            716.9167529296875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "5",
+              "0.8306",
+              "0.6798",
+              "0.5565",
+              "0.2000",
+              "0.6192"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            715.68,
+            488.352333984375,
+            725.161904296875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "6",
+              "3.4705",
+              "0.6675",
+              "0.1283",
+              "0.3056",
+              "0.0834"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            722.6883544921875,
+            487.93821533203123,
+            732.5825537109375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "7",
+              "3.9508",
+              "2.4438",
+              "1.5116",
+              "0.7217",
+              "1.3815"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            730.9335498046875,
+            487.93821533203123,
+            740.415498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        }
+      ],
+      "scan": false
+    },
+    {
+      "page": 7,
+      "text": "5\n-continued\nEmbodiment 3\n1.4461 0.2793 0.0365 0.2277 0.1887\nWhat is claimed is:\n1. A Tessar form of photographic lens comprising\nfrom theobject end,a first component havingapositiv\nmeniscus lens having a convex surface facing the objec\nend, a second component having a bi-concave lens, a\nthird component having a doublet lens consisting, i\nsequence, of a negative lens and a bi-convex lens ce\nmented to each other and a diaphragm arranged at the\nback of the image facing surface of the third compo\nnent, wherein the relations\n(1) 1.1f<TL<1.25f\n(2) 0.35f<TD<0.40f\n(3) 0<Da-Db<0.07f\n(4) 0.06f<D2<0.1f\n(5) 0.025f<D4<0.04f\n(6)0.36f<R1<0.4f\n(7) 0.33f<R4<0.38f\n(8) 0.34f<R6<0.4f\nare satisfied, and wherein\nTLis the distance between the first lens surface o\nthe lens (set at the infinite distance) and th\nimageplane along theoptical axis\nTD is the total lens thickness along the optical axi\nDa is the distance between the first and the thir\nlens surface\nDb is the distance between the fourth and the sev\nenth lens surface\nD2 is the distance between the first and the secon\nlens surface\nD4 is the distance between the fourth and the fiftl\nlens surface, and\nR1, R4, R6 are the respective radi of curvature 0\nthe first, the fourth and the sixth lens surface.\n2. A lens in accordance with claim 1, wherein th\nrelations\n(a) 0.23<N4-N3\n(b) 0.13<(N1+N4)/2-(Nz+N3)/2\n(c)45<V\n(d) 26.<V2<30.\nare satisfied,whereby\nN1, N2, N3 and N4 are each the respective refrac\ntive index of the medium for the positive menis\ncus lens,the bi-concave lens, the negative lens \nthe doublet lens and the bi-convex lens of th\ndoublet lens, and\nV1 and V2 are each the respective Abbe number c\nthe medium for the positive meniscus lens an\nthe bi-concave lens.\n3. A lens in accordance with claim 1, wherein th\ndiameter of the positive meniscus lens is larger than tha\nof the bi-concave lens, the bi-concave lens in edg\n13.674\n6\ncontact with the doublet lens and the positive meniscus\nlens is separated from the bi-concave lens.\n4. A lens in accordance with claim 1, wherein f= 1, F\nNo.=2.8 Picture angle 2w =52*\nR D N V\nR1=0.37900D1 = 0.10760N1 = 1.77250 V1 = 49.6\nR2=0.98440D2 = 0.07974\nR3= D3 =0.02239N2=1.72825 V2 = 28.5\n10 -1.02330\nR4 = 0.34765D4 = 0.03144\nR=1.77096Ds=0.02239N3 = 1.50137 V3 =56.4\nR6=0.37510D6=0.11261N4 = 1.78590 V4 = 44.2\nR=\n0.64400\n15\nwhereby\nR is the radius of curvature of lens\nD is the lens thickness or distance between surfaces\n20 N is the refractive index\nV is the Abbe number.\n5. A lens in accordance with claim 1, wherein f = 1, F\nNo.=2.8Picture angle 2w=52°\n25 R D N V\nR1=0.39195D1=0.12026N1 = 1.788 V1 = 47.4\nR2=0.90180D2 = 0.06681\nR3= D3 = 0.02227 N= 1.71736 V2=29.5\n0.98315\n30R4=0.36465 D4=0.03563\nR=1.37379 Dg0.02227 Nj=1.54041 V=51.\nR6=0.38749D6 = 0.12471N4 = 1.788 V4 = 47.4\nR=\n0.63691\n35whereby\nR is the radius of curvature of lens\n.n D is the lens thickness or distance between surfaces\nN is the refractive index\nf V is the Abbe number.\n40 6. A lens in accordance with claim 1, whereinf-- 1,\nFNo.=2.8Picture angle 2o=52°\nR D N V\n45R1 = 0.36697Dl=0.11188Nl=1.72916 vl =54.7\nR2=1.00072D2=0.08950\nR3= D3 = 0.01790N²=1.74077 v2=27.8\n0.86680\nR4=0.34416D4=0.02685\nR5=1.69121 D5 = 0.01790N3=1.51118 v3=51.\nf50R6 =0.35354D6= 0.09398N4 =1.8061 V4=40.9\nR7\ne 0.61841\nf whereby\n55 R is the radius·of curvature of lens\nD is the lens thickness or distance between sufaces\ne N is the refractive index\nit V is the Abbe number.\ne *\n60\n65",
+      "width": 556.8,
+      "height": 817.92,
+      "blocks": [
+        {
+          "rows": [
+            [
+              "5"
+            ]
+          ],
+          "bbox": [
+            170.61214965820312,
+            58.128387451171875,
+            178.06607666015626,
+            68.43483764648437
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "-continued"
+            ]
+          ],
+          "bbox": [
+            152.8055419921875,
+            73.38193176269532,
+            197.11500732421874,
+            85.74967529296875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Embodiment 3"
+            ]
+          ],
+          "bbox": [
+            152.39143432617186,
+            88.22322509765625,
+            198.3573193359375,
+            97.292900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "1.4461",
+              "0.2793",
+              "0.0365",
+              "0.2277",
+              "0.1887"
+            ]
+          ],
+          "bbox": [
+            98.971611328125,
+            100.17871215820313,
+            277.45178466796875,
+            110.072900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "What is claimed is:"
+            ]
+          ],
+          "bbox": [
+            79.09446533203125,
+            124.91418823242188,
+            152.39143432617186,
+            134.39612548828126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "1. A Tessar form of photographic lens comprising"
+            ]
+          ],
+          "bbox": [
+            77.85214233398438,
+            133.98386352539063,
+            277.8659033203125,
+            146.35161254882811
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "from theobject end,a first component havingapositiv"
+            ]
+          ],
+          "bbox": [
+            70.39821533203126,
+            145.9393505859375,
+            277.45178466796875,
+            155.42128784179687
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "meniscus lens having a convex surface facing the objec"
+            ]
+          ],
+          "bbox": [
+            69.98410766601563,
+            155.42128784179687,
+            277.0376879882813,
+            166.96451293945313
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "end, a second component having a bi-concave lens, a"
+            ]
+          ],
+          "bbox": [
+            69.98410766601563,
+            166.5522509765625,
+            277.8659033203125,
+            176.85871215820313
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "third component having a doublet lens consisting, i"
+            ]
+          ],
+          "bbox": [
+            69.98410766601563,
+            176.4464501953125,
+            276.6235693359375,
+            187.57742431640625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "sequence, of a negative lens and a bi-convex lens ce"
+            ]
+          ],
+          "bbox": [
+            69.57,
+            186.3406494140625,
+            277.8659033203125,
+            198.70837646484375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "mented to each other and a diaphragm arranged at the"
+            ]
+          ],
+          "bbox": [
+            69.98410766601563,
+            197.4716015625,
+            277.8659033203125,
+            208.60257568359376
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "back of the image facing surface of the third compo"
+            ]
+          ],
+          "bbox": [
+            69.98410766601563,
+            207.7780517578125,
+            277.8659033203125,
+            218.49677490234376
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "nent, wherein the relations"
+            ]
+          ],
+          "bbox": [
+            69.57,
+            218.90902587890625,
+            174.33910766601562,
+            229.21547607421874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(1) 1.1f<TL<1.25f"
+            ]
+          ],
+          "bbox": [
+            78.68035766601562,
+            228.39097412109376,
+            156.94660766601564,
+            239.52192626953126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(2) 0.35f<TD<0.40f"
+            ]
+          ],
+          "bbox": [
+            79.09446533203125,
+            238.69742431640626,
+            162.74411499023438,
+            249.82837646484376
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(3) 0<Da-Db<0.07f"
+            ]
+          ],
+          "bbox": [
+            79.09446533203125,
+            248.5916015625,
+            167.71339599609374,
+            260.547099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(4) 0.06f<D2<0.1f"
+            ]
+          ],
+          "bbox": [
+            79.50857299804687,
+            259.72257568359373,
+            155.2901770019531,
+            270.8535498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(5) 0.025f<D4<0.04f"
+            ]
+          ],
+          "bbox": [
+            79.50857299804687,
+            270.0290258789062,
+            163.98642700195313,
+            280.74772705078124
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(6)0.36f<R1<0.4f"
+            ]
+          ],
+          "bbox": [
+            79.50857299804687,
+            279.92322509765626,
+            154.8760693359375,
+            291.4664501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(7) 0.33f<R4<0.38f"
+            ]
+          ],
+          "bbox": [
+            79.09446533203125,
+            290.22967529296875,
+            159.01714599609375,
+            301.3606494140625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(8) 0.34f<R6<0.4f"
+            ]
+          ],
+          "bbox": [
+            79.50857299804687,
+            300.1238745117187,
+            154.8760693359375,
+            311.667099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "are satisfied, and wherein"
+            ]
+          ],
+          "bbox": [
+            70.39821533203126,
+            310.4303247070313,
+            169.78393432617187,
+            321.9735498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "TLis the distance between the first lens surface o"
+            ]
+          ],
+          "bbox": [
+            88.20482299804688,
+            320.73677490234377,
+            277.8659033203125,
+            331.04322509765626
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the lens (set at the infinite distance) and th"
+            ]
+          ],
+          "bbox": [
+            96.90107299804687,
+            330.6309521484375,
+            277.8659033203125,
+            341.34967529296875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "imageplane along theoptical axis"
+            ]
+          ],
+          "bbox": [
+            96.48696533203125,
+            341.7619262695313,
+            229.0012646484375,
+            352.06837646484377
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "TD is the total lens thickness along the optical axi"
+            ]
+          ],
+          "bbox": [
+            87.79071533203125,
+            351.65612548828125,
+            277.8659033203125,
+            362.37482666015626
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Da is the distance between the first and the thir"
+            ]
+          ],
+          "bbox": [
+            88.20482299804688,
+            362.37482666015626,
+            277.0376879882813,
+            372.681298828125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "lens surface"
+            ]
+          ],
+          "bbox": [
+            96.48696533203125,
+            373.50580078125,
+            142.86696899414062,
+            382.575498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "Db is the distance between the fourth and the sev"
+            ]
+          ],
+          "bbox": [
+            87.79071533203125,
+            382.575498046875,
+            277.8659033203125,
+            393.29419921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "enth lens surface"
+            ]
+          ],
+          "bbox": [
+            97.72928833007812,
+            394.5309521484375,
+            162.74411499023438,
+            403.1883984375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "D2 is the distance between the first and the secon"
+            ]
+          ],
+          "bbox": [
+            88.20482299804688,
+            403.6006494140625,
+            277.8659033203125,
+            414.3193505859375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "lens surface"
+            ]
+          ],
+          "bbox": [
+            96.07285766601562,
+            413.907099609375,
+            143.69518432617187,
+            424.62580078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "D4 is the distance between the fourth and the fiftl"
+            ]
+          ],
+          "bbox": [
+            88.20482299804688,
+            424.2135498046875,
+            277.8659033203125,
+            434.9322509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "lens surface, and"
+            ]
+          ],
+          "bbox": [
+            96.48696533203125,
+            434.9322509765625,
+            162.74411499023438,
+            445.6509521484375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "R1, R4, R6 are the respective radi of curvature 0"
+            ]
+          ],
+          "bbox": [
+            88.6189306640625,
+            445.6509521484375,
+            277.8659033203125,
+            455.5451513671875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the first, the fourth and the sixth lens surface."
+            ]
+          ],
+          "bbox": [
+            96.90107299804687,
+            455.5451513671875,
+            273.31072998046875,
+            465.8516015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "2. A lens in accordance with claim 1, wherein th"
+            ]
+          ],
+          "bbox": [
+            79.50857299804687,
+            465.8516015625,
+            277.8659033203125,
+            476.1580517578125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "relations"
+            ]
+          ],
+          "bbox": [
+            71.64053833007813,
+            477.807099609375,
+            105.59732299804688,
+            486.8767529296875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(a) 0.23<N4-N3"
+            ]
+          ],
+          "bbox": [
+            79.9226806640625,
+            486.0522509765625,
+            148.66446533203126,
+            497.5954541015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(b) 0.13<(N1+N4)/2-(Nz+N3)/2"
+            ]
+          ],
+          "bbox": [
+            80.33678833007812,
+            496.7709521484375,
+            216.57803466796875,
+            507.9019482421875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(c)45<V"
+            ]
+          ],
+          "bbox": [
+            79.9226806640625,
+            507.07740234375,
+            123.4039306640625,
+            518.2083984375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "(d) 26.<V2<30."
+            ]
+          ],
+          "bbox": [
+            79.9226806640625,
+            517.3838525390624,
+            145.76572265625,
+            528.5148486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "are satisfied,whereby"
+            ]
+          ],
+          "bbox": [
+            71.2264306640625,
+            527.690302734375,
+            156.1183923339844,
+            538.821298828125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "N1, N2, N3 and N4 are each the respective refrac"
+            ]
+          ],
+          "bbox": [
+            89.03303833007813,
+            537.9967529296875,
+            277.8659033203125,
+            548.7154541015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "tive index of the medium for the positive menis"
+            ]
+          ],
+          "bbox": [
+            97.72928833007812,
+            548.303203125,
+            277.8659033203125,
+            558.6096533203125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "cus lens,the bi-concave lens, the negative lens "
+            ]
+          ],
+          "bbox": [
+            98.14339599609374,
+            559.43419921875,
+            277.8659033203125,
+            568.916103515625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the doublet lens and the bi-convex lens of th"
+            ]
+          ],
+          "bbox": [
+            97.72928833007812,
+            568.5038525390624,
+            277.8659033203125,
+            579.6348486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "doublet lens, and"
+            ]
+          ],
+          "bbox": [
+            98.55750366210937,
+            580.8716015625,
+            164.81464233398438,
+            589.52900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "V1 and V2 are each the respective Abbe number c"
+            ]
+          ],
+          "bbox": [
+            89.44714599609375,
+            589.52900390625,
+            277.8659033203125,
+            599.8354541015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the medium for the positive meniscus lens an"
+            ]
+          ],
+          "bbox": [
+            98.14339599609374,
+            600.2477490234374,
+            277.8659033203125,
+            610.141904296875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "the bi-concave lens."
+            ]
+          ],
+          "bbox": [
+            98.55750366210937,
+            610.55419921875,
+            175.5814306640625,
+            620.036103515625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "3. A lens in accordance with claim 1, wherein th"
+            ]
+          ],
+          "bbox": [
+            80.33678833007812,
+            619.6238525390625,
+            277.8659033203125,
+            630.7548486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "diameter of the positive meniscus lens is larger than tha"
+            ]
+          ],
+          "bbox": [
+            72.46875366210938,
+            629.930302734375,
+            277.8659033203125,
+            641.061298828125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "of the bi-concave lens, the bi-concave lens in edg"
+            ]
+          ],
+          "bbox": [
+            72.05464599609375,
+            640.64900390625,
+            277.8659033203125,
+            650.9554541015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 0
+        },
+        {
+          "rows": [
+            [
+              "13.674"
+            ]
+          ],
+          "bbox": [
+            280.47053575515747,
+            48.6464501953125,
+            312.35678741455075,
+            57.71612548828125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "6"
+            ]
+          ],
+          "bbox": [
+            399.31928466796876,
+            58.128387451171875,
+            405.94500732421875,
+            66.3735498046875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "contact with the doublet lens and the positive meniscus"
+            ]
+          ],
+          "bbox": [
+            297.03482162475586,
+            69.25935607910156,
+            509.88588867187497,
+            79.56580627441406
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "lens is separated from the bi-concave lens."
+            ]
+          ],
+          "bbox": [
+            297.86303558349607,
+            79.1535498046875,
+            461.4353576660156,
+            89.87225646972657
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "4. A lens in accordance with claim 1, wherein f= 1, F"
+            ]
+          ],
+          "bbox": [
+            305.3169653320312,
+            89.46,
+            509.88588867187497,
+            99.7664501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "No.=2.8 Picture angle 2w =52*"
+            ]
+          ],
+          "bbox": [
+            297.03482162475586,
+            99.7664501953125,
+            421.2669689941406,
+            110.072900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R",
+              "D",
+              "N",
+              "V"
+            ]
+          ],
+          "bbox": [
+            319.81071441650386,
+            126.56322509765624,
+            489.1805493164062,
+            136.04516235351562
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R1=0.37900D1 = 0.10760N1 = 1.77250",
+              "V1 = 49.6"
+            ]
+          ],
+          "bbox": [
+            302.00410675048823,
+            138.1064501953125,
+            502.43197265624997,
+            148.412900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R2=0.98440D2 = 0.07974"
+            ]
+          ],
+          "bbox": [
+            301.5900018310547,
+            145.9393505859375,
+            400.9757153320312,
+            156.65806274414064
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R3=",
+              "D3 =0.02239N2=1.72825",
+              "V2 = 28.5"
+            ]
+          ],
+          "bbox": [
+            313.5991076660156,
+            154.18451293945313,
+            502.43197265624997,
+            164.49096313476562
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "10",
+              "-1.02330"
+            ]
+          ],
+          "bbox": [
+            284.6116074371338,
+            160.78063842773437,
+            336.37500183105465,
+            171.91161254882812
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R4 = 0.34765D4 = 0.03144"
+            ]
+          ],
+          "bbox": [
+            301.5900018310547,
+            170.26257568359375,
+            400.1475,
+            180.56902587890625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R=1.77096Ds=0.02239N3 = 1.50137",
+              "V3 =56.4"
+            ]
+          ],
+          "bbox": [
+            301.5900018310547,
+            177.68322509765625,
+            502.43197265624997,
+            188.81419921875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R6=0.37510D6=0.11261N4 = 1.78590",
+              "V4 = 44.2"
+            ]
+          ],
+          "bbox": [
+            302.00410675048823,
+            186.3406494140625,
+            502.43197265624997,
+            195.82257568359375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R="
+            ]
+          ],
+          "bbox": [
+            312.77089233398436,
+            193.76127685546874,
+            333.47625366210934,
+            204.8922509765625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "0.64400"
+            ]
+          ],
+          "bbox": [
+            306.9733932495117,
+            202.83097412109376,
+            335.960894165039,
+            211.07612548828126
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "15"
+            ]
+          ],
+          "bbox": [
+            284.1975004577636,
+            210.66387451171875,
+            293.7219644165039,
+            218.084501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "whereby"
+            ]
+          ],
+          "bbox": [
+            297.86303558349607,
+            225.092900390625,
+            332.6480383300781,
+            235.3993505859375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R is the radius of curvature of lens"
+            ]
+          ],
+          "bbox": [
+            305.73107299804684,
+            233.75032470703124,
+            443.21464233398433,
+            244.88127685546874
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "D is the lens thickness or distance between surfaces"
+            ]
+          ],
+          "bbox": [
+            306.5592855834961,
+            244.88127685546874,
+            506.57304931640624,
+            253.538701171875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "20",
+              "N is the refractive index"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            255.18772705078126,
+            402.2180383300781,
+            267.55547607421875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "V is the Abbe number."
+            ]
+          ],
+          "bbox": [
+            306.14517791748045,
+            263.8451513671875,
+            395.59232666015623,
+            274.5638745117187
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "5. A lens in accordance with claim 1, wherein f = 1, F"
+            ]
+          ],
+          "bbox": [
+            305.73107299804684,
+            272.9148266601562,
+            510.30000732421877,
+            284.4580517578125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "No.=2.8Picture angle 2w=52°"
+            ]
+          ],
+          "bbox": [
+            297.44892929077145,
+            283.2212768554688,
+            421.2669689941406,
+            293.94
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "25",
+              "R",
+              "D",
+              "N",
+              "V"
+            ]
+          ],
+          "bbox": [
+            284.1975004577636,
+            308.36902587890626,
+            488.76643066406245,
+            319.5
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R1=0.39195D1=0.12026N1 = 1.788",
+              "V1 = 47.4"
+            ]
+          ],
+          "bbox": [
+            302.4182144165039,
+            321.56127685546875,
+            503.26018798828125,
+            331.4554760742187
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R2=0.90180D2 = 0.06681"
+            ]
+          ],
+          "bbox": [
+            302.00410675048823,
+            329.39417724609376,
+            400.5616076660156,
+            339.7006494140625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R3=",
+              "D3 = 0.02227",
+              "N= 1.71736",
+              "V2=29.5"
+            ]
+          ],
+          "bbox": [
+            313.18499999999995,
+            337.227099609375,
+            500.77554199218747,
+            348.77032470703125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "0.98315"
+            ]
+          ],
+          "bbox": [
+            306.5592855834961,
+            346.70902587890623,
+            336.7891094970703,
+            354.54192626953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "30R4=0.36465",
+              "D4=0.03563"
+            ]
+          ],
+          "bbox": [
+            285.0257144165039,
+            353.3051513671875,
+            398.9051770019531,
+            366.49740234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R=1.37379",
+              "Dg0.02227",
+              "Nj=1.54041",
+              "V=51."
+            ]
+          ],
+          "bbox": [
+            304.07464233398434,
+            359.9012768554687,
+            497.8767993164062,
+            371.444501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R6=0.38749D6 = 0.12471N4 = 1.788",
+              "V4 = 47.4"
+            ]
+          ],
+          "bbox": [
+            302.4182144165039,
+            368.9709521484375,
+            502.8460693359375,
+            379.27740234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R="
+            ]
+          ],
+          "bbox": [
+            314.42732299804686,
+            378.0406494140625,
+            333.8903558349609,
+            387.5225537109375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "0.63691"
+            ]
+          ],
+          "bbox": [
+            306.5592855834961,
+            385.8735498046875,
+            336.37500183105465,
+            394.943203125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "35whereby"
+            ]
+          ],
+          "bbox": [
+            283.78339279174804,
+            406.898701171875,
+            333.0621459960937,
+            419.678701171875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R is the radius of curvature of lens"
+            ]
+          ],
+          "bbox": [
+            306.5592855834961,
+            418.0296533203125,
+            443.62874999999997,
+            428.336103515625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              ".n",
+              "D is the lens thickness or distance between surfaces"
+            ]
+          ],
+          "bbox": [
+            278.4,
+            425.450302734375,
+            507.81536132812494,
+            438.230302734375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "N is the refractive index"
+            ]
+          ],
+          "bbox": [
+            306.5592855834961,
+            438.230302734375,
+            402.63214599609375,
+            448.124501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "f",
+              "V is the Abbe number."
+            ]
+          ],
+          "bbox": [
+            278.4,
+            445.238701171875,
+            396.8346496582031,
+            458.4309521484375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "40 6. A lens in accordance with claim 1, whereinf-- 1,"
+            ]
+          ],
+          "bbox": [
+            285.439821395874,
+            457.6064501953125,
+            509.88588867187497,
+            468.3251513671875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "FNo.=2.8Picture angle 2o=52°"
+            ]
+          ],
+          "bbox": [
+            297.86303558349607,
+            467.5006494140625,
+            431.2055419921875,
+            478.2193505859375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R",
+              "D",
+              "N",
+              "V"
+            ]
+          ],
+          "bbox": [
+            320.63892974853513,
+            494.29740234375,
+            489.59464599609373,
+            504.1916015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "45R1 = 0.36697Dl=0.11188Nl=1.72916",
+              "vl =54.7"
+            ]
+          ],
+          "bbox": [
+            285.8539283752441,
+            504.1916015625,
+            503.26018798828125,
+            516.147099609375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R2=1.00072D2=0.08950"
+            ]
+          ],
+          "bbox": [
+            302.8323220825195,
+            513.261298828125,
+            401.8039306640625,
+            524.804501953125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R3=",
+              "D3 = 0.01790N²=1.74077",
+              "v2=27.8"
+            ]
+          ],
+          "bbox": [
+            314.8414306640625,
+            519.85740234375,
+            503.26018798828125,
+            532.63740234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "0.86680"
+            ]
+          ],
+          "bbox": [
+            306.9733932495117,
+            530.576103515625,
+            337.2032171630859,
+            539.64580078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R4=0.34416D4=0.02685"
+            ]
+          ],
+          "bbox": [
+            303.24642974853515,
+            536.3477490234375,
+            401.8039306640625,
+            547.8909521484375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R5=1.69121",
+              "D5 = 0.01790N3=1.51118",
+              "v3=51."
+            ]
+          ],
+          "bbox": [
+            302.8323220825195,
+            543.7683984375,
+            499.94732666015625,
+            556.5483984375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "f50R6 =0.35354D6= 0.09398N4 =1.8061",
+              "V4=40.9"
+            ]
+          ],
+          "bbox": [
+            278.4,
+            552.42580078125,
+            502.8460693359375,
+            568.5038525390624
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "R7"
+            ]
+          ],
+          "bbox": [
+            314.42732299804686,
+            562.7322509765625,
+            334.71857116699215,
+            573.038701171875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "e",
+              "0.61841"
+            ]
+          ],
+          "bbox": [
+            278.4,
+            570.5651513671875,
+            336.7891094970703,
+            579.6348486328125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "f",
+              "whereby"
+            ]
+          ],
+          "bbox": [
+            278.4,
+            588.704501953125,
+            333.8903558349609,
+            603.54580078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "55",
+              "R is the radius·of curvature of lens"
+            ]
+          ],
+          "bbox": [
+            285.439821395874,
+            601.8967529296875,
+            444.0428576660156,
+            615.08900390625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "D is the lens thickness or distance between sufaces"
+            ]
+          ],
+          "bbox": [
+            307.3875009155273,
+            611.378701171875,
+            504.9166186523437,
+            622.09740234375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "e",
+              "N is the refractive index"
+            ]
+          ],
+          "bbox": [
+            278.4,
+            621.6851513671875,
+            402.63214599609375,
+            631.5793505859375
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "it",
+              "V is the Abbe number."
+            ]
+          ],
+          "bbox": [
+            278.4,
+            630.3425537109375,
+            397.6628540039062,
+            641.88580078125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "e",
+              "*"
+            ]
+          ],
+          "bbox": [
+            278.4,
+            641.4735498046875,
+            381.5126770019531,
+            649.718701171875
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "60"
+            ]
+          ],
+          "bbox": [
+            285.8539283752441,
+            653.841298828125,
+            297.03482162475586,
+            663.7354541015625
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        },
+        {
+          "rows": [
+            [
+              "65"
+            ]
+          ],
+          "bbox": [
+            287.09625,
+            703.3122509765625,
+            296.2066076660156,
+            711.9696533203125
+          ],
+          "type": "ocr",
+          "origin": "ocr",
+          "layout_column": 1
+        }
+      ],
+      "scan": false
+    }
+  ],
+  "notes": [],
+  "extraction_version": 13,
+  "page_count": 7,
+  "figures": [],
+  "figure_pages_checked": [
+    2,
+    3,
+    4
+  ]
+}

@@ -10,8 +10,12 @@ GitHub 仓库包含源码、测试、标准处方示例和文档。首次克隆�
 
 免安装版可从 [GitHub Releases](https://github.com/lizzo112/patent2zemax/releases) 下载，解压整个文件夹后运行 `Patent2Zemax.exe`。
 
-双击项目的 `光学专利识别.lnk` / `start.cmd`，或直接运行 **`dist/0.2.12/Patent2Zemax/Patent2Zemax.exe`**。
+双击项目的 `光学专利识别.lnk` / `start.cmd`，或直接运行 **`dist/0.2.14/Patent2Zemax/Patent2Zemax.exe`**。
 EXE 版本自带 Python、Qt 和离线 OCR 模型；分发时必须复制整个 `Patent2Zemax` 文件夹（包括 `_internal`），不能只复制 EXE。
+
+0.2.14 补充没有独立面号列的 R/D/N/V 等式处方识别，US4213674 三例各识别 7 面，并排除像差表与权利要求重复表。需开启离线 OCR 重新识别；第三例 R3 存在原文符号差异。详见 [验证记录](docs/US4213674验证.md)。
+
+0.2.13 支持英文扫描件的横排面号、纵排字母系数、跨栏分组表和英文阶次说明，局部复核 F-number/F# 及公式；US20250004256A1 三例分别识别 16/16/18 面、9/11/11 个非球面，F 数为 1.9/2.0/1.9。请开启离线 OCR 重新识别，旧草稿不自动更改。详见 [验证记录](docs/US20250004256A1验证.md)。
 
 0.2.12 支持 K值等圆锥系数表头，修复 OCR 跨页续表、伪空列和末面/像面合并，CN218158525U 五例各 18 面、10 个 K 值、70 个高阶系数。
 
@@ -54,7 +58,7 @@ EXE 用户无需安装 Python。源代码运行方式：安装 64 位 Python 3.1
 .\.venv\Scripts\python.exe -m patent2zemax desktop
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m pip install "pyinstaller>=6,<7"
-.\.venv\Scripts\python.exe -m PyInstaller Patent2Zemax.spec --noconfirm --distpath dist/0.2.12
+.\.venv\Scripts\python.exe -m PyInstaller Patent2Zemax.spec --noconfirm --distpath dist/0.2.14
 ```
 
 或运行 `build-desktop.cmd`。原网页原型仅保留作开发参考，不随桌面版启动。桌面任务直接调用识别、校验模块；Zemax 在独立的隐藏进程中执行，打包后也使用同一个 EXE 的 worker 入口，不依赖外部 Python。

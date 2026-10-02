@@ -140,8 +140,13 @@ def parse_document(doc: dict) -> list[Prescription]:
                                     current.system.sources['image_semi_diameter'] = Source(**{**source, 'raw': row[col]})
                             except ValueError:
                                 current.source_conflicts.append('像面半口径无法解析')
-                    if 'radius' in mapping and compact(row[mapping['radius']]) not in ('infinity', '无限', '无穷大'):
-                        current.source_conflicts.append('像面并非明确平面，当前适配器不能自动处理曲面像面')
+                    if 'radius' in mapping:
+                        try:
+                            planar = number(row[mapping['radius']], infinity=True) == 'Infinity'
+                        except ValueError:
+                            planar = False
+                        if not planar:
+                            current.source_conflicts.append('像面并非明确平面，当前适配器不能自动处理曲面像面')
                 active_header = None
                 image_ended = True
                 continue
@@ -317,6 +322,22 @@ def parse_document(doc: dict) -> list[Prescription]:
                     header_repairs = [r for r in header_repairs if r not in rejected]
             if block['type'] == 'table' or block.get('extraction') == 'ruled_grid':
                 consume_rows(block['rows'],source)
+                if block.get('extraction')=='radius_assignments' and current:
+                    active_header=None  # Following numbered aberrations are not lens surfaces.
+                    current.notes.append('已按 R/D/N/V 等式表读取，R 为半径，不取倒数；未给出的光阑位置不自动推定。')
+                    if re.search(r'(?<![\w.])f\s*=\s*1(?:[,.\s]|$)',fulltext,re.I):
+                        current.system.units='mm'
+                        current.system.targets['efl']=1
+                        assumption='原文按 f=1 归一化，暂按焦距 1 mm 建模，并非实际镜头尺寸。'
+                        current.assumptions.append(assumption)
+                        current.system.sources['units']=Source(origin='assumption',raw=assumption)
+                if block.get('complete_coefficients') and current:
+                    assumption='完整非球面表中明确空白或横杠的项按零处理；表中未列出的更高阶项按零处理。'
+                    if assumption not in current.assumptions:
+                        current.assumptions.append(assumption)
+                    for surface in current.surfaces:
+                        if surface.sources.get('conic') and surface.sources['conic'].page == page['page']:
+                            surface.sources['coefficient_extent'] = Source(**source,raw='完整系数表；未列出的更高阶项按零处理')
                 continue
             lines = ['  '.join(r) for r in block['rows']] if block['type']=='ocr' else [block['text']]
             if block['type']=='ocr':
@@ -324,6 +345,9 @@ def parse_document(doc: dict) -> list[Prescription]:
             for raw in lines:
                 line = normalize_text(raw)
                 match = EMBODIMENT.fullmatch(line)
+                narrative = re.search(r'(?:according to|of)\s+a\s+(first|second|third|fourth|fifth)\s+embodiment',line,re.I)
+                if narrative:
+                    match = narrative
                 if match:
                     embodiment_label = match.group(1)
                     section_start = position
@@ -387,7 +411,7 @@ def parse_document(doc: dict) -> list[Prescription]:
                 if s.expected_orders:
                     step = 1 if s.kind == 'odd_asphere' else 2
                     s.expected_orders = list(range(min(s.expected_orders), max(s.expected_orders)+1, step))
-                if powers:
+                if powers and 'coefficient_extent' not in s.sources:
                     s.expected_orders = sorted(set(s.expected_orders) | set(powers))
                 if letter_orders:
                     s.sources['coefficient_orders'] = Source(raw=str(letter_orders) + '；依据文中明确的字母与阶次说明', origin='derived')
