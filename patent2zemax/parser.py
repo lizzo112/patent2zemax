@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from .surface_labels import STOP, TEXT_ROW, combined_stop
 from .models import (Prescription, Surface, Source, Material, normalize_text, number)
 from .parameters import EMBODIMENT, enrich_system, enrich_figures, formula_notation
 
@@ -18,9 +19,11 @@ def sid(s):
         return 'IMAGE'
     if text in ('物面', 'OBJ', 'OBJECT'):
         return 'OBJECT'
-    if text in ('STO', 'STOP', '光阑'):
+    if re.fullmatch(STOP, text):
         return 'STO'
-    m = re.fullmatch(r'S?(\d+)[*#]?(?:\((?:STO|STOP|光阑)\))?[*#]?', text)
+    if combined_stop(text):
+        return re.search(r'\d+', text)[0]
+    m = re.fullmatch(r'[SR]?(\d+)[*#]?', text)
     return m.group(1) if m else None
 
 
@@ -28,9 +31,9 @@ def header_map(row):
     result = {}
     for i, raw in enumerate(row):
         s = compact(raw)
-        if '曲率半径' in s or 'radius' in s or s in ('r','曲率'):
+        if '曲率半径' in s or 'radius' in s or re.fullmatch(r'半径(?:\(mm\))?',s) or s in ('r','曲率'):
             result['radius'] = i
-        elif '厚' in s or 'thick' in s or 'distance' in s or 'interval' in s or s == 'd':
+        elif '厚' in s or '间距' in s or 'thick' in s or 'distance' in s or 'interval' in s or s == 'd':
             result['thickness'] = i
         elif '阿贝' in s or 'abbe' in s or re.search(r'(?:^|\()(?:vd|v_d|νd)(?:$|\))', s):
             result['vd'] = i
@@ -38,7 +41,7 @@ def header_map(row):
             result['nd'] = i
         elif s in ('材料','玻璃','material','glass'):
             result['material'] = i
-        elif '类型' in s or s in ('type','surfacetype'):
+        elif '类型' in s or s in ('type','surfacetype','面型'):
             result['kind'] = i
         elif s in ('remarks','remark','description','备注'):
             result['remarks'] = i
@@ -54,6 +57,10 @@ def header_map(row):
 
 
 def parse_document(doc: dict) -> list[Prescription]:
+    from .japanese_prescriptions import parse_japanese
+    japanese = parse_japanese(doc)
+    if japanese:
+        return japanese
     candidates = []
     current = None
     active_header = None
@@ -70,6 +77,8 @@ def parse_document(doc: dict) -> list[Prescription]:
     anchors = []
     coefficient_columns = None
     coefficient_page = None
+    row_coefficient_map = None
+    row_coefficient_page = None
     active_basis = 'unknown'
     object_row = None
     position = 0
@@ -83,6 +92,8 @@ def parse_document(doc: dict) -> list[Prescription]:
                 result['conic'] = col
             elif re.fullmatch(r'a\d+', label):
                 result[label] = col
+            elif re.fullmatch(r'(\d+)(?:阶(?:项)?系数|th|st|nd|rd)',label):
+                result['a'+re.match(r'\d+',label)[0]] = col
             elif label in letter_orders:
                 result[f'a{letter_orders[label]}'] = col
         return result
@@ -106,6 +117,9 @@ def parse_document(doc: dict) -> list[Prescription]:
 
     def parse_value(raw, surface, field, source, infinity=False):
         surface.sources[field] = Source(**{**source, 'raw': str(raw or '')})
+        if field == 'thickness' and re.fullmatch(r'[+-]?[\d.]+\s*\(V\)',str(raw),re.I):
+            current.notes.append(f'面 {surface.source_id} 的厚度带 (V) 对焦变量标记，采用表内给出的数值；其他物距配置未自动切换。')
+            raw = re.sub(r'\s*\(V\)$','',str(raw),flags=re.I)
         try:
             return number(raw, infinity=infinity)
         except ValueError:
@@ -142,7 +156,7 @@ def parse_document(doc: dict) -> list[Prescription]:
                                 current.source_conflicts.append('像面半口径无法解析')
                     if 'radius' in mapping:
                         try:
-                            planar = number(row[mapping['radius']], infinity=True) == 'Infinity'
+                            planar = number(row[mapping['radius']], infinity=True) in (None,'Infinity')
                         except ValueError:
                             planar = False
                         if not planar:
@@ -157,12 +171,12 @@ def parse_document(doc: dict) -> list[Prescription]:
             new_prescription = False
             image_ended = False
             if any(s.source_id == id_ for s in current.surfaces):
-                current.source_conflicts.append(f'重复面号 {id_} 已跳过，需核对是否属于另一实施例')
+                current.source_conflicts.append(f'第 {source["page"]} 页重复面号 {id_} 已跳过，需核对是否属于另一实施例：'+ ' | '.join(row))
                 continue
             active_header = mapping
             active_width = len(row)
             active_page = source['page']
-            s = Surface(source_id=id_, is_stop=row_kind == 'STO' or bool(re.search(r'STO|STOP|光阑', str(row[0]), re.I)))
+            s = Surface(source_id=id_, is_stop=row_kind == 'STO' or id_ == 'STO' or bool(combined_stop(compact(row[0]))))
             def cell(name):
                 k = mapping.get(name)
                 return row[k] if k is not None and k < len(row) else None
@@ -177,7 +191,7 @@ def parse_document(doc: dict) -> list[Prescription]:
                 s.sources['kind'] = Source(**{**source,'raw':str(cell('kind'))})
             if '非球' in type_text or 'asph' in type_text or '*' in str(row[0]) or '#' in str(row[0]):
                 s.kind = 'even_asphere'
-            elif '球面' in type_text or type_text in ('sphere','spherical','standard','球面') or s.radius == 'Infinity':
+            elif '球面' in type_text or type_text in ('sphere','spherical','standard','球面','标准面','平面') or s.radius == 'Infinity':
                 s.kind = 'standard'
             elif not type_text:
                 # Explicit review is required; coefficient tables later promote the surface to aspheric.
@@ -193,6 +207,12 @@ def parse_document(doc: dict) -> list[Prescription]:
             nd = parse_value(cell('nd'),s,'material.nd',source) if 'nd' in mapping else None
             vd = parse_value(cell('vd'),s,'material.vd',source) if 'vd' in mapping else None
             mat = str(cell('material') or '').strip()
+            pair = re.fullmatch(r'(1\.\d+|2\.\d+)\s*/\s*(\d+(?:\.\d+)?)', normalize_text(mat))
+            if pair and 'nd' not in mapping and 'vd' not in mapping:
+                nd, vd = map(float, pair.groups())
+                for key, raw in zip(('material.nd', 'material.vd'), pair.groups()):
+                    s.sources[key] = Source(**{**source, 'raw': raw})
+                mat = ''
             if mat and compact(mat) not in ('air','空气','-'):
                 s.material = Material(mode='auto',name=mat,nd=nd,vd=vd)
             elif nd is not None or vd is not None:
@@ -253,8 +273,20 @@ def parse_document(doc: dict) -> list[Prescription]:
             s.expected_orders.sort()
 
     def consume_rows(rows, source, structured=True):
-        nonlocal active_header, new_prescription, coefficient_columns, coefficient_page, active_basis, object_row
+        nonlocal active_header, new_prescription, coefficient_columns, coefficient_page, active_basis, object_row, row_coefficient_map, row_coefficient_page
         rows = [[normalize_text(str(c or '')) for c in r] for r in rows if r and any(str(c or '').strip() for c in r)]
+        repaired=[]
+        for row in rows:
+            previous=repaired[-1] if repaired else []
+            # Some PDFs cut a table image through a scientific-number row,
+            # leaving a separate exponent-only strip below the image seam.
+            if len(previous)==len(row) and sum(bool(re.search(r'[Ee][+-]$',c)) for c in previous[1:])>=2 and all(
+                    (not a and not b) or (re.search(r'[Ee][+-]$',a) and re.fullmatch(r'\d{1,3}',b))
+                    for a,b in zip(previous[1:],row[1:])) and re.fullmatch(r'\d?',row[0]):
+                repaired[-1]=[a+b for a,b in zip(previous,row)]
+            else:
+                repaired.append(row)
+        rows=repaired
         if not rows:
             return
         if current is not None and any(str(c).startswith('unresolved:') for c in rows[0]):
@@ -265,6 +297,7 @@ def parse_document(doc: dict) -> list[Prescription]:
             active_basis = 'd' if all(key in mapping and re.search(r'(?:^|\()(?:n_d|nd|v_d|vd|νd)(?:$|\))', compact(rows[0][mapping[key]])) for key in ('nd','vd')) else 'unknown'
             new_prescription = True
             coefficient_columns = None
+            row_coefficient_map = None
             prescription_rows(rows[1:], mapping, source)
             return
         # Transposed coefficient table. Keep surface IDs for the next page's continuation.
@@ -280,7 +313,21 @@ def parse_document(doc: dict) -> list[Prescription]:
             mapping = coefficient_map(rows[0])
             if mapping:
                 coefficient_columns = None
+                active_header = None
+                row_coefficient_map, row_coefficient_page = mapping, source['page']
                 coefficients(rows[1:], mapping, source)
+                # A self-contained K plus consecutive coefficient header defines
+                # the extent of this table; generic explanatory formulas may go higher.
+                orders = sorted(int(k[1:]) for k in mapping if re.fullmatch(r'a\d+',k))
+                if ('conic' in mapping or any('阶' in str(c) for c in rows[0])) and len(orders)>=3 and orders==list(range(min(orders),max(orders)+1,2)):
+                    for row in rows[1:]:
+                        surface = next((s for s in current.surfaces if s.source_id==sid(row[0])),None) if current else None
+                        if surface:
+                            surface.sources['coefficient_extent'] = Source(**source,raw='本表明确列出 K 与连续阶次；以本表阶次为准，未列高阶项不作为漏识别')
+            elif row_coefficient_map and source['page'] in (row_coefficient_page,row_coefficient_page+1) and all(
+                    sid(r[0]) and len(r)==max(row_coefficient_map.values())+1 for r in rows):
+                coefficients(rows,row_coefficient_map,source)
+                row_coefficient_page=source['page']
             elif active_header and sid(rows[0][0]) and len(rows[0]) >= 3:
                 if active_page is not None and (source['page']>active_page+1 or
                         any(len(r)!=active_width for r in rows)):
@@ -303,6 +350,7 @@ def parse_document(doc: dict) -> list[Prescription]:
         coefficients(converted[1:], coefficient_map(converted[0]), source)
 
     text_header = []
+    text_prescription = False
     entry_position = 0
     for page in doc['pages']:
         for block in page['blocks']:
@@ -322,6 +370,7 @@ def parse_document(doc: dict) -> list[Prescription]:
                     header_repairs = [r for r in header_repairs if r not in rejected]
             if block['type'] == 'table' or block.get('extraction') == 'ruled_grid':
                 consume_rows(block['rows'],source)
+                text_prescription = False
                 if block.get('extraction')=='radius_assignments' and current:
                     active_header=None  # Following numbered aberrations are not lens surfaces.
                     current.notes.append('已按 R/D/N/V 等式表读取，R 为半径，不取倒数；未给出的光阑位置不自动推定。')
@@ -348,11 +397,17 @@ def parse_document(doc: dict) -> list[Prescription]:
                 narrative = re.search(r'(?:according to|of)\s+a\s+(first|second|third|fourth|fifth)\s+embodiment',line,re.I)
                 if narrative:
                     match = narrative
+                cn_narrative = re.search(r'设计[^。]{0,60}?(实施例\s*[一二三四五六七八九十\d]+)',line)
+                if not cn_narrative:
+                    cn_narrative = re.search(r'(实施例[一二三四五六七八九十\d]+)提供的[^。；;]{0,40}结构示意图[,，]\s*参考图', line)
+                if cn_narrative and not match:
+                    match = cn_narrative
                 if match:
                     embodiment_label = match.group(1)
                     section_start = position
                     section_starts.append(position)
                     coefficient_columns = None
+                    row_coefficient_map = None
                     object_row = None
                     active_header = None
                     text_header = []
@@ -363,10 +418,10 @@ def parse_document(doc: dict) -> list[Prescription]:
                     active_header = None
                     new_prescription = True
                     continue
-                if text_header and len(text_header)<4 and not re.match(r'^(?:S?\d+[*#]?|STO|STOP|IMG)\s',line,re.I) and not re.search(r'S\d+[*#]?\s',line,re.I):
+                row_match = TEXT_ROW.match(line)
+                if text_header and len(text_header)<4 and not row_match and not re.search(r'S\d+[*#]?\s',line,re.I):
                     text_header.append(line)
                     continue
-                row_match = re.match(r'^(S?\d+[*#]?(?:\((?:STO|STOP)\))?|STO|STOP|IMG|像面)\s+(.+)$',line,re.I)
                 described_row=re.search(r'\b(S\d+[*#]?)\s+(.+)$',line,re.I) if not row_match else None
                 description=''
                 if described_row:
@@ -376,9 +431,10 @@ def parse_document(doc: dict) -> list[Prescription]:
                     head = ' '.join(text_header).lower()
                     if ('thick' in head or 'distance' in head or 'interval' in head) and ('index' in head or 'refractive' in head):
                         active_header = {'radius':1,'thickness':2,'nd':3,'vd':4}
+                        text_prescription = True
                         active_basis = 'd' if '(nd)' in head and '(vd)' in head else 'unknown'
                     text_header = []
-                if row_match and active_header:
+                if row_match and active_header and text_prescription:
                     tokens = [row_match.group(1)]+row_match.group(2).split()
                     if re.search(r'image\s*plane',description,re.I):
                         tokens[0]='IMG'
@@ -396,6 +452,9 @@ def parse_document(doc: dict) -> list[Prescription]:
     if not candidates:
         start()
         current.notes.append('未找到可解析的完整处方表。可选择相关页启用 OCR，或按 JSON 模板手动补录。')
+        normalized=normalize_text(fulltext)
+        if re.search(r'折射率[^。\n]*(?:～|~|至|到|mm-)',normalized) and re.search(r'(?:厚度|间隔)[^。\n]*(?:～|~|至|到|mm-)',normalized):
+            current.notes.append('原文包含材料及尺寸范围，尚无完整唯一的逐面处方；非球面系数表不能替代半径、厚度和材料数据，未取范围中点或猜测材料。')
     for i, p in enumerate(candidates):
         anchor, section = anchors[i]
         previous = anchors[i-1][0] if i else -1

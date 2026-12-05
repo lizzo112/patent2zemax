@@ -1,3 +1,5 @@
+import pytest
+
 from patent2zemax.parser import parse_document
 
 
@@ -11,6 +13,33 @@ def doc(blocks,text=''):
 
 
 HEADER=['表面序号','表面类型','曲率半径','厚度','折射率','阿贝数']
+
+
+@pytest.mark.parametrize('label', ['STO/S10', 'Ｓ１０／ＳＴＯＰ', 'R10*/光阑', '光闌（S10）', '10(Stop)#'])
+def test_cn_stop_shares_numbered_asphere_and_material_pair(label):
+    rows = [['面序号', '表面类型', '曲率半径', '厚度', '材料'],
+            ['S9', '非球面', '-5.8968', '0.070', ''],
+            [label, '非球面', '4.7914', '3.709', '1.54/55.7'],
+            ['S11', '非球面', '-18.2104', '1.197', '1.64/23.5']]
+    coefficients = [['面序号', 'K', 'A4'], ['S10', '-4.7883', '1.13E-03']]
+    p, = parse_document(doc([table(rows), table(coefficients, 120)]))
+    assert [s.source_id for s in p.surfaces] == ['9', '10', '11']
+    stop, = [s for s in p.surfaces if s.is_stop]
+    assert (stop.radius, stop.thickness, stop.conic) == (4.7914, 3.709, -4.7883)
+    assert stop.coefficients == {4: 0.00113}
+    assert (stop.material.nd, stop.material.vd) == (1.54, 55.7)
+
+
+@pytest.mark.parametrize('label', ['STOP / S1*', 'S1*(光阑)', '光闌／S1*'])
+def test_stop_on_first_line_after_text_header(label):
+    lines = ['Surface Radius Thickness Refractive Index Abbe', f'{label} 4.7 3.7 1.54 55.7', 'S2 8.2 0.5']
+    blocks = [dict(type='text', bbox=[0,i,100,i+1], origin='pdf_text', text=line)
+              for i,line in enumerate(lines)]
+    p, = parse_document(doc(blocks))
+    assert [(s.source_id, s.is_stop) for s in p.surfaces] == [('1', True), ('2', False)]
+    assert p.surfaces[0].kind == 'even_asphere'
+
+
 ROWS=[HEADER,['1','非球面','‑30.5','2','1.6','50'],['2(STO)','球面','Infinity','3','',''],['像面','球面','Infinity','-','','']]
 
 

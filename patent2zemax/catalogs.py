@@ -55,10 +55,13 @@ def decide(material, glasses: list[Glass]):
                     reason='直接输入给定折射率和阿贝数；未给 dPgF 时采用 0；三个 Vary 均关闭')
     if not material.name:
         return dict(mode='unresolved', reason='Fixed 需要明确材料牌号')
-    matches = [g for g in glasses if g.name.upper() == material.name.upper()
+    aliases = {'硅':'SILICON','锗':'GERMANIUM','硒化锌':'ZNSE'}
+    name = aliases.get(material.name.strip(), material.name).upper()
+    matches = [g for g in glasses if g.name.upper() == name
                and (not material.catalog or g.catalog.upper() == material.catalog.upper())]
     if len(matches) != 1:
-        return dict(mode='unresolved', reason=f'牌号精确匹配得到 {len(matches)} 项，请指定有效目录')
+        choices = '、'.join(sorted({g.catalog for g in matches}))
+        return dict(mode='unresolved', reason=f'材料 {material.name}（{name}）匹配得到 {len(matches)} 项，请指定有效目录'+(f'：{choices}' if choices else ''))
     glass = matches[0]
     # Conservative tolerances accommodate common patent rounding; conflicts block export.
     if ((material.nd is not None and abs(material.nd-glass.nd) > 0.00051)

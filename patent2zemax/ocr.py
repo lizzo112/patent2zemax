@@ -2,6 +2,8 @@
 from pathlib import Path
 import re
 import threading
+from .surface_labels import LABEL
+from .models import normalize_text
 
 ENGINE=None
 LOCK=threading.Lock()
@@ -78,25 +80,45 @@ def ruled_rows(rgb,regions):
     # Ignore a grid that occupies only a tiny area of a full page.
     if xs[-1]-xs[0]<rgb.shape[1]*.6:
         return None
-    anchors=sorted([w for w in regions if xs[0]<(w['x']+w['width']/2)<xs[1]
-        and re.fullmatch(r'(?:S?\d+(?:\*|\s*\((?:STO|STOP|IMA|IMG)\))?|IMA|IMG|像面)',w['text'],re.I)],key=lambda w:w['y'])
-    if len(anchors)<2:
-        return None
-    starts=[]
-    for anchor in anchors:
-        lines=[y for y in ys if y<anchor['y']+anchor['height']/2]
-        if not lines:
-            return None
-        starts.append(lines[-1])
-    if len(set(starts))!=len(starts):
-        return None
-    bounds=sorted(set([ys[0]]+starts+[ys[-1]]))
+    # Grid rules, not successfully recognized IDs, define rows. This retains
+    # STOP, single-row tables at page breaks, and rows whose ID OCR missed.
+    bounds=ys
+    # A table continued on the next page can have vertical rules but no top
+    # horizontal border. Preserve text above the first detected divider.
+    if any(xs[0]<w['x']+w['width']/2<xs[-1] and w['y']+w['height']/2<ys[0] for w in regions):
+        bounds=[0]+bounds
+    if any(xs[0]<w['x']+w['width']/2<xs[-1] and w['y']+w['height']/2>ys[-1] for w in regions):
+        bounds=bounds+[rgb.shape[0]-1]
+    material_columns={i for i,(left,right) in enumerate(zip(xs,xs[1:])) if any(
+        left<w['x']+w['width']/2<right and w['text'] in ('材料','玻璃','硅','锗','硒化锌','Glass','Material') for w in regions)}
     rows=[]
     for top,bottom in zip(bounds,bounds[1:]):
         row=[]
-        for left,right in zip(xs,xs[1:]):
-            words=[w for w in regions if left<w['x']+w['width']/2<right and top<w['y']+w['height']/2<bottom]
+        for col,(left,right) in enumerate(zip(xs,xs[1:])):
+            words=[w for w in regions if left<w['x']+w['width']/2<right and top<(w['y']+1 if col in material_columns else w['y']+w['height']/2)<bottom]
             words.sort(key=lambda w:(round(w['y']/8),w['x']))
-            row.append(''.join(w['text'] for w in words))
+            crossing=any((w['x']<left-3 or w['x']+w['width']>right+3 or
+                          w['y']<top-3 or w['y']+w['height']>bottom+3) for w in words)
+            value=''.join(w['text'] for w in words)
+            if (col==0 or crossing) and col not in material_columns:
+                cell=rgb[int(top)+3:int(bottom)-2,int(left)+3:int(right)-2]
+                if cell.size:
+                    # Split printed lines inside a cell before recognition so
+                    # a scientific exponent below the mantissa stays attached.
+                    import numpy as np
+                    ink=np.mean(cell,axis=2)<160
+                    bands=[]
+                    for y in np.flatnonzero(ink.sum(axis=1)>1):
+                        if not bands or y-bands[-1][-1]>2: bands.append([int(y)])
+                        else: bands[-1].append(int(y))
+                    recovered=''.join(recognize_cell(cell[max(0,b[0]-1):b[-1]+2]) for b in bands if len(b)>2)
+                    # A cell-only reading may lose a stop annotation or the
+                    # image marker while still returning a plausible number.
+                    label = normalize_text(value)
+                    annotated = (re.fullmatch(LABEL, label, re.I) and re.search(r'STO|光[阑闌]|[*#]', label, re.I)
+                                 or re.fullmatch(r'S?\d+\((?:IMA|IMG|IMAGE|像面)\)', label, re.I))
+                    if recovered and (col!=0 or (not annotated and re.fullmatch(LABEL, normalize_text(recovered), re.I))):
+                        value=recovered
+            row.append(value)
         rows.append(row)
     return rows

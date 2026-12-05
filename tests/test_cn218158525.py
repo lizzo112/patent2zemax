@@ -48,6 +48,7 @@ def test_real_ocr_grid_has_no_false_columns_or_merged_image_row():
     rgb=np.array(Image.open(ROOT/'cn218158525-continuation.png').convert('RGB'))
     rows=ruled_rows(rgb,[w for line in rec['lines'] for w in line['words']])
     assert len(rows)==15 and all(len(row)==6 for row in rows)
+    assert rows[2][0]=='S7(STO)'
     assert rows[0][0]=='S5' and rows[-2][0]=='S18' and rows[-1][0]=='S19(IMA)'
     assert rows[-2][3]=='0.20'
 

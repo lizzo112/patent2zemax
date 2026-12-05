@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 from .models import normalize_text
+from .surface_labels import LABEL
 from .ocr import recognize, recognize_cell
 
 
@@ -90,7 +91,7 @@ def extract_table(page, region, path: Path):
     asphere = bool(re.search(r'aspheric|coefficient', headers, re.I))
     if not optical and not asphere:
         return None
-    anchors = sorted([w for w in words if re.fullmatch(r'(?:S?\s*\d+[*#]?|IMG|STOP|STO)', w['text'], re.I)
+    anchors = sorted([w for w in words if re.fullmatch(LABEL, re.sub(r'\s+', '', normalize_text(w['text'])), re.I)
                       and w['x'] < image.width*.15 and w['y'] > sep], key=lambda w:w['y'])
     if not anchors:
         return None

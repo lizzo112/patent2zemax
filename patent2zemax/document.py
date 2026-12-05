@@ -88,7 +88,7 @@ def extract_document(path: Path, cache: Path, ocr=False, pages=None, progress=la
     digest = document_id(path)
     cache = cache / digest
     cache.mkdir(parents=True, exist_ok=True)
-    result = {'document_id': digest, 'name': path.name, 'pages': [], 'notes': [], 'extraction_version': 13}
+    result = {'document_id': digest, 'name': path.name, 'pages': [], 'notes': [], 'extraction_version': 14}
     with pdfplumber.open(path) as pdf:
         result['page_count'] = len(pdf.pages)
         if pages and any(i < 1 or i > len(pdf.pages) for i in pages):
@@ -98,7 +98,7 @@ def extract_document(path: Path, cache: Path, ocr=False, pages=None, progress=la
                 continue
             progress(f'正在解析第 {index}/{len(pdf.pages)} 页')
             text = page.extract_text(x_tolerance=2) or ''
-            entry = {'page': index, 'text': text, 'width': page.width, 'height': page.height,
+            entry = {'page': index, 'text': text, 'native_text':text, 'width': page.width, 'height': page.height,
                      'blocks': [], 'scan': len(text.strip()) < 70}
             native_tables = page.find_tables()
             for table in native_tables:
@@ -143,8 +143,8 @@ def extract_document(path: Path, cache: Path, ocr=False, pages=None, progress=la
                 if entry['scan'] or (english and full_scan):
                     image_boxes = boxes
                 else:
-                    for im in page.images:
-                        if im['width'] > page.width*0.3 and im['height'] > 25:
+                    for im in sorted(page.images,key=lambda im:(im['top'],im['x0'])):
+                        if im['width'] > page.width*0.3 and im['height'] > 5:
                             b = [max(0,im['x0']), max(0,im['top']), min(page.width,im['x1']), min(page.height,im['bottom'])]
                             if image_boxes and abs(image_boxes[-1][0]-b[0]) < 3 and 0 <= b[1]-image_boxes[-1][3] < 15:
                                 image_boxes[-1][3] = b[3]
@@ -168,6 +168,30 @@ def extract_document(path: Path, cache: Path, ocr=False, pages=None, progress=la
                             rendered.save(image_path)
                         # English recognition gives better numeric cells, Chinese recognizer preserves headings.
                         rec = local_ocr(image_path, 'en-US')
+                        if not english and rec.get('table_rows'):
+                            def ids(rows):
+                                return [str(r[0]).strip() for r in rows if r and re.fullmatch(r'[SR]?\d+',str(r[0]).strip())]
+                            old_ids=ids(rec['table_rows'])
+                            if len(old_ids)!=len(set(old_ids)):
+                                retry_path=cache/f'page-{index}-crop-{j}-highres.png'
+                                with RENDER_LOCK:
+                                    retry_image=page.crop(tuple(box)).to_image(resolution=400).original.convert('RGB')
+                                    retry_image.save(retry_path)
+                                retry=local_ocr(retry_path,'en-US')
+                                new_ids=ids(retry.get('table_rows') or [])
+                                if len(set(new_ids))>len(set(old_ids)) and len(new_ids)-len(set(new_ids))<len(old_ids)-len(set(old_ids)):
+                                    retry['previous_resolution_rows']=rec['table_rows']
+                                    rec=retry
+                                    rendered=retry_image
+                        # Formula superscripts can disappear at one resolution.
+                        # Keep both readings as evidence; conflicting powers are
+                        # rejected by formula_notation, never filled by sequence.
+                        if box[3]-box[1]<90 and re.search(r'[A-P]\s*[YyhH]',rec.get('text','')):
+                            formula_path=cache/f'page-{index}-crop-{j}-formula.png'
+                            with RENDER_LOCK:
+                                page.crop(tuple(box)).to_image(resolution=400).original.convert('RGB').save(formula_path)
+                            formula_rec=local_ocr(formula_path,'en-US')
+                            entry['text']+='\n'+formula_rec.get('text','')
                         if rec.get('engine') is None and not rec.get('language','').startswith('en'):
                             result['notes'].append(f'第 {index} 页使用 {rec.get("language")} OCR，英文/科学计数法需要重点复核')
                         rows = rec.get('table_rows') or ocr_rows(rec)

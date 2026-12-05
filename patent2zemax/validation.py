@@ -81,7 +81,7 @@ def validate(p: Prescription, glasses=(), *, for_import=False) -> ValidationRepo
         if s.thickness is None:
             add('THICKNESS', path+'.thickness', '缺少到下一面（或像面）的厚度/间隔')
         elif s.thickness < 0:
-            add('NEGATIVE_THICKNESS', path+'.thickness', '第一版不自动处理负间隔，请核对坐标和光阑位置')
+            add('NEGATIVE_THICKNESS', path+'.thickness', '原表为负间隔，将保留符号输入；请核对光阑位置及坐标方向', 'warning')
         if s.semi_diameter is not None and s.semi_diameter <= 0:
             add('SEMI_DIAMETER', path+'.semi_diameter', '半口径必须大于零')
         if s.is_stop and sys.aperture_type == 'float_stop' and s.semi_diameter is None:

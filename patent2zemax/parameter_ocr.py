@@ -5,7 +5,7 @@ from .models import normalize_text, number
 from .ocr import recognize_cell
 
 
-FNO_LABEL = r'(?:F\s*\.?\s*No\.?|F\s*/?\s*#|F[ -]?number|光圈(?:数|值)?|F数)'
+FNO_LABEL = r'(?:F\s*\.?\s*No\.?|F\s*/?\s*#|F[ -]?number|光圈(?:数|值)?(?:\s*[:：]?\s*F)?|F数)'
 PARAMETER_LABEL = re.compile(rf'(?:{FNO_LABEL}|EFL|EPD|ENPD|入瞳直径)\s*[:：=]?', re.I)
 
 

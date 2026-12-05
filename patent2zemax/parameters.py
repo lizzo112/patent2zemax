@@ -24,11 +24,27 @@ def formula_notation(text):
     powers = sorted({ORDER_NAMES[v] if v in ORDER_NAMES else int(v) for v in re.findall(ORDER, text)})
     mappings = []
     joined = re.sub(r'\s+', '', text)
+    for match in re.finditer(r'([A-P])[~～-]([A-P])(?:分别)?为[^。;；]{0,40}?((?:(?:\d+|十六|十四|十二|十|八|六|四|二)阶[、,]?)+)',joined):
+        letters=list(range(ord(match[1].lower()),ord(match[2].lower())+1))
+        orders=[ORDER_NAMES[v] if v in ORDER_NAMES else int(v) for v in re.findall(ORDER,match[3])]
+        if len(letters)==len(orders) and len(set(orders))==len(orders):
+            mappings.append(dict(zip(map(chr,letters),orders)))
     for match in re.finditer(r'([A-P](?:[、,][A-P])+)(?:分别表示|分别为)([^。;；]{1,140})', joined):
         letters = re.split('[、,]', match[1])
         orders = [ORDER_NAMES[v] if v in ORDER_NAMES else int(v) for v in re.findall(ORDER, match[2])]
         if len(letters) == len(orders) and len(set(orders)) == len(orders):
             mappings.append(dict(zip((x.lower() for x in letters), orders)))
+    mapping = mappings[0] if mappings and all(m == mappings[0] for m in mappings) else {}
+    # Read explicit polynomial terms (AY^4, BY6, ...), never infer
+    # alphabetical orders from a table header alone. NFKC expands superscripts.
+    terms = re.findall(r'(?:^|[+=])[ \t]*([A-P])[ \t]*[YyhH][ \t]*\^?[ \t]*(\d{1,2})(?!\d)',text,re.M)
+    explicit = {}
+    for letter, order in terms:
+        explicit.setdefault(letter.lower(),set()).add(int(order))
+    if len(explicit)>=2 and all(len(v)==1 for v in explicit.values()):
+        term_map={k:next(iter(v)) for k,v in explicit.items()}
+        if len(set(term_map.values()))==len(term_map) and all(2<=v<=16 and v%2==0 for v in term_map.values()):
+            mappings.append(term_map)
     mapping = mappings[0] if mappings and all(m == mappings[0] for m in mappings) else {}
     for match in re.finditer(r'parameters?\s+([A-P])\s*[-–]\s*([A-P])\s+are\s+((?:\d+(?:th|st|nd|rd)[,\s]*(?:and\s*)?)+)\s*order\s+aspheric', text, re.I):
         letters = list(range(ord(match[1].lower()), ord(match[2].lower())+1))
@@ -36,6 +52,15 @@ def formula_notation(text):
         if len(letters)==len(orders) and len(set(orders))==len(orders):
             mappings.append(dict(zip(map(chr,letters),orders)))
     mapping = mappings[0] if mappings and all(m == mappings[0] for m in mappings) else {}
+    # OCR of a formula may recover only some powers; compatible partial
+    # evidence supplements an explicit prose mapping without erasing it.
+    combined={}
+    conflict=False
+    for candidate in mappings:
+        for letter,order in candidate.items():
+            if letter in combined and combined[letter]!=order:conflict=True
+            combined[letter]=order
+    mapping={} if conflict else combined
     if mapping:
         powers = sorted(set(mapping.values()))
     known = bool(re.search(r'1\s*-\s*\(\s*1\s*\+\s*k\s*\)', text, re.I))
@@ -55,6 +80,8 @@ def enrich_system(p, entries):
                 PARAMETER_LABEL.fullmatch(normalize_text(str(r[0] or ''))) for r in rows):
                 continue
         value = block_text(block)
+        if block['type'] == 'text':
+            value = re.sub(r'(?<=\d) +\.(?=\d)', '.', value)
         chunks.append(value)
         spans.append((offset, offset + len(value), page, block))
         offset += len(value) + 1
@@ -82,7 +109,7 @@ def enrich_system(p, entries):
     if unit:
         sys.units = 'mm'
         sys.sources['units'] = evidence(unit)
-    for key, names in [('efl', r'\bEFL|焦距'), ('ttl', r'\bTTL|光学总长|总长'),
+    for key, names in [('efl', r'\bEFL|焦距(?:\s*[:：]\s*f)?'), ('ttl', r'\bTTL|光学总长|总长'),
                        ('image_diameter', r'像面直径|像圈直径|image circle diameter')]:
         # In scanned prose EFL-3.99 can be a damaged '='. A signed
         # scalar needs an explicit separator/space, not a guessed minus.

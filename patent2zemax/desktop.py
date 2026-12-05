@@ -134,7 +134,7 @@ def text(value):
 class Window(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle('光学专利 → Zemax · 桌面版 0.2.14')
+        self.setWindowTitle('光学专利 → Zemax · 桌面版 0.2.15')
         self.resize(1480, 940)
         self.setMinimumSize(1080, 730)
         self.config = settings()
